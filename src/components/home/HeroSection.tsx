@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { IconBrandWhatsapp, IconStarFilled } from '@tabler/icons-react';
 import { motion, useInView } from 'framer-motion';
-import { useLeadForm } from '@/components/lead/LeadModal';
+import Link from 'next/link';
 import { HeroFx } from '@/components/home/HeroFx';
 
 const HERO_STATS = [
@@ -58,7 +58,6 @@ function HeroStatsRow() {
 }
 
 export function HeroSection() {
-  const { open } = useLeadForm();
   const heroRef = useRef<HTMLElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -109,9 +108,9 @@ export function HeroSection() {
 
             {/* Buttons */}
             <div className="flex flex-wrap gap-4">
-              <button onClick={() => open('Book Free Consultation — Hero')} className="btn-shine inline-flex items-center justify-center font-medium text-[16px] px-8 h-12 rounded-full text-white bg-[#520dd8] hover:bg-[#8c52ff] hover:scale-[1.03] transition-all duration-300 shadow-[0_12px_30px_rgba(82,13,216,0.35)]">
-                Book Free Consultation
-              </button>
+              <Link href="/tools/loan-eligibility" className="btn-shine inline-flex items-center justify-center font-medium text-[16px] px-8 h-12 rounded-full text-white bg-[#520dd8] hover:bg-[#8c52ff] hover:scale-[1.03] transition-all duration-300 shadow-[0_12px_30px_rgba(82,13,216,0.35)]">
+                Check Eligibility
+              </Link>
               <a
                 href="https://wa.me/919801821680?text=Hello%20Students%20Choice!%20I%20would%20like%20to%20know%20more%20about%20your%20services."
                 target="_blank"

@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 
 const ELIGIBILITY = [
@@ -86,40 +87,22 @@ export function EduLoanEligibility() {
             {/* Quick apply form */}
             <div className="rounded-3xl border border-[#ebe4fb] bg-gradient-to-br from-[#6E00E0] to-[#6f1ed0] p-7 shadow-[0_12px_30px_rgba(110,0,224,0.25)]">
               <h3 className="text-xl font-extrabold text-white mb-1">Not Sure About Eligibility?</h3>
-              <p className="text-white/80 text-sm mb-5">Fill in basic details and our expert will call you within 24 hours.</p>
-              <form className="flex flex-col gap-3" onSubmit={(e) => e.preventDefault()}>
-                <input
-                  type="text"
-                  placeholder="Your Name"
-                  id="edu-loan-name"
-                  className="w-full px-4 py-3 rounded-xl bg-white/15 border border-white/25 text-white placeholder-white/60 text-sm focus:outline-none focus:bg-white/20 transition"
-                />
-                <input
-                  type="tel"
-                  placeholder="Phone Number"
-                  id="edu-loan-phone"
-                  className="w-full px-4 py-3 rounded-xl bg-white/15 border border-white/25 text-white placeholder-white/60 text-sm focus:outline-none focus:bg-white/20 transition"
-                />
-                <select
-                  id="edu-loan-country"
-                  className="w-full px-4 py-3 rounded-xl bg-white/15 border border-white/25 text-white/80 text-sm focus:outline-none focus:bg-white/20 transition"
-                >
-                  <option value="" className="text-gray-800">Select Study Destination</option>
-                  <option value="usa" className="text-gray-800">USA</option>
-                  <option value="uk" className="text-gray-800">UK</option>
-                  <option value="canada" className="text-gray-800">Canada</option>
-                  <option value="australia" className="text-gray-800">Australia</option>
-                  <option value="germany" className="text-gray-800">Germany</option>
-                  <option value="other" className="text-gray-800">Other</option>
-                </select>
-                <button
-                  type="submit"
-                  id="edu-loan-eligibility-submit"
-                  className="w-full bg-white text-[#6E00E0] font-bold py-3 rounded-xl hover:bg-[#f3ebff] transition shadow-md"
-                >
-                  Check My Eligibility Free →
-                </button>
-              </form>
+              <p className="text-white/80 text-sm mb-5">
+                Tap through a few quick questions with Sia, our AI loan guide, and see which education loans fit you.
+                A loan expert then calls you to compare real offers.
+              </p>
+              <ul className="flex flex-col gap-2 mb-5 text-white/90 text-sm">
+                <li>✓ No credit score impact</li>
+                <li>✓ 15+ banks &amp; NBFCs compared</li>
+                <li>✓ About 2 minutes</li>
+              </ul>
+              <Link
+                href="/tools/loan-eligibility"
+                id="edu-loan-eligibility-submit"
+                className="block w-full text-center bg-white text-[#6E00E0] font-bold py-3 rounded-xl hover:bg-[#f3ebff] transition shadow-md"
+              >
+                Check My Eligibility Free →
+              </Link>
             </div>
           </div>
         </div>

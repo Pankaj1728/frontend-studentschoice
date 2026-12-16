@@ -1,10 +1,18 @@
 'use client';
 
-import Link from 'next/link';
+import { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useLeadForm } from '@/components/lead/LeadModal';
+import { PartnerFormOverlay, type PartnerFormHandle, type PartnerFormId } from './PartnerFormOverlay';
 
-const cards = [
+const cards: {
+  title: string;
+  description: string;
+  features: string[];
+  buttonText: string;
+  partnerForm?: PartnerFormId;
+  image: string;
+}[] = [
   {
     title: 'Students',
     description: "We'll guide you to your dream course, from university selection to visa and beyond.",
@@ -27,7 +35,7 @@ const cards = [
       'Dedicated Partner Support',
     ],
     buttonText: 'Become a Partner',
-    href: '/partner',
+    partnerForm: 'agent',
     image: '/assets/images/Consultants%20%26%20Agents.svg',
   },
   {
@@ -40,7 +48,7 @@ const cards = [
       'Long-Term Partnership Growth',
     ],
     buttonText: 'Partner With Us',
-    href: '/partner',
+    partnerForm: 'inst',
     image: '/assets/images/Institutions%20%26%20Universities.svg',
   },
 ];
@@ -57,6 +65,7 @@ const cardVariants = {
 
 export function JourneySection() {
   const { open } = useLeadForm();
+  const partnerForms = useRef<PartnerFormHandle>(null);
   return (
     <section className="w-full bg-white py-10 px-6 sm:px-10 lg:px-16">
       <div className="max-w-7xl mx-auto">
@@ -115,10 +124,14 @@ export function JourneySection() {
                   ))}
                 </ul>
 
-                {card.href ? (
-                  <Link href={card.href} className="self-start inline-flex items-center bg-gradient-to-r from-[#6E00E0] to-[#8b3dff] text-white font-bold text-[15px] px-7 py-3.5 rounded-full shadow-[0_8px_20px_rgba(110,0,224,0.25)] hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(110,0,224,0.35)] transition-all duration-300">
+                {card.partnerForm ? (
+                  <button
+                    type="button"
+                    aria-haspopup="dialog"
+                    onClick={() => partnerForms.current?.open(card.partnerForm!)}
+                    className="self-start inline-flex items-center bg-gradient-to-r from-[#6E00E0] to-[#8b3dff] text-white font-bold text-[15px] px-7 py-3.5 rounded-full shadow-[0_8px_20px_rgba(110,0,224,0.25)] hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(110,0,224,0.35)] transition-all duration-300">
                     {card.buttonText}
-                  </Link>
+                  </button>
                 ) : (
                   <button
                     onClick={() => open(`${card.title} — ${card.buttonText}`)}
@@ -132,6 +145,7 @@ export function JourneySection() {
           ))}
         </motion.div>
       </div>
+      <PartnerFormOverlay ref={partnerForms} />
     </section>
   );
 }

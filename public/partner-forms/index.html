@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Partner With Students Choice – Partner Forms (Preview)</title>
+<meta name="description" content="Partner with Students Choice: a quick application for education consultants and agents, and a partnership request for universities and institutions.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#6E00E0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>/*
+VOICE   Confident and businesslike: a firm that wants serious partners, not a lead trap.
+IDEA    The live 'Who We Serve' cards stay exactly as they are; each partner button opens its own 3-step form.
+PICTURE A two-panel dialog: the card's own photo and promises on a deep-purple panel, a calm form beside it.
+COLOUR  White, lavender tints, brand purple #6E00E0; deep purple #2A0C5E for the side panel; green only for checks.
+TYPE / LAYOUT  Outfit (live site font). Dialog 1060px: 380px panel + form; full screen on phones.
+*/
+:root{
+  color-scheme:light;
+  --p:#6E00E0; --p2:#8C52FF; --p-d:#5200B0; --p-dd:#2A0C5E;
+  --lav:#F5EDFF; --lav2:#EDE2FF; --bg:#FFFFFF; --bg2:#FCFAFF;
+  --ink:#202033; --ink2:#3A3850; --muted:#666477; --line:#EAE2F2; --line2:#DCCDF6;
+  --ok:#0B7A43; --ok-bg:#E7F6EE; --warn:#9A4B00; --warn-bg:#FFF1DE; --court:#1E4FB8; --court-bg:#E8EEFC; --alert:#B42318; --alert-bg:#FDECEA;
+  --wa:#13814A;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:80px;
+  --r-s:12px; --r:18px; --r-l:28px;
+  --sh1:0 1px 2px rgba(32,32,51,.05);
+  --sh2:0 1px 2px rgba(32,32,51,.04),0 12px 32px -14px rgba(76,0,170,.18);
+  --sh3:0 2px 6px rgba(32,32,51,.06),0 28px 60px -24px rgba(76,0,170,.32);
+  --hdr:72px;
+  --font:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 64px);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:var(--p);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--p-d)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid rgba(110,0,224,.45);outline-offset:2px;border-radius:8px}
+h1,h2,h3,h4{margin:0;color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(34px,4.3vw,56px);line-height:1.06;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3vw,40px);line-height:1.12;font-weight:800;letter-spacing:-.015em}
+h3{font-size:19px;line-height:1.3;font-weight:700}
+p{margin:0}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+@media (max-width:420px){.wrap{width:calc(100% - 32px)}}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-60px;z-index:200;background:var(--p);color:#fff;padding:10px 16px;border-radius:10px}
+.skip:focus{top:12px;color:#fff}
+.ic{width:20px;height:20px;flex:none}
+.ic-s{width:16px;height:16px;flex:none}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid transparent;font-weight:700;font-size:15.5px;line-height:1.2;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s,box-shadow .2s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-p{background:var(--p);color:#fff;box-shadow:0 10px 24px -10px rgba(110,0,224,.6)}
+.btn-p:hover{background:var(--p-d);color:#fff}
+.btn-o{background:#fff;color:var(--p);border-color:var(--line2)}
+.btn-o:hover{border-color:var(--p);color:var(--p-d)}
+.btn-w{background:#fff;color:var(--p-dd)}
+.btn-w:hover{background:var(--lav);color:var(--p-dd)}
+.btn-gh{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-gh:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.08)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:#0e6a3c;color:#fff}
+.btn-sm{min-height:42px;padding:0 18px;font-size:14.5px}
+.btn .ic{width:18px;height:18px}
+.link{display:inline-flex;align-items:center;gap:6px;font-weight:700;text-decoration:none}
+.link:hover{text-decoration:underline}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.hdr::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--p)}
+.hdr-in{height:var(--hdr);display:flex;align-items:center;gap:24px}
+.logo{display:block;flex:none}
+.logo img{width:150px;height:auto}
+.nav{margin-left:auto}
+.nav>ul{display:flex;align-items:center;gap:4px;margin:0;padding:0;list-style:none}
+.nav-l{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 12px;border:0;background:none;border-radius:10px;font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;cursor:pointer}
+.nav-l:hover,.nav-l[aria-expanded=true]{color:var(--p);background:var(--lav)}
+.nav-l .ic-s{transition:transform .2s}
+.nav-l[aria-expanded=true] .ic-s{transform:rotate(180deg)}
+.dd{position:relative}
+.dd-panel{position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,6px);min-width:280px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh3);padding:12px;opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s}
+.dd-panel.open{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.dd-panel a{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.dd-panel a:hover{background:var(--lav)}
+.dd-panel a b{display:block;font-size:15px;font-weight:700}
+.dd-panel a span{display:block;font-size:13.5px;color:var(--muted);line-height:1.4}
+.dd-panel .di{width:36px;height:36px;border-radius:10px;background:var(--lav);color:var(--p);display:grid;place-items:center;flex:none}
+.mega{width:min(840px,92vw);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;padding:16px}
+.mega-h{font-size:13px;font-weight:700;color:var(--muted);margin:4px 8px 8px}
+.flags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.flags a{align-items:center;padding:9px 10px;font-weight:600;font-size:14.5px;white-space:nowrap}
+.flags img{width:22px;height:auto;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.flags a[aria-current=page]{background:var(--lav);color:var(--p)}
+.mega-card{background:var(--lav);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.mega-card p{font-size:14px;color:var(--ink2)}
+.dd-panel .mega-card a.btn{display:inline-flex;align-items:center;justify-content:center;color:#fff;padding:0 18px;align-self:flex-start}
+.dd-panel .mega-card a.btn:hover{background:var(--p-d);color:#fff}
+.hdr-act{display:flex;align-items:center;gap:8px;flex:none}
+.login{font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:10px}
+.login:hover{background:var(--lav);color:var(--p)}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;align-items:center;justify-content:center;cursor:pointer}
+@media (max-width:1180px){
+  .nav,.login{display:none}
+  .burger{display:inline-flex}
+  .hdr-act{margin-left:auto}
+}
+@media (max-width:560px){.hdr-act .btn{display:none}.logo img{width:132px}}
+.drawer{position:fixed;inset:var(--hdr) 0 0;z-index:59;background:#fff;overflow:auto;padding:16px 20px 120px;border-top:1px solid var(--line)}
+.drawer[hidden]{display:none}
+.drawer details{border-bottom:1px solid var(--line)}
+.drawer summary,.drawer>a{display:flex;align-items:center;justify-content:space-between;min-height:56px;font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;cursor:pointer;list-style:none}
+.drawer summary::-webkit-details-marker{display:none}
+.drawer>a{border-bottom:1px solid var(--line)}
+.drawer .sub{display:grid;gap:2px;padding:0 0 12px}
+.drawer .sub a{padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink2);font-weight:600;display:flex;align-items:center;gap:10px}
+.drawer .sub a:hover{background:var(--lav)}
+.drawer .sub img{width:22px;border-radius:3px}
+.drawer .btn{width:100%;margin-top:20px}
+
+/* ---------- footer ---------- */
+.ftr{padding:32px 0 48px}
+@media (max-width:760px){.ftr{padding-bottom:110px}}
+.ftr-card{position:relative;background:linear-gradient(180deg,#F8F3FF,#F2EAFF);border:1px solid var(--line);border-radius:36px;padding:56px;overflow:hidden}
+.ftr-g{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px;position:relative}
+.ftr-g img.fl{width:190px}
+.ftr p{color:var(--ink2);font-size:15px;margin-top:16px;max-width:360px}
+.ftr h4{font-size:16px;font-weight:800;color:var(--p-dd);margin-bottom:14px}
+.ftr ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.ftr ul a{color:var(--ink2);text-decoration:none;font-size:15px}
+.ftr ul a:hover{color:var(--p);text-decoration:underline}
+.ftr .ct{display:grid;gap:10px;margin-top:20px}
+.ftr .ct a{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-weight:700;text-decoration:none;font-size:15px}
+.ftr .ct svg{width:18px;height:18px;color:var(--p)}
+.ftr-b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line2);font-size:13.5px;color:var(--muted);position:relative}
+@media (max-width:1000px){.ftr-g{grid-template-columns:repeat(2,minmax(0,1fr))}.ftr-card{padding:36px}}
+@media (max-width:560px){.ftr-g{grid-template-columns:minmax(0,1fr)}.ftr-card{padding:28px 22px;border-radius:24px}}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:120;max-width:min(560px,calc(100vw - 24px));background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px;font-size:14.5px;box-shadow:var(--sh3);opacity:0;visibility:hidden;transition:all .25s}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.toast a{color:#CDB8FF}
+/* ================= B2B partner forms – page styles ================= */
+[hidden]{display:none!important}
+.ftr{padding-bottom:48px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:#fff;border:1px solid var(--line2);border-radius:6px;padding:1px 6px;color:var(--p-dd);word-break:break-all}
+
+/* ---------- preview bar ---------- */
+.pvbar{background:var(--p-dd);color:#fff;font-size:14px;line-height:1.4}
+.pvb-in{display:flex;align-items:center;gap:12px;min-height:46px;padding:7px 0}
+.pvb-tag{flex:none;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#FFD66B;color:#3B2A00;padding:3px 9px;border-radius:999px}
+.pvbar p{flex:1;color:rgba(255,255,255,.84)}
+.pvbar p b{color:#fff;font-weight:700}
+.pvb-act{display:flex;gap:8px;flex:none}
+.pvb-act a{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);color:#fff;text-decoration:none;font-weight:700;font-size:13px;white-space:nowrap}
+.pvb-act a:hover{background:rgba(255,255,255,.22);color:#fff}
+@media (max-width:1000px){.pvbar p .long{display:none}}
+@media (max-width:700px){.pvbar p{display:none}.pvb-in{justify-content:space-between}}
+@media (max-width:360px){.pvb-act a .ic-s{display:none}}
+
+/* ---------- Who We Serve (matches the live section) ---------- */
+.ws{padding:56px 0 48px;background:#fff}
+.ws-in{width:min(1280px,100% - 48px);margin-inline:auto}
+.ws-eye{text-align:center;color:#6E00E0;font-weight:600;font-size:18px;line-height:1.5}
+.ws h2{text-align:center;color:#2A0A5E;font-size:40px;font-weight:700;letter-spacing:-.01em;line-height:1.2;margin-top:10px}
+.ws-sub{text-align:center;color:#6A7282;font-size:18px;line-height:1.6;max-width:660px;margin:14px auto 0}
+.ws-g{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin-top:40px}
+.wc{flex:1 1 300px;max-width:420px;display:flex;flex-direction:column;background:#fff;border:1px solid #E9E4F2;border-radius:24px;overflow:hidden;box-shadow:0 6px 24px rgba(42,10,94,.06);transition:box-shadow .3s}
+.wc:hover{box-shadow:0 12px 32px rgba(110,0,224,.12)}
+.wc-img{height:192px;overflow:hidden}
+.wc-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.wc:hover .wc-img img{transform:scale(1.04)}
+.wc-b{padding:24px;display:flex;flex-direction:column;flex-grow:1}
+.wc h3{font-size:20px;line-height:28px;font-weight:700;color:#2A0A5E;margin-bottom:8px}
+.wc p{font-size:15px;line-height:1.625;color:#6A7282;margin-bottom:16px}
+.wc ul{list-style:none;margin:0 0 22px;padding:0}
+.wc li{display:flex;align-items:center;gap:12px;color:#1E2939;font-size:15px;line-height:1.45;margin-bottom:10px}
+.wc li svg{width:16px;height:16px;color:#16A34A;flex:none}
+.wc-btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;background:linear-gradient(to right,#6E00E0,#8B3DFF);color:#fff;font-weight:700;font-size:15px;line-height:1.5;padding:14px 28px;border-radius:999px;box-shadow:0 8px 20px rgba(110,0,224,.25);text-decoration:none;transition:transform .3s,box-shadow .3s}
+.wc-btn:hover{color:#fff;transform:translateY(-2px);box-shadow:0 12px 26px rgba(110,0,224,.35)}
+.wc-btn:active{transform:translateY(0)}
+@media (max-width:767px){.ws{padding:40px 0}.ws-eye{font-size:16px}.ws h2{font-size:30px}.ws-sub{font-size:16px}.wc-img{height:176px}.wc{max-width:none}}
+
+/* preview notes box (preview only) */
+.pvn-box{margin:40px auto 0;max-width:920px;border:1.5px dashed var(--line2);border-radius:20px;background:var(--bg2);padding:20px 24px}
+.pvn-h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--p)}
+.pvn-box ul{margin:12px 0 0;padding-left:20px;display:grid;gap:8px;font-size:15px;color:var(--ink2)}
+.pvn-box b{color:var(--ink)}
+
+/* ---------- buttons used in the dialog ---------- */
+.btn-g{background:linear-gradient(to right,#6E00E0,#8B3DFF);color:#fff;box-shadow:0 8px 20px rgba(110,0,224,.25)}
+.btn-g:hover{color:#fff;box-shadow:0 12px 26px rgba(110,0,224,.35);transform:translateY(-1px)}
+.btn-g[disabled]{opacity:.75;cursor:progress;transform:none}
+.btn .spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:pfspin .8s linear infinite}
+@keyframes pfspin{to{transform:rotate(360deg)}}
+
+/* ================= dialog ================= */
+html.pf-lock{overflow:hidden}
+html.pf-lock body{padding-right:var(--sbw,0px)}
+.pf{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px}
+.pf-bd{position:absolute;inset:0;background:rgba(26,10,58,.56);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s}
+.pf.show .pf-bd{opacity:1}
+.pf-dlg{position:relative;width:min(1060px,100%);height:min(760px,calc(100vh - 48px));height:min(760px,calc(100dvh - 48px));display:grid;grid-template-columns:380px minmax(0,1fr);background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 40px 100px -30px rgba(42,12,94,.6);opacity:0;transform:translateY(18px) scale(.985);transition:opacity .28s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.pf.show .pf-dlg{opacity:1;transform:none}
+
+/* side panel */
+.pf-aside{position:relative;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;color:#fff;padding:24px 28px 22px;display:flex;flex-direction:column;gap:14px;
+  background:radial-gradient(120% 70% at 0% 0%,rgba(140,82,255,.55) 0%,transparent 60%),radial-gradient(90% 60% at 100% 100%,rgba(110,0,224,.55) 0%,transparent 60%),linear-gradient(165deg,#36107C 0%,#2A0C5E 55%,#1B0744 100%)}
+.pf-aside::-webkit-scrollbar{display:none}
+.pf-aside>.pf-dots{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.pf-dots::before{content:"";position:absolute;inset:-36px;background-image:radial-gradient(rgba(255,255,255,.17) 1px,transparent 1.5px);background-size:18px 18px;-webkit-mask-image:radial-gradient(75% 55% at 80% 30%,#000 0%,transparent 75%);mask-image:radial-gradient(75% 55% at 80% 30%,#000 0%,transparent 75%);animation:pfdrift 24s linear infinite;pointer-events:none}
+@keyframes pfdrift{to{transform:translate(18px,18px)}}
+.pf-aside>*{position:relative}
+.pf-photo{flex:none;height:150px;border-radius:18px;overflow:hidden;box-shadow:0 20px 40px -20px rgba(0,0,0,.7);outline:1px solid rgba(255,255,255,.16)}
+.pf-photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 6s cubic-bezier(.2,.8,.2,1)}
+.pf.show .pf-photo img{transform:scale(1)}
+.pf-kick{align-self:flex-start;font-size:12.5px;font-weight:700;letter-spacing:.02em;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:4px 11px;border-radius:999px;margin-top:2px}
+.pf-aside h2{color:#fff;font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.01em;margin-top:-4px}
+.pf-intro{color:rgba(255,255,255,.8);font-size:15px;line-height:1.55;margin-top:-6px}
+.pf-checks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pf-checks li{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;line-height:1.35}
+.pf-checks li i{width:22px;height:22px;border-radius:50%;background:#16A34A;display:grid;place-items:center;flex:none;box-shadow:0 0 0 3px rgba(22,163,74,.22)}
+.pf-checks li i svg{width:13px;height:13px;color:#fff;stroke-width:3.2}
+.pf-nx{border-top:1px solid rgba(255,255,255,.14);padding-top:16px}
+.pf-nx h3{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.62);font-weight:700;margin-bottom:10px}
+.pf-nx ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:n}
+.pf-nx li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;font-size:13px;color:rgba(255,255,255,.76);line-height:1.45}
+.pf-nx li::before{counter-increment:n;content:counter(n);width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);display:grid;place-items:center;font-size:12.5px;font-weight:800;color:#fff}
+.pf-nx li b{display:block;color:#fff;font-size:14px;font-weight:700}
+.pf-help{margin-top:auto;padding-top:4px;font-size:13.5px;color:rgba(255,255,255,.72);display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.pf-help a{color:#fff;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.pf-help a:hover{color:#E6D6FF;text-decoration:underline}
+@media (max-height:860px){.pf-photo{height:118px}}
+@media (max-height:780px){.pf-intro{display:none}}
+@media (max-height:700px){.pf-nx{display:none}}
+
+/* main column */
+.pf-main{display:flex;flex-direction:column;min-height:0;min-width:0;background:#fff}
+.pf-top{display:flex;align-items:center;gap:16px;padding:16px 18px 16px 32px;border-bottom:1px solid var(--line)}
+.pf-mh{display:none}
+.pf-stepper{flex:1;display:flex;align-items:center;margin:0;padding:0;list-style:none;min-width:0}
+.pf-stepper li{display:flex;align-items:center;gap:10px;flex:1 1 auto;min-width:0}
+.pf-stepper li:last-child{flex:0 0 auto}
+.sd{position:relative;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;background:#fff;border:1.5px solid var(--line2);color:#9A96AE;transition:background .3s,border-color .3s,color .3s,box-shadow .3s}
+.sd svg{width:17px;height:17px}
+.sd-c{display:none}
+.sl{font-size:14px;font-weight:700;color:#8C88A0;white-space:nowrap;transition:color .3s}
+.sx{flex:1;height:2px;background:var(--line);border-radius:2px;margin:0 4px;overflow:hidden;min-width:16px}
+.sx i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),var(--p2));transition:width .5s ease}
+.pf-stepper li.cur .sd{border-color:var(--p);color:var(--p);box-shadow:0 0 0 5px rgba(110,0,224,.1)}
+.pf-stepper li.cur .sl{color:var(--ink)}
+.pf-stepper li.done .sd{background:var(--p);border-color:var(--p);color:#fff}
+.pf-stepper li.done .sd-i{display:none}
+.pf-stepper li.done .sd-c{display:grid}
+.pf-stepper li.done .sd-c svg{stroke-width:3}
+.pf-stepper li.done .sl{color:var(--ink2)}
+.pf-stepper li.done .sx i{width:100%}
+.pf-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;flex:none;color:var(--ink);transition:border-color .2s,color .2s,transform .2s}
+.pf-x:hover{border-color:var(--p);color:var(--p);transform:rotate(90deg)}
+
+.pf-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:28px 32px 28px;overscroll-behavior:contain}
+.pf-why{display:none}
+.pf-step.in-r{animation:pfInR .34s cubic-bezier(.2,.8,.2,1)}
+.pf-step.in-l{animation:pfInL .34s cubic-bezier(.2,.8,.2,1)}
+@keyframes pfInR{from{opacity:0;transform:translateX(28px)}}
+@keyframes pfInL{from{opacity:0;transform:translateX(-28px)}}
+.pf-sn{font-size:13px;font-weight:700;color:var(--p);letter-spacing:.02em}
+.pf-step h3{font-size:24px;line-height:1.25;font-weight:800;color:var(--ink);margin-top:4px;outline:none}
+.pf-ss{color:var(--muted);font-size:15px;margin-top:4px}
+
+/* fields */
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;margin-top:22px}
+.f{grid-column:1/-1;min-width:0}
+.f.half{grid-column:auto}
+fieldset.f{border:0;margin:0;padding:0}
+.lab{display:block;font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:8px;padding:0;line-height:1.35}
+legend.lab{float:left;width:100%}
+legend.lab+*{clear:both}
+.lab .opt-t{font-weight:500;color:var(--muted)}
+.in{display:block;width:100%;height:50px;border:1.5px solid var(--line2);border-radius:12px;background:#fff;padding:0 14px;font-size:16px;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.in::placeholder{color:#A6A2B8}
+.in:hover{border-color:#C6B1EE}
+.in:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 4px rgba(110,0,224,.12)}
+textarea.in{height:auto;min-height:100px;padding:12px 14px;resize:vertical;line-height:1.5}
+select.in{-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:38px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E00E0' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px}
+select.in.ph{color:#A6A2B8}
+select.in option{color:var(--ink)}
+.tel{display:flex;gap:8px}
+.tel .cc{width:104px;flex:none;padding-left:12px;padding-right:30px;background-position:right 9px center;font-weight:600}
+.cnt{display:block;text-align:right;font-size:12.5px;color:var(--muted);margin-top:5px}
+.fh{font-size:13px;color:var(--muted);margin-top:6px}
+.f.bad .in{border-color:var(--alert);box-shadow:0 0 0 4px rgba(180,35,24,.08)}
+.f.bad .opt-i,.f.bad .cons .box{border-color:#E7A49D}
+.ferr{display:flex;align-items:flex-start;gap:6px;color:var(--alert);font-size:13.5px;font-weight:600;margin-top:7px;line-height:1.4}
+.ferr:empty{display:none}
+.ferr svg{width:15px;height:15px;flex:none;margin-top:2px}
+.tip{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:#1E3F8F;background:var(--court-bg);border-radius:10px;padding:8px 10px;margin-top:8px}
+.tip svg{width:16px;height:16px;flex:none;margin-top:1px}
+.tip button{border:0;background:none;color:var(--p);font-weight:800;text-decoration:underline;cursor:pointer;padding:0;font-size:inherit}
+.other{margin-top:10px}
+
+/* option tiles and pills */
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.opts.pills{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.opt input{position:absolute;left:0;top:0;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.opt-i{display:flex;align-items:center;gap:11px;min-height:56px;height:100%;padding:10px 42px 10px 11px;border:1.5px solid var(--line2);border-radius:14px;background:#fff;font-size:15px;font-weight:600;line-height:1.3;color:var(--ink);transition:border-color .15s,background .15s,box-shadow .2s,color .15s}
+.opt:hover .opt-i{border-color:#B79AF0}
+.opt-ico{width:34px;height:34px;border-radius:10px;background:var(--lav);color:var(--p);display:grid;place-items:center;flex:none;transition:background .2s,color .2s}
+.opt-ico svg{width:18px;height:18px}
+.opt-ck{position:absolute;right:13px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;border:1.5px solid var(--line2);background:#fff;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.opt-ck svg{width:12px;height:12px;color:#fff;stroke-width:3.4;opacity:0;transform:scale(.4);transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1)}
+.opt input[type=checkbox]+.opt-i .opt-ck{border-radius:6px}
+.opt input:checked+.opt-i{border-color:var(--p);background:var(--lav);box-shadow:0 8px 20px -12px rgba(110,0,224,.55)}
+.opt input:checked+.opt-i .opt-ico{background:var(--p);color:#fff}
+.opt input:checked+.opt-i .opt-ck{background:var(--p);border-color:var(--p)}
+.opt input:checked+.opt-i .opt-ck svg{opacity:1;transform:none}
+.opt input:focus-visible+.opt-i{outline:3px solid rgba(110,0,224,.45);outline-offset:2px}
+.pills .opt-i{min-height:44px;height:auto;padding:0 16px;border-radius:999px;font-size:14.5px;gap:8px}
+.pills .opt-ck{display:none}
+.pills .opt input:checked+.opt-i{background:var(--p);border-color:var(--p);color:#fff;box-shadow:0 8px 18px -10px rgba(110,0,224,.7)}
+.opt-i img{width:22px;height:16px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.1);flex:none}
+.opt.pop .opt-i{animation:pfpop .3s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pfpop{35%{transform:scale(.96)}}
+
+/* consent */
+.cons{position:relative;display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:14px;color:var(--ink2);line-height:1.5;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.cons input{position:absolute;left:0;top:0;opacity:0;width:1px;height:1px;margin:0}
+.cons .box{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line2);display:grid;place-items:center;flex:none;margin-top:1px;background:#fff;transition:background .15s,border-color .15s}
+.cons .box svg{width:14px;height:14px;color:#fff;stroke-width:3.2;opacity:0;transition:opacity .15s}
+.cons input:checked+.box{background:var(--p);border-color:var(--p)}
+.cons input:checked+.box svg{opacity:1}
+.cons input:focus-visible+.box{outline:3px solid rgba(110,0,224,.45);outline-offset:2px}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* footer */
+.pf-foot{display:flex;align-items:center;gap:12px;padding:14px 24px 14px 32px;border-top:1px solid var(--line);background:#fff}
+.pf-meta{flex:1;display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted)}
+.pf-meta svg{color:var(--ok)}
+.pf-meta b{color:var(--ink)}
+.pf-go{min-width:176px}
+.pf-go .ic{transition:transform .2s}
+.pf-go:hover .ic{transform:translateX(3px)}
+
+/* send failure */
+.pf-fail{display:flex;gap:12px;align-items:flex-start;margin-top:20px;background:var(--alert-bg);border:1px solid #F3C2BC;color:#7A1A11;border-radius:14px;padding:14px 16px;font-size:14.5px}
+.pf-fail svg{width:20px;height:20px;flex:none;color:var(--alert);margin-top:1px}
+.pf-fail b{display:block;color:var(--alert)}
+.pf-fail a{font-weight:700}
+
+/* ================= result ================= */
+.pf-res{animation:pfInR .4s cubic-bezier(.2,.8,.2,1)}
+.pvn{display:flex;gap:12px;align-items:flex-start;background:var(--warn-bg);border:1px solid #F2D2A4;border-radius:16px;padding:14px 16px}
+.pvn>svg{color:var(--warn);width:22px;height:22px;flex:none;margin-top:1px}
+.pvn b{color:#5A3000;font-size:15.5px}
+.pvn p{font-size:14px;margin-top:2px;color:#6B4A1F}
+.lf{position:relative;margin-top:26px;border:1.5px dashed var(--line2);border-radius:20px;padding:30px 22px 24px;background:var(--bg2)}
+.lf-t{position:absolute;top:-12px;left:18px;background:#fff;border:1px solid var(--line2);color:var(--p);font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+.lc{text-align:center}
+.lc-ok{width:72px;height:72px;margin:0 auto;border-radius:50%;background:#E8F7EE;display:grid;place-items:center;position:relative}
+.lc-ok::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #16A34A;opacity:0;animation:okring 1.2s .9s ease-out}
+@keyframes okring{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+.lc-ok svg{width:46px;height:46px}
+.lc-ok circle{fill:none;stroke:#16A34A;stroke-width:3;stroke-dasharray:139;stroke-dashoffset:139;animation:okdraw .6s .15s ease-out forwards}
+.lc-ok path{fill:none;stroke:#16A34A;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:36;stroke-dashoffset:36;animation:okdraw .4s .65s ease-out forwards}
+@keyframes okdraw{to{stroke-dashoffset:0}}
+.lc h3{font-size:24px;font-weight:800;margin-top:14px;outline:none}
+.lc>p{color:var(--ink2);max-width:540px;margin:8px auto 0;font-size:15.5px}
+.lc .ref{font-size:14px;color:var(--muted)}
+.lc-steps{list-style:none;margin:20px auto 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:640px;text-align:left;counter-reset:n}
+.lc-steps li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px;color:var(--muted);line-height:1.45}
+.lc-steps li b{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:14px;margin-bottom:4px}
+.lc-steps li b::before{counter-increment:n;content:counter(n);width:22px;height:22px;border-radius:50%;background:var(--lav);color:var(--p);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.lc-row{display:flex;justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.mx{margin-top:26px}
+.mx-h{font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.mx-tabs{display:inline-flex;gap:4px;padding:4px;background:var(--lav);border-radius:999px;max-width:100%}
+.mx-tabs button{border:0;background:none;height:38px;padding:0 16px;border-radius:999px;font-weight:700;font-size:14px;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.mx-tabs button svg{width:16px;height:16px}
+.mx-tabs button[aria-selected=true]{background:#fff;color:var(--p);box-shadow:0 1px 2px rgba(32,32,51,.08),0 4px 12px -6px rgba(76,0,170,.3)}
+.mx-p{margin-top:12px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.mail-h{padding:14px 16px;background:var(--bg2);border-bottom:1px solid var(--line);font-size:13.5px;display:grid;gap:3px;line-height:1.45}
+.mail-h span{color:var(--muted)}
+.mail-h b{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.mail-b{padding:16px;font-size:14.5px;color:var(--ink2);line-height:1.6;overflow-wrap:anywhere}
+.mail-b p+p{margin-top:10px}
+.mail-b ul{margin:8px 0 12px;padding-left:20px}
+.mail-b .sig{color:var(--muted);font-size:13.5px}
+.al-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 16px;background:var(--bg2);border-bottom:1px solid var(--line)}
+.al-top b{font-size:15px;color:var(--ink)}
+.prio{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:999px}
+.prio.hi{background:#FDECEA;color:#B42318}
+.prio.md{background:var(--warn-bg);color:var(--warn)}
+.prio.lo{background:var(--court-bg);color:var(--court)}
+.al-t{width:100%;border-collapse:collapse;font-size:14px}
+.al-t th,.al-t td{text-align:left;vertical-align:top;padding:9px 16px;border-bottom:1px solid var(--line)}
+.al-t th{width:150px;color:var(--muted);font-weight:600}
+.al-t td{color:var(--ink);overflow-wrap:anywhere}
+.al-t tr:last-child th,.al-t tr:last-child td{border-bottom:0}
+.al-act{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:var(--bg2)}
+.al-act span{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line2);background:#fff;font-size:13.5px;font-weight:700;color:var(--ink2)}
+.al-act span svg{width:15px;height:15px;color:var(--p)}
+.al-note{font-size:12.5px;color:var(--muted);padding:0 16px 12px;background:var(--bg2)}
+.res-act{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:22px}
+
+/* ================= tablet and phone ================= */
+@media (max-width:959px){
+  .pf{padding:16px}
+  .pf-dlg{grid-template-columns:minmax(0,1fr);width:min(720px,100%);height:min(900px,calc(100vh - 32px));height:min(900px,calc(100dvh - 32px))}
+  .pf-aside{display:none}
+  .pf-top{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"mh x" "st st";gap:14px 12px;padding:14px 14px 14px 20px}
+  .pf-mh{grid-area:mh;display:flex;align-items:center;gap:12px;min-width:0}
+  .pf-th{width:52px;height:52px;border-radius:14px;object-fit:cover;flex:none}
+  .pf-mk{display:block;font-size:12.5px;font-weight:700;color:var(--p);line-height:1.3}
+  .pf-mt{display:block;font-size:19px;font-weight:800;color:var(--ink);line-height:1.25}
+  .pf-x{grid-area:x}
+  .pf-stepper{grid-area:st}
+  .pf-why{display:block;margin:0 0 20px;border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
+  .pf-why summary{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;font-weight:700;font-size:14.5px;color:var(--p-dd);cursor:pointer;list-style:none}
+  .pf-why summary::-webkit-details-marker{display:none}
+  .pf-why summary .ic-s:last-child{margin-left:auto;transition:transform .2s}
+  .pf-why[open] summary .ic-s:last-child{transform:rotate(180deg)}
+  .pf-why .pf-checks{padding:0 14px 14px}
+  .pf-why .pf-checks li{color:var(--ink);font-size:14.5px}
+  .pf-body{padding:22px 20px 24px}
+  .pf-foot{padding:12px 16px 12px 20px}
+}
+@media (max-width:640px){
+  .pf{padding:0}
+  .pf-dlg{width:100%;height:100vh;height:100dvh;border-radius:0;transform:translateY(24px)}
+  .pf-top{padding:10px 10px 12px 16px}
+  .sl{display:none}
+  .pf-stepper li.cur .sl{display:inline}
+  .pf-body{padding:18px 16px 24px}
+  .pf-step h3{font-size:21px}
+  .fg{grid-template-columns:minmax(0,1fr);gap:18px}
+  .f.half{grid-column:1/-1}
+  .opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .opt-i{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 34px 12px 12px;font-size:14.5px}
+  .opt-ck{top:12px;right:10px;margin-top:0}
+  .pills .opt-i{flex-direction:row;align-items:center;padding:0 14px}
+  .pf-foot{padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+  .pf-meta{display:none}
+  .pf-back{padding:0 16px}
+  .pf-back span{display:none}
+  .pf-go{flex:1;min-width:0}
+  .lf{padding:28px 14px 18px}
+  .lc-steps{grid-template-columns:minmax(0,1fr)}
+  .mx-tabs{display:flex}
+  .mx-tabs button{flex:1;justify-content:center;padding:0 10px;font-size:13.5px}
+  .al-t th{width:110px;padding:8px 10px 8px 12px}
+  .al-t td{padding:8px 12px 8px 4px}
+  .res-act .btn{flex:1}
+}
+@media (max-width:380px){.opts{grid-template-columns:minmax(0,1fr)}.opt-i{flex-direction:row;align-items:center}.opt-ck{top:50%;margin-top:-10px}}
+</style>
+<!-- Overlay mode: used when the site loads this page in a transparent full-screen iframe (Who We Serve partner buttons) -->
+<style>
+html.ovl,html.ovl body{background:transparent!important}
+html.ovl body>*:not(.pf):not(.toast):not(#pf-live):not(datalist):not(script){display:none!important}
+</style>
+<script>
+(function(){ var f=false; try{ f=window.self!==window.top; }catch(e){ f=true; } if(!f) return;
+  document.documentElement.classList.add('ovl');
+  var SITE='https://www.studentschoice.in';
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
+    var h=a.getAttribute('href')||'';
+    if(h.indexOf(SITE)===0){ a.setAttribute('href',h.slice(SITE.length)||'/'); a.target='_top'; }
+    else if(/^https?:/.test(h)&&!a.target){ a.target='_top'; }
+  },true);
+})();
+</script>
+</head>
+<body>
+
+<div class="pvbar" role="note" aria-label="Preview note">
+ <div class="wrap pvb-in">
+  <span class="pvb-tag">Preview</span>
+  <p>Partner forms for <b>Consultants &amp; Agents</b> and <b>Institutions &amp; Universities</b><span class="long">: click a partner button below to try them</span>. Nothing you type is sent.</p>
+  <div class="pvb-act"><a href="#become-partner" data-pf="agent" data-cta="Preview bar"><svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m11 17 2 2a1 1 0 1 0 3-3" /> <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /> <path d="m21 3 1 11h-2" /> <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /> <path d="M3 4h8" /> </svg>Agent form</a><a href="#partner-with-us" data-pf="inst" data-cta="Preview bar"><svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /> <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /> <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /> <path d="M10 6h4" /> <path d="M10 10h4" /> <path d="M10 14h4" /> <path d="M10 18h4" /> </svg>Institution form</a></div>
+ </div>
+</div>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" id="top">
+ <div class="wrap hdr-in">
+  <a class="logo" href="https://www.studentschoice.in/" aria-label="Students Choice home"><img src="img/logo.png" alt="Students Choice Consultancy" width="150" height="50"></a>
+  <nav class="nav" aria-label="Main"><ul>
+   <li class="dd"><button class="nav-l" aria-expanded="false" aria-controls="dd1">Study Abroad <svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></button>
+    <div class="dd-panel mega" id="dd1"><div><p class="mega-h">Study destinations</p><div class="flags"><a href="https://www.studentschoice.in/study-abroad/usa"><img src="img/flags/us.png" alt="" width="22" height="16">USA</a><a href="https://www.studentschoice.in/study-abroad/uk"><img src="img/flags/gb.png" alt="" width="22" height="16">UK</a><a href="https://www.studentschoice.in/study-abroad/canada"><img src="img/flags/ca.png" alt="" width="22" height="16">Canada</a><a href="https://www.studentschoice.in/study-abroad/australia"><img src="img/flags/au.png" alt="" width="22" height="16">Australia</a><a href="https://www.studentschoice.in/study-abroad/germany"><img src="img/flags/de.png" alt="" width="22" height="16">Germany</a><a href="https://www.studentschoice.in/study-abroad/france"><img src="img/flags/fr.png" alt="" width="22" height="16">France</a><a href="https://www.studentschoice.in/study-abroad/ireland"><img src="img/flags/ie.png" alt="" width="22" height="16">Ireland</a><a href="https://www.studentschoice.in/study-abroad/italy"><img src="img/flags/it.png" alt="" width="22" height="16">Italy</a><a href="https://www.studentschoice.in/study-abroad/spain"><img src="img/flags/es.png" alt="" width="22" height="16">Spain</a><a href="https://www.studentschoice.in/study-abroad/switzerland"><img src="img/flags/ch.png" alt="" width="22" height="16">Switzerland</a><a href="https://www.studentschoice.in/study-abroad/singapore"><img src="img/flags/sg.png" alt="" width="22" height="16">Singapore</a><a href="https://www.studentschoice.in/study-abroad/uae"><img src="img/flags/ae.png" alt="" width="22" height="16">UAE</a><a href="https://www.studentschoice.in/study-abroad/new-zealand"><img src="img/flags/nz.png" alt="" width="22" height="16">New Zealand</a></div></div>
+     <div class="mega-card"><b>Not sure where to study?</b><p>Compare countries by cost, work rights and loan options in a free counselling call.</p><a class="btn btn-p btn-sm" href="https://www.studentschoice.in/contact-us?type=counseling">Free counselling <svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a></div></div></li>
+   <li class="dd"><button class="nav-l" aria-expanded="false" aria-controls="dd2">Education Loan <svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></button><div class="dd-panel" id="dd2"><a href="https://www.studentschoice.in/education-loan"><span class="di"><svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="3" x2="21" y1="22" y2="22" /> <line x1="6" x2="6" y1="18" y2="11" /> <line x1="10" x2="10" y1="18" y2="11" /> <line x1="14" x2="14" y1="18" y2="11" /> <line x1="18" x2="18" y1="18" y2="11" /> <polygon points="12 2 20 7 4 7" /> </svg></span><span><b>Education loan overview</b><span>How we help you fund your studies</span></span></a><a href="https://www.studentschoice.in/tools/loan-eligibility"><span class="di"><svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /> </svg></span><span><b>Check loan eligibility</b><span>Quick eligibility check</span></span></a><a href="https://www.studentschoice.in/beyond-rejection"><span class="di"><svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> </svg></span><span><b>Beyond Rejection</b><span>Help after a loan rejection</span></span></a></div></li>
+   <li><a class="nav-l" href="https://www.studentschoice.in/beyond-rejection">Beyond Rejection</a></li>
+   <li><a class="nav-l" href="https://www.studentschoice.in/contact-us">Contact Us</a></li>
+   <li class="dd"><button class="nav-l" aria-expanded="false" aria-controls="dd3">Tools <svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></button><div class="dd-panel" id="dd3"><a href="https://www.studentschoice.in/tools/loan-eligibility"><span class="di"><svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /> </svg></span><span><b>Loan eligibility checker</b><span>See which loans may suit you</span></span></a><a href="https://www.studentschoice.in/tools/emi-calculator"><span class="di"><svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="m19 9-5 5-4-4-3 3" /> </svg></span><span><b>EMI calculator</b><span>Plan your repayments</span></span></a></div></li>
+  </ul></nav>
+  <div class="hdr-act">
+   <a class="login" href="https://www.studentschoice.in/login">Login</a>
+   <a class="btn btn-p btn-sm" href="https://www.studentschoice.in/contact-us">Book Free Consultation</a>
+   <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /> </svg></button>
+  </div>
+ </div>
+</header>
+<div class="drawer" id="drawer" hidden>
+ <details><summary>Study Abroad <svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></summary><div class="sub"><a href="https://www.studentschoice.in/study-abroad/usa"><img src="img/flags/us.png" alt="" width="22" height="16">USA</a><a href="https://www.studentschoice.in/study-abroad/uk"><img src="img/flags/gb.png" alt="" width="22" height="16">UK</a><a href="https://www.studentschoice.in/study-abroad/canada"><img src="img/flags/ca.png" alt="" width="22" height="16">Canada</a><a href="https://www.studentschoice.in/study-abroad/australia"><img src="img/flags/au.png" alt="" width="22" height="16">Australia</a><a href="https://www.studentschoice.in/study-abroad/germany"><img src="img/flags/de.png" alt="" width="22" height="16">Germany</a><a href="https://www.studentschoice.in/study-abroad/france"><img src="img/flags/fr.png" alt="" width="22" height="16">France</a><a href="https://www.studentschoice.in/study-abroad/ireland"><img src="img/flags/ie.png" alt="" width="22" height="16">Ireland</a><a href="https://www.studentschoice.in/study-abroad/italy"><img src="img/flags/it.png" alt="" width="22" height="16">Italy</a><a href="https://www.studentschoice.in/study-abroad/spain"><img src="img/flags/es.png" alt="" width="22" height="16">Spain</a><a href="https://www.studentschoice.in/study-abroad/switzerland"><img src="img/flags/ch.png" alt="" width="22" height="16">Switzerland</a><a href="https://www.studentschoice.in/study-abroad/singapore"><img src="img/flags/sg.png" alt="" width="22" height="16">Singapore</a><a href="https://www.studentschoice.in/study-abroad/uae"><img src="img/flags/ae.png" alt="" width="22" height="16">UAE</a><a href="https://www.studentschoice.in/study-abroad/new-zealand"><img src="img/flags/nz.png" alt="" width="22" height="16">New Zealand</a></div></details>
+ <details><summary>Education Loan <svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></summary><div class="sub"><a href="https://www.studentschoice.in/education-loan"><svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="3" x2="21" y1="22" y2="22" /> <line x1="6" x2="6" y1="18" y2="11" /> <line x1="10" x2="10" y1="18" y2="11" /> <line x1="14" x2="14" y1="18" y2="11" /> <line x1="18" x2="18" y1="18" y2="11" /> <polygon points="12 2 20 7 4 7" /> </svg>Education loan overview</a><a href="https://www.studentschoice.in/tools/loan-eligibility"><svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /> </svg>Check loan eligibility</a><a href="https://www.studentschoice.in/beyond-rejection"><svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> </svg>Beyond Rejection</a></div></details>
+ <a href="https://www.studentschoice.in/beyond-rejection">Beyond Rejection <svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></a>
+ <a href="https://www.studentschoice.in/contact-us">Contact Us <svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></a>
+ <a href="#become-partner" data-pf="agent" data-cta="Menu">Become a Partner <svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></a>
+ <a href="https://www.studentschoice.in/login">Login <svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></a>
+ <a class="btn btn-p" href="https://www.studentschoice.in/contact-us">Book Free Consultation</a>
+</div>
+<main id="main">
+
+<section class="ws" id="who" aria-labelledby="ws-h">
+ <div class="ws-in">
+  <p class="ws-eye">Who We Serve</p>
+  <h2 id="ws-h">Start Your Journey With Students Choice</h2>
+  <p class="ws-sub">Whether you're a student, consultant or institution, we have the right support for you.</p>
+  <div class="ws-g">
+   <article class="wc">
+    <div class="wc-img"><img src="img/students.jpg" alt="Students" width="1040" height="693" loading="lazy"></div>
+    <div class="wc-b"><h3>Students</h3><p>We’ll guide you to your dream course, from university selection to visa and beyond.</p><ul><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8.5 15 16 5"></polyline></svg>Course &amp; University Selection</li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8.5 15 16 5"></polyline></svg>Scholarships &amp; Education Loan</li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8.5 15 16 5"></polyline></svg>Visa &amp; Documentation Support</li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8.5 15 16 5"></polyline></svg>Pre-Departure Assistance</li></ul><a class="wc-btn" href="https://www.studentschoice.in/contact-us" data-student>Book Free Consultation</a></div>
+   </article>
+   <article class="wc">
+    <div class="wc-img"><img src="img/agents.jpg" alt="Consultants &amp; Agents" width="1040" height="693" loading="lazy"></div>
+    <div class="wc-b"><h3>Consultants &amp; Agents</h3><p>Partner with us and get access to 1000+ universities and high-quality student leads.</p><ul><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8.5 15 16 5"></polyline></svg>High-Quality Leads</li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8.5 15 16 5"></polyline></svg>Attractive Commission</li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8.5 15 16 5"></polyline></svg>Fast Application Process</li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8.5 15 16 5"></polyline></svg>Dedicated Partner Support</li></ul><a class="wc-btn" href="#become-partner" data-pf="agent" data-cta="Who We Serve card" aria-haspopup="dialog">Become a Partner</a></div>
+   </article>
+   <article class="wc">
+    <div class="wc-img"><img src="img/institutions.jpg" alt="Institutions &amp; Universities" width="1040" height="693" loading="lazy"></div>
+    <div class="wc-b"><h3>Institutions &amp; Universities</h3><p>Expand your global reach and recruit the right students by partnering with us.</p><ul><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8.5 15 16 5"></polyline></svg>Access to Qualified Students</li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8.5 15 16 5"></polyline></svg>Global Visibility &amp; Promotion</li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8.5 15 16 5"></polyline></svg>End-to-End Application Support</li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 10.5 8.5 15 16 5"></polyline></svg>Long-Term Partnership Growth</li></ul><a class="wc-btn" href="#partner-with-us" data-pf="inst" data-cta="Who We Serve card" aria-haspopup="dialog">Partner With Us</a></div>
+   </article>
+  </div>
+  <aside class="pvn-box" aria-label="Preview notes">
+   <p class="pvn-h"><svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg>Preview notes – not part of the website</p>
+   <ul>
+    <li><b>Both partner buttons open their own form as a popup</b>, so partners never leave the homepage. The student card stays as it is.</li>
+    <li><b>Direct links open a form straight away:</b> <code>studentschoice.in/#become-partner</code> and <code>studentschoice.in/#partner-with-us</code>. Use them for the footer “Become a Partner” link, LinkedIn and emails.</li>
+    <li><b>Nothing is sent from this preview.</b> Going live needs one backend endpoint that saves the enquiry, emails the partner and alerts your team. After you submit a form here, you’ll see both messages.</li>
+   </ul>
+  </aside>
+ </div>
+</section>
+</main>
+
+<footer class="ftr" aria-label="Site footer">
+ <div class="wrap"><div class="ftr-card">
+  <div class="ftr-g">
+   <div><img class="fl" src="img/logo.png" alt="Students Choice Consultancy" width="190" height="63" loading="lazy">
+    <p>Your trusted partner for studying abroad. Students Choice helps students explore top universities, secure education funding, navigate visa processes, and confidently begin their international education journey with expert guidance at every step.</p>
+    <div class="ct"><a href="mailto:info@studentschoice.in"><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /> </svg>info@studentschoice.in</a><a href="tel:+919801821680"><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /> </svg>+91 98018 21680</a></div>
+   </div>
+   <div><h4>Company</h4><ul><li><a href="https://www.studentschoice.in/about-us">About Us</a></li><li><a href="https://www.studentschoice.in/contact-us">Contact Us</a></li><li><a href="https://www.studentschoice.in/partner">Become a Partner</a></li><li><a href="https://www.studentschoice.in/faqs">FAQs</a></li><li><a href="https://www.studentschoice.in/media">Media</a></li><li><a href="https://www.studentschoice.in/team">Our Team</a></li><li><a href="https://www.studentschoice.in/terms">Terms &amp; Conditions</a></li><li><a href="https://www.studentschoice.in/privacy">Privacy Policy</a></li></ul></div>
+   <div><h4>Study Abroad</h4><ul><li><a href="https://www.studentschoice.in/study-abroad/usa">Study in USA</a></li><li><a href="https://www.studentschoice.in/study-abroad/uk">Study in UK</a></li><li><a href="https://www.studentschoice.in/study-abroad/canada">Study in Canada</a></li><li><a href="https://www.studentschoice.in/study-abroad/australia">Study in Australia</a></li><li><a href="https://www.studentschoice.in/study-abroad/germany">Study in Germany</a></li><li><a href="https://www.studentschoice.in/study-abroad/france">Study in France</a></li><li><a href="https://www.studentschoice.in/study-abroad/ireland">Study in Ireland</a></li><li><a href="https://www.studentschoice.in/study-abroad/italy">Study in Italy</a></li><li><a href="https://www.studentschoice.in/study-abroad/spain">Study in Spain</a></li><li><a href="https://www.studentschoice.in/study-abroad/switzerland">Study in Switzerland</a></li><li><a href="https://www.studentschoice.in/study-abroad/uae">Study in UAE</a></li><li><a href="https://www.studentschoice.in/study-abroad/new-zealand">Study in New Zealand</a></li></ul></div>
+   <div><h4>Education Loan</h4><ul><li><a href="https://www.studentschoice.in/education-loan">ICICI Education Loan</a></li><li><a href="https://www.studentschoice.in/education-loan">Axis Education Loan</a></li><li><a href="https://www.studentschoice.in/education-loan">Credila Education Loan</a></li><li><a href="https://www.studentschoice.in/education-loan">Avanse Education Loan</a></li><li><a href="https://www.studentschoice.in/education-loan">InCred Education Loan</a></li><li><a href="https://www.studentschoice.in/education-loan">Auxilo Education Loan</a></li><li><a href="https://www.studentschoice.in/education-loan">Tata Capital Education Loan</a></li><li><a href="https://www.studentschoice.in/education-loan">Poonawalla Education Loan</a></li><li><a href="https://www.studentschoice.in/education-loan">Avanse Global Education Loan</a></li><li><a href="https://www.studentschoice.in/education-loan">IDFC FIRST Education Loan</a></li><li><a href="https://www.studentschoice.in/education-loan">Prodigy Education Loan</a></li><li><a href="https://www.studentschoice.in/education-loan">Union Bank Education Loan</a></li><li><a href="https://www.studentschoice.in/education-loan">PNB Education Loan</a></li><li><a href="https://www.studentschoice.in/education-loan">YES Bank Education Loan</a></li><li><a href="https://www.studentschoice.in/education-loan">Edgro Education Loan</a></li></ul></div>
+  </div>
+  <div class="ftr-b"><span>© 2026 Students Choice Consultancy Pvt. Ltd. All rights reserved.</span><span>WZ-113/4, Subhash Nagar, Meenakshi Garden, Ashok Nagar, New Delhi 110018</span></div>
+ </div></div>
+</footer>
+
+<div class="pf" id="pf-agent" data-form="agent" hidden>
+ <div class="pf-bd" data-close></div>
+ <div class="pf-dlg" role="dialog" aria-modal="true" aria-label="Become a Partner – For consultants &amp; agents">
+  <aside class="pf-aside">
+   <span class="pf-dots" aria-hidden="true"></span>
+   <div class="pf-photo"><img src="img/agents.jpg" alt="" width="1040" height="693"></div>
+   <span class="pf-kick">For consultants &amp; agents</span>
+   <h2>Become a Partner</h2>
+   <p class="pf-intro">Partner with us and get access to 1000+ universities and high-quality student leads.</p>
+   <ul class="pf-checks"><li><i><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></i>High-Quality Leads</li><li><i><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></i>Attractive Commission</li><li><i><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></i>Fast Application Process</li><li><i><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></i>Dedicated Partner Support</li></ul>
+   <div class="pf-nx"><h3>What happens next</h3><ol><li><span><b>We review your details</b>We look at your business and the students you work with.</span></li><li><span><b>Intro call</b>Our team calls you to talk through referrals, commission and support.</span></li><li><span><b>Agreement &amp; onboarding</b>Sign the partner agreement and start referring students.</span></li></ol></div>
+   <p class="pf-help">Questions? <a href="tel:+919801821680"><svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /> </svg>+91 98018 21680</a><a href="https://wa.me/919801821680" target="_blank" rel="noopener" data-wa><svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /> </svg>WhatsApp</a></p>
+  </aside>
+  <div class="pf-main">
+   <div class="pf-top">
+    <div class="pf-mh"><img class="pf-th" src="img/agents.jpg" alt="" width="104" height="70"><div><span class="pf-mk">For consultants &amp; agents</span><b class="pf-mt">Become a Partner</b></div></div>
+    <ol class="pf-stepper" aria-label="Form progress"><li class="cur" aria-current="step"><span class="sd"><span class="sd-i"><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /> </svg></span><span class="sd-c"><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></span></span><span class="sl">About you</span><span class="sx" aria-hidden="true"><i></i></span></li><li><span class="sd"><span class="sd-i"><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 12h.01" /> <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /> <path d="M22 13a18.15 18.15 0 0 1-20 0" /> <rect width="20" height="14" x="2" y="6" rx="2" /> </svg></span><span class="sd-c"><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></span></span><span class="sl">Your business</span><span class="sx" aria-hidden="true"><i></i></span></li><li><span class="sd"><span class="sd-i"><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m11 17 2 2a1 1 0 1 0 3-3" /> <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /> <path d="m21 3 1 11h-2" /> <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /> <path d="M3 4h8" /> </svg></span><span class="sd-c"><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></span></span><span class="sl">Partnership</span></li></ol>
+    <button type="button" class="pf-x" data-close aria-label="Close form"><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
+   </div>
+   <div class="pf-body">
+    <details class="pf-why"><summary><svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /> <path d="M20 3v4" /> <path d="M22 5h-4" /> <path d="M4 17v2" /> <path d="M5 18H3" /> </svg>Why partner with us?<svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></summary><ul class="pf-checks lt"><li><i><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></i>High-Quality Leads</li><li><i><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></i>Attractive Commission</li><li><i><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></i>Fast Application Process</li><li><i><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></i>Dedicated Partner Support</li></ul></details>
+    <form class="pf-form" id="pf-agent-form" novalidate></form>
+    <div class="pf-fail" role="alert" hidden></div>
+    <div class="pf-res" hidden></div>
+   </div>
+   <div class="pf-foot">
+    <p class="pf-meta"><svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /> </svg><span>Step <b class="pf-n">1</b> of 3 · about 2 minutes</span></p>
+    <button type="button" class="btn btn-o pf-back" hidden><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg><span>Back</span></button>
+    <button type="submit" class="btn btn-g pf-go" form="pf-agent-form"><span>Continue</span><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></button>
+   </div>
+  </div>
+ </div>
+</div>
+<div class="pf" id="pf-inst" data-form="inst" hidden>
+ <div class="pf-bd" data-close></div>
+ <div class="pf-dlg" role="dialog" aria-modal="true" aria-label="Partner With Us – For institutions &amp; universities">
+  <aside class="pf-aside">
+   <span class="pf-dots" aria-hidden="true"></span>
+   <div class="pf-photo"><img src="img/institutions.jpg" alt="" width="1040" height="693"></div>
+   <span class="pf-kick">For institutions &amp; universities</span>
+   <h2>Partner With Us</h2>
+   <p class="pf-intro">Expand your global reach and recruit the right students by partnering with us.</p>
+   <ul class="pf-checks"><li><i><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></i>Access to Qualified Students</li><li><i><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></i>Global Visibility &amp; Promotion</li><li><i><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></i>End-to-End Application Support</li><li><i><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></i>Long-Term Partnership Growth</li></ul>
+   <div class="pf-nx"><h3>What happens next</h3><ol><li><span><b>We review your request</b>Our team looks at your institution and programmes.</span></li><li><span><b>First conversation</b>A video call, an email proposal or a visit to our New Delhi office – your choice.</span></li><li><span><b>Partnership plan</b>We agree on recruitment, promotion and student support together.</span></li></ol></div>
+   <p class="pf-help">Questions? <a href="tel:+919801821680"><svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /> </svg>+91 98018 21680</a><a href="https://wa.me/919801821680" target="_blank" rel="noopener" data-wa><svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /> </svg>WhatsApp</a></p>
+  </aside>
+  <div class="pf-main">
+   <div class="pf-top">
+    <div class="pf-mh"><img class="pf-th" src="img/institutions.jpg" alt="" width="104" height="70"><div><span class="pf-mk">For institutions &amp; universities</span><b class="pf-mt">Partner With Us</b></div></div>
+    <ol class="pf-stepper" aria-label="Form progress"><li class="cur" aria-current="step"><span class="sd"><span class="sd-i"><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /> </svg></span><span class="sd-c"><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></span></span><span class="sl">About you</span><span class="sx" aria-hidden="true"><i></i></span></li><li><span class="sd"><span class="sd-i"><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /> <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /> <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /> <path d="M10 6h4" /> <path d="M10 10h4" /> <path d="M10 14h4" /> <path d="M10 18h4" /> </svg></span><span class="sd-c"><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></span></span><span class="sl">Institution</span><span class="sx" aria-hidden="true"><i></i></span></li><li><span class="sd"><span class="sd-i"><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m11 17 2 2a1 1 0 1 0 3-3" /> <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /> <path d="m21 3 1 11h-2" /> <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /> <path d="M3 4h8" /> </svg></span><span class="sd-c"><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></span></span><span class="sl">Partnership</span></li></ol>
+    <button type="button" class="pf-x" data-close aria-label="Close form"><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
+   </div>
+   <div class="pf-body">
+    <details class="pf-why"><summary><svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /> <path d="M20 3v4" /> <path d="M22 5h-4" /> <path d="M4 17v2" /> <path d="M5 18H3" /> </svg>Why partner with us?<svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></summary><ul class="pf-checks lt"><li><i><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></i>Access to Qualified Students</li><li><i><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></i>Global Visibility &amp; Promotion</li><li><i><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></i>End-to-End Application Support</li><li><i><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg></i>Long-Term Partnership Growth</li></ul></details>
+    <form class="pf-form" id="pf-inst-form" novalidate></form>
+    <div class="pf-fail" role="alert" hidden></div>
+    <div class="pf-res" hidden></div>
+   </div>
+   <div class="pf-foot">
+    <p class="pf-meta"><svg class="ic-s" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /> </svg><span>Step <b class="pf-n">1</b> of 3 · about 2 minutes</span></p>
+    <button type="button" class="btn btn-o pf-back" hidden><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg><span>Back</span></button>
+    <button type="submit" class="btn btn-g pf-go" form="pf-inst-form"><span>Continue</span><svg class="ic" aria-hidden="true" focusable="false"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></button>
+   </div>
+  </div>
+ </div>
+</div>
+<datalist id="dl-cities"><option value="Delhi"><option value="New Delhi"><option value="Noida"><option value="Gurugram"><option value="Ghaziabad"><option value="Faridabad"><option value="Mumbai"><option value="Pune"><option value="Bengaluru"><option value="Hyderabad"><option value="Chennai"><option value="Kolkata"><option value="Ahmedabad"><option value="Surat"><option value="Vadodara"><option value="Rajkot"><option value="Jaipur"><option value="Lucknow"><option value="Kanpur"><option value="Varanasi"><option value="Chandigarh"><option value="Mohali"><option value="Ludhiana"><option value="Amritsar"><option value="Jalandhar"><option value="Dehradun"><option value="Indore"><option value="Bhopal"><option value="Nagpur"><option value="Nashik"><option value="Aurangabad"><option value="Kochi"><option value="Thiruvananthapuram"><option value="Coimbatore"><option value="Madurai"><option value="Visakhapatnam"><option value="Vijayawada"><option value="Mangaluru"><option value="Mysuru"><option value="Patna"><option value="Ranchi"><option value="Raipur"><option value="Bhubaneswar"><option value="Guwahati"><option value="Jammu"><option value="Srinagar"></datalist><datalist id="dl-roles"><option value="International Recruitment Manager"><option value="Regional Manager – South Asia"><option value="Director of International Admissions"><option value="Partnerships Manager"><option value="Admissions Officer"><option value="International Marketing Manager"></datalist>
+<p class="sr" id="pf-live" aria-live="polite"></p>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="application/json" id="page-data">{"site": "https://www.studentschoice.in", "wa": "919801821680", "phone": "+91 98018 21680", "tel": "+919801821680", "email": "info@studentschoice.in", "dead": ["/media", "/team", "/terms", "/privacy", "/tools", "/login", "/refer"], "icons": {"check": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M20 6 9 17l-5-5\" /> \u003c/svg>", "x": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M18 6 6 18\" /> \u003cpath d=\"m6 6 12 12\" /> \u003c/svg>", "arrow-right": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M5 12h14\" /> \u003cpath d=\"m12 5 7 7-7 7\" /> \u003c/svg>", "arrow-left": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"m12 19-7-7 7-7\" /> \u003cpath d=\"M19 12H5\" /> \u003c/svg>", "triangle-alert": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> \u003cpath d=\"M12 9v4\" /> \u003cpath d=\"M12 17h.01\" /> \u003c/svg>", "info": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003ccircle cx=\"12\" cy=\"12\" r=\"10\" /> \u003cpath d=\"M12 16v-4\" /> \u003cpath d=\"M12 8h.01\" /> \u003c/svg>", "eye": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> \u003ccircle cx=\"12\" cy=\"12\" r=\"3\" /> \u003c/svg>", "phone": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\" /> \u003c/svg>", "mail": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003crect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" /> \u003cpath d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\" /> \u003c/svg>", "message-circle": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\" /> \u003c/svg>", "pen-line": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M12 20h9\" /> \u003cpath d=\"M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z\" /> \u003c/svg>", "lock": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003crect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> \u003cpath d=\"M7 11V7a5 5 0 0 1 10 0v4\" /> \u003c/svg>", "circle-alert": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003ccircle cx=\"12\" cy=\"12\" r=\"10\" /> \u003cline x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\" /> \u003cline x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\" /> \u003c/svg>", "send-horizontal": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z\" /> \u003cpath d=\"M6 12h16\" /> \u003c/svg>", "clock": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003ccircle cx=\"12\" cy=\"12\" r=\"10\" /> \u003cpolyline points=\"12 6 12 12 16 14\" /> \u003c/svg>", "user-round": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003ccircle cx=\"12\" cy=\"8\" r=\"5\" /> \u003cpath d=\"M20 21a8 8 0 0 0-16 0\" /> \u003c/svg>", "building-2": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\" /> \u003cpath d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\" /> \u003cpath d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\" /> \u003cpath d=\"M10 6h4\" /> \u003cpath d=\"M10 10h4\" /> \u003cpath d=\"M10 14h4\" /> \u003cpath d=\"M10 18h4\" /> \u003c/svg>", "handshake": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"m11 17 2 2a1 1 0 1 0 3-3\" /> \u003cpath d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\" /> \u003cpath d=\"m21 3 1 11h-2\" /> \u003cpath d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\" /> \u003cpath d=\"M3 4h8\" /> \u003c/svg>", "briefcase-business": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M12 12h.01\" /> \u003cpath d=\"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2\" /> \u003cpath d=\"M22 13a18.15 18.15 0 0 1-20 0\" /> \u003crect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" /> \u003c/svg>", "badge-check": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\" /> \u003cpath d=\"m9 12 2 2 4-4\" /> \u003c/svg>", "map-pin": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> \u003ccircle cx=\"12\" cy=\"10\" r=\"3\" /> \u003c/svg>", "video": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5\" /> \u003crect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\" /> \u003c/svg>", "graduation-cap": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /> \u003cpath d=\"M22 10v6\" /> \u003cpath d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" /> \u003c/svg>", "book-open": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M12 7v14\" /> \u003cpath d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" /> \u003c/svg>", "landmark": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cline x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\" /> \u003cline x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\" /> \u003cline x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\" /> \u003cline x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\" /> \u003cline x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\" /> \u003cpolygon points=\"12 2 20 7 4 7\" /> \u003c/svg>", "laptop": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16\" /> \u003c/svg>", "plane": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z\" /> \u003c/svg>", "circle-help": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003ccircle cx=\"12\" cy=\"12\" r=\"10\" /> \u003cpath d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" /> \u003cpath d=\"M12 17h.01\" /> \u003c/svg>", "wallet": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /> \u003cpath d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" /> \u003c/svg>", "school": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M14 22v-4a2 2 0 1 0-4 0v4\" /> \u003cpath d=\"m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10\" /> \u003cpath d=\"M18 5v17\" /> \u003cpath d=\"m4 6 7.106-3.553a2 2 0 0 1 1.788 0L20 6\" /> \u003cpath d=\"M6 5v17\" /> \u003ccircle cx=\"12\" cy=\"9\" r=\"2\" /> \u003c/svg>", "stamp": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M5 22h14\" /> \u003cpath d=\"M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.26-1.3-.73-1.77Z\" /> \u003cpath d=\"M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-3-3c-1.66 0-3 1-3 3s1 2 1 3.5V13\" /> \u003c/svg>", "globe": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003ccircle cx=\"12\" cy=\"12\" r=\"10\" /> \u003cpath d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" /> \u003cpath d=\"M2 12h20\" /> \u003c/svg>", "layers": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z\" /> \u003cpath d=\"m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65\" /> \u003cpath d=\"m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65\" /> \u003c/svg>", "message-square-text": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\" /> \u003cpath d=\"M13 8H7\" /> \u003cpath d=\"M17 12H7\" /> \u003c/svg>", "users-round": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M18 21a8 8 0 0 0-16 0\" /> \u003ccircle cx=\"10\" cy=\"8\" r=\"5\" /> \u003cpath d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\" /> \u003c/svg>", "megaphone": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"m3 11 18-5v12L3 14v-3z\" /> \u003cpath d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\" /> \u003c/svg>", "presentation": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M2 3h20\" /> \u003cpath d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\" /> \u003cpath d=\"m7 21 5-5 5 5\" /> \u003c/svg>", "file-check": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /> \u003cpath d=\"M14 2v4a2 2 0 0 0 2 2h4\" /> \u003cpath d=\"m9 15 2 2 4-4\" /> \u003c/svg>", "award": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\" /> \u003ccircle cx=\"12\" cy=\"8\" r=\"6\" /> \u003c/svg>", "bell-ring": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\" /> \u003cpath d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\" /> \u003cpath d=\"M4 2C2.8 3.7 2 5.7 2 8\" /> \u003cpath d=\"M22 8c0-2.3-.8-4.3-2-6\" /> \u003c/svg>", "external-link": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M15 3h6v6\" /> \u003cpath d=\"M10 14 21 3\" /> \u003cpath d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" /> \u003c/svg>", "copy": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003crect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> \u003cpath d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" /> \u003c/svg>", "sparkles": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpath d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" /> \u003cpath d=\"M20 3v4\" /> \u003cpath d=\"M22 5h-4\" /> \u003cpath d=\"M4 17v2\" /> \u003cpath d=\"M5 18H3\" /> \u003c/svg>", "inbox": "\u003csvg class=\"ic\" aria-hidden=\"true\" focusable=\"false\"  xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > \u003cpolyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\" /> \u003cpath d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\" /> \u003c/svg>"}, "dial": [["IN", "+91"], ["US", "+1"], ["GB", "+44"], ["CA", "+1"], ["AU", "+61"], ["DE", "+49"], ["IE", "+353"], ["FR", "+33"], ["NZ", "+64"], ["IT", "+39"], ["ES", "+34"], ["CH", "+41"], ["SG", "+65"], ["AE", "+971"], ["NL", "+31"], ["SE", "+46"], ["FI", "+358"], ["DK", "+45"], ["PL", "+48"], ["MT", "+356"], ["CY", "+357"], ["HU", "+36"], ["CZ", "+420"], ["AT", "+43"], ["BE", "+32"], ["LT", "+370"], ["LV", "+371"], ["JP", "+81"], ["KR", "+82"], ["MY", "+60"], ["MU", "+230"], ["NP", "+977"], ["BD", "+880"], ["LK", "+94"]], "forms": {"agent": {"id": "agent", "hash": "become-partner", "kicker": "For consultants & agents", "title": "Become a Partner", "intro": "Partner with us and get access to 1000+ universities and high-quality student leads.", "img": "img/agents.jpg", "thumbAlt": "", "checks": ["High-Quality Leads", "Attractive Commission", "Fast Application Process", "Dedicated Partner Support"], "next": [["We review your details", "We look at your business and the students you work with."], ["Intro call", "Our team calls you to talk through referrals, commission and support."], ["Agreement & onboarding", "Sign the partner agreement and start referring students."]], "submit": "Submit application", "done": "We’ve received your partner application.", "steps": [{"label": "About you", "icon": "user-round", "title": "Let’s start with you", "sub": "We’ll use these details to get in touch about the partnership.", "fields": [{"n": "name", "t": "text", "l": "Full name", "ac": "name", "ph": "e.g. Rohit Sharma", "half": 1, "req": 1}, {"n": "phone", "t": "tel", "l": "Mobile / WhatsApp number", "cc": "IN", "half": 1, "req": 1}, {"n": "email", "t": "email", "l": "Email", "ac": "email", "ph": "you@yourcompany.com", "half": 1, "req": 1}, {"n": "city", "t": "text", "l": "City", "ac": "address-level2", "ph": "e.g. Jaipur", "list": "dl-cities", "half": 1, "req": 1, "hint": "Where your office is based."}]}, {"label": "Your business", "icon": "briefcase-business", "title": "Tell us about your business", "sub": "This helps us understand how we can work together.", "fields": [{"n": "org", "t": "text", "l": "Business or agency name", "ac": "organization", "ph": "e.g. Global Pathways Consultants", "req": 1}, {"n": "type", "t": "one", "l": "What best describes you?", "req": 1, "other": "Tell us what you do", "opts": [["consultant", "Education consultant", "graduation-cap"], ["coaching", "Coaching institute", "book-open"], ["finance", "Financial advisor / loan DSA", "landmark"], ["edtech", "Ed-tech platform", "laptop"], ["travel", "Travel agency", "plane"], ["hr", "HR consultancy", "briefcase-business"], ["freelance", "Independent counsellor", "user-round"], ["other", "Other", "circle-help"]]}, {"n": "volume", "t": "one", "l": "Students you help each year", "pills": 1, "req": 1, "opts": [["0", "Just starting"], ["1-10", "1–10"], ["11-50", "11–50"], ["51-200", "51–200"], ["200+", "200+"]]}, {"n": "years", "t": "one", "l": "Years in business", "pills": 1, "req": 1, "opts": [["\u003c1", "Under 1 year"], ["1-3", "1–3 years"], ["3-5", "3–5 years"], ["5+", "5+ years"]]}, {"n": "web", "t": "text", "l": "Website or Instagram", "opt": 1, "ph": "yourwebsite.com or @yourhandle", "ac": "url"}]}, {"label": "Partnership", "icon": "handshake", "title": "How would you like to work with us?", "sub": "Pick everything that applies.", "fields": [{"n": "interest", "t": "many", "l": "What would you like to partner on?", "req": 1, "opts": [["loans", "Education loans", "wallet"], ["admissions", "University admissions", "school"], ["visa", "Visa & documentation", "stamp"], ["complete", "Complete study-abroad support", "globe"]]}, {"n": "dest", "t": "many", "l": "Where do your students want to study?", "opt": 1, "pills": 1, "flags": 1, "opts": [["us", "USA"], ["gb", "UK"], ["ca", "Canada"], ["au", "Australia"], ["de", "Germany"], ["ie", "Ireland"], ["fr", "France"], ["nz", "New Zealand"], ["other", "Other"]]}, {"n": "heard", "t": "select", "l": "How did you hear about us?", "opt": 1, "opts": ["Google search", "Instagram", "LinkedIn", "Facebook", "YouTube", "A partner or friend", "Education fair or event", "Other"]}, {"n": "msg", "t": "area", "l": "Anything else we should know?", "opt": 1, "ph": "e.g. Most of our students go to the UK for a Master’s and need collateral-free loans."}, {"n": "consent", "t": "consent", "req": 1}]}]}, "inst": {"id": "inst", "hash": "partner-with-us", "kicker": "For institutions & universities", "title": "Partner With Us", "intro": "Expand your global reach and recruit the right students by partnering with us.", "img": "img/institutions.jpg", "thumbAlt": "", "checks": ["Access to Qualified Students", "Global Visibility & Promotion", "End-to-End Application Support", "Long-Term Partnership Growth"], "next": [["We review your request", "Our team looks at your institution and programmes."], ["First conversation", "A video call, an email proposal or a visit to our New Delhi office – your choice."], ["Partnership plan", "We agree on recruitment, promotion and student support together."]], "submit": "Send request", "done": "We’ve received your partnership request.", "steps": [{"label": "About you", "icon": "user-round", "title": "Who should we get in touch with?", "sub": "Our team will contact you directly.", "fields": [{"n": "name", "t": "text", "l": "Full name", "ac": "name", "ph": "e.g. Sarah Thompson", "half": 1, "req": 1}, {"n": "role", "t": "text", "l": "Job title", "ac": "organization-title", "ph": "e.g. Recruitment Manager", "list": "dl-roles", "half": 1, "req": 1}, {"n": "email", "t": "email", "l": "Work email", "ac": "email", "ph": "name@university.edu", "work": 1, "half": 1, "req": 1}, {"n": "country", "t": "select", "l": "Country", "half": 1, "req": 1, "ph": "Select country", "opts": [["US", "United States"], ["GB", "United Kingdom"], ["CA", "Canada"], ["AU", "Australia"], ["DE", "Germany"], ["IE", "Ireland"], ["FR", "France"], ["NZ", "New Zealand"], ["IT", "Italy"], ["ES", "Spain"], ["CH", "Switzerland"], ["SG", "Singapore"], ["AE", "United Arab Emirates"], ["NL", "Netherlands"], ["SE", "Sweden"], ["FI", "Finland"], ["DK", "Denmark"], ["PL", "Poland"], ["MT", "Malta"], ["CY", "Cyprus"], ["HU", "Hungary"], ["CZ", "Czech Republic"], ["AT", "Austria"], ["BE", "Belgium"], ["LT", "Lithuania"], ["LV", "Latvia"], ["JP", "Japan"], ["KR", "South Korea"], ["MY", "Malaysia"], ["MU", "Mauritius"], ["IN", "India"], ["OT", "Other"]], "setsCC": "phone"}, {"n": "phone", "t": "tel", "l": "Phone or WhatsApp", "cc": "GB", "req": 1, "half": 1}]}, {"label": "Institution", "icon": "building-2", "title": "About your institution", "sub": "Tell us what you offer and who you’d like to recruit.", "fields": [{"n": "org", "t": "text", "l": "Institution name", "ac": "organization", "ph": "e.g. University of Northbridge", "half": 1, "req": 1}, {"n": "web", "t": "url", "l": "Website", "ac": "url", "ph": "www.youruniversity.edu", "half": 1, "req": 1}, {"n": "itype", "t": "one", "l": "Type of institution", "req": 1, "other": "Tell us the type", "opts": [["university", "University", "landmark"], ["college", "College / polytechnic", "school"], ["bschool", "Business school", "briefcase-business"], ["pathway", "Pathway / foundation provider", "layers"], ["language", "Language school", "message-square-text"], ["other", "Other", "circle-help"]]}, {"n": "levels", "t": "many", "l": "Programmes you’d like to promote", "pills": 1, "req": 1, "opts": [["ug", "Undergraduate"], ["pg", "Postgraduate / Master’s"], ["mba", "MBA"], ["phd", "PhD / research"], ["diploma", "Diploma / certificate"], ["foundation", "Foundation / pathway"]]}, {"n": "goal", "t": "one", "l": "Students you’d like to recruit from India each year", "pills": 1, "req": 1, "opts": [["explore", "Just exploring"], ["\u003c25", "Up to 25"], ["26-100", "26–100"], ["100+", "100+"]]}]}, {"label": "Partnership", "icon": "handshake", "title": "What would you like to explore?", "sub": "Pick everything that interests you.", "fields": [{"n": "interest", "t": "many", "l": "Areas of interest", "req": 1, "opts": [["recruit", "Student recruitment from India", "users-round"], ["loans", "Education-loan guidance for admitted students", "wallet"], ["visibility", "Brand visibility & promotion", "megaphone"], ["events", "Webinars, fairs & roadshows", "presentation"], ["applications", "Application & document support", "file-check"], ["scholarships", "Scholarship promotion", "award"]]}, {"n": "india", "t": "one", "l": "Your presence in India today", "pills": 1, "opt": 1, "opts": [["new", "New to India"], ["agents", "Work with a few agents"], ["office", "Have an India team or office"]]}, {"n": "nextstep", "t": "one", "l": "Preferred next step", "req": 1, "opts": [["call", "Video call", "video"], ["proposal", "Email me a proposal", "mail"], ["visit", "Meet at our New Delhi office", "map-pin"]]}, {"n": "msg", "t": "area", "l": "Anything else we should know?", "opt": 1, "ph": "e.g. We’re looking to grow postgraduate STEM enrolments from India for the September intake."}, {"n": "consent", "t": "consent", "req": 1}]}]}}}</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const D=JSON.parse($('#page-data').textContent), I=D.icons;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const toastEl=$('#toast'); let toastT;
+function toast(msg,ms=5200){ toastEl.textContent=msg; toastEl.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>toastEl.classList.remove('show'),ms); }
+const liveEl=$('#pf-live'); function say(t){ liveEl.textContent=''; setTimeout(()=>{ liveEl.textContent=t; },60); }
+
+/* INTEGRATION POINT – empty in this preview, so nothing is sent anywhere.
+   PARTNER_ENDPOINT receives POST application/json: { form, answers, labels, meta }.
+   The server must: validate again; treat meta.hp (hidden honeypot) as likely spam and add a rate limit (optionally Cloudflare Turnstile);
+   save the enquiry (CRM, Google Sheet or database); email the auto-reply to the partner; alert the partnerships team (email and/or WhatsApp);
+   then answer { ok:true, ref:"SCP-…" } – or { ok:false, error:"…" } so the form shows the retry message. */
+const PARTNER_ENDPOINT='';
+const PREVIEW=!PARTNER_ENDPOINT;
+
+/* ---------- header, drawer, preview link guard ---------- */
+const dds=$$('.dd'), hoverable=()=>matchMedia('(hover:hover) and (pointer:fine)').matches;
+function closeDD(li){ $('.nav-l',li).setAttribute('aria-expanded','false'); $('.dd-panel',li).classList.remove('open'); }
+dds.forEach(li=>{ const b=$('.nav-l',li), p=$('.dd-panel',li); let t;
+  const open=()=>{ dds.forEach(x=>{ if(x!==li) closeDD(x); }); b.setAttribute('aria-expanded','true'); p.classList.add('open'); };
+  b.addEventListener('click',e=>{ e.stopPropagation(); if(hoverable()){ open(); return; } b.getAttribute('aria-expanded')==='true'?closeDD(li):open(); });
+  li.addEventListener('mouseenter',()=>{ if(hoverable()){ clearTimeout(t); open(); } });
+  li.addEventListener('mouseleave',()=>{ if(hoverable()) t=setTimeout(()=>closeDD(li),180); });
+  li.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeDD(li); b.focus(); } });
+  li.addEventListener('focusout',e=>{ if(!li.contains(e.relatedTarget)) closeDD(li); });
+});
+document.addEventListener('click',e=>{ if(!e.target.closest('.dd')) dds.forEach(closeDD); });
+const burger=$('.burger'), drawer=$('#drawer');
+function setDrawer(o){ burger.setAttribute('aria-expanded',String(o)); burger.setAttribute('aria-label',o?'Close menu':'Open menu'); drawer.hidden=!o; document.body.style.overflow=o?'hidden':''; }
+burger.addEventListener('click',()=>setDrawer(drawer.hidden));
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&!drawer.hidden&&!openSt){ setDrawer(false); burger.focus(); } });
+addEventListener('resize',()=>{ if(innerWidth>1180&&!drawer.hidden) setDrawer(false); });
+document.addEventListener('click',e=>{ const a=e.target.closest('a[href]'); if(!a) return; const h=a.getAttribute('href');
+  if(h.indexOf(D.site)===0){ const p=h.slice(D.site.length).split(/[?#]/)[0]; if(D.dead.indexOf(p)>-1){ e.preventDefault(); toast('Preview note: '+p+' returns “page not found” on studentschoice.in today. Create this page before launch.'); } } });
+document.addEventListener('click',e=>{ const a=e.target.closest('[data-student]'); if(!a) return; e.preventDefault();
+  toast('Preview: the Students card keeps its current consultation form. This preview covers the two partner forms.'); });
+
+/* ---------- form building ---------- */
+const DIAL=D.dial, codeOf=iso=>((DIAL.find(d=>d[0]===iso)||[])[1]||'');
+const FREE=['gmail.com','googlemail.com','yahoo.com','yahoo.co.in','yahoo.co.uk','ymail.com','hotmail.com','hotmail.co.uk','outlook.com','live.com','msn.com','icloud.com','me.com','aol.com','rediffmail.com','proton.me','protonmail.com','gmx.com','zoho.com','mail.com'];
+const TYPO={'gmial.com':'gmail.com','gmai.com':'gmail.com','gamil.com':'gmail.com','gnail.com':'gmail.com','gmal.com':'gmail.com','gmail.co':'gmail.com','gmail.con':'gmail.com','gmail.cm':'gmail.com',
+  'yaho.com':'yahoo.com','yahooo.com':'yahoo.com','yahoo.con':'yahoo.com','yahoo.co.i':'yahoo.co.in','hotmial.com':'hotmail.com','hotmail.con':'hotmail.com','outlok.com':'outlook.com','outlook.con':'outlook.com',
+  'rediffmail.co':'rediffmail.com','redifmail.com':'rediffmail.com'};
+const isArr=Array.isArray;
+const optLabel=(fd,v)=>{ const o=fd.opts.find(o=>(isArr(o)?o[0]:o)===v); return o?(isArr(o)?o[1]:o):v; };
+
+function fieldHTML(fm,fd){
+  const id=fm.id+'-'+fd.n, opt=fd.opt?' <span class="opt-t">(optional)</span>':'';
+  const err=`<p class="ferr" id="${id}-e"></p>`, hint=fd.hint?`<p class="fh" id="${id}-h">${esc(fd.hint)}</p>`:'';
+  const desc=`aria-describedby="${fd.hint?id+'-h ':''}${id}-e"`, cls='f'+(fd.half?' half':'');
+  const ph=fd.ph?` placeholder="${esc(fd.ph)}"`:'', ac=fd.ac?` autocomplete="${fd.ac}"`:'';
+  const lab=`<label class="lab" for="${id}">${esc(fd.l)}${opt}</label>`;
+  switch(fd.t){
+    case 'text': case 'email': case 'url': {
+      const more=fd.t==='email'?' type="email" inputmode="email" autocapitalize="off" spellcheck="false"':(fd.t==='url'?' type="text" inputmode="url" autocapitalize="off" spellcheck="false"':' type="text"');
+      const tip=fd.t==='email'?`<p class="tip" id="${id}-t" hidden></p>`:'';
+      return `<div class="${cls}" data-f="${fd.n}">${lab}<input class="in" id="${id}" name="${fd.n}"${more}${ac}${ph}${fd.list?` list="${fd.list}"`:''} maxlength="120" ${desc}>${hint}${tip}${err}</div>`; }
+    case 'tel':
+      return `<div class="${cls}" data-f="${fd.n}">${lab}<div class="tel"><select class="in cc" id="${id}-cc" name="${fd.n}_cc" aria-label="Country code">${DIAL.map(([iso,c])=>`<option value="${iso}"${iso===fd.cc?' selected':''}>${iso} ${c}</option>`).join('')}</select><input class="in" id="${id}" name="${fd.n}" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="${fd.cc==='IN'?'98765 43210':'Phone number'}" ${desc}></div>${err}</div>`;
+    case 'select':
+      return `<div class="${cls}" data-f="${fd.n}">${lab}<select class="in ph" id="${id}" name="${fd.n}" ${desc}><option value="">${esc(fd.ph||'Select an option')}</option>${fd.opts.map(o=>isArr(o)?`<option value="${esc(o[0])}">${esc(o[1])}</option>`:`<option>${esc(o)}</option>`).join('')}</select>${err}</div>`;
+    case 'area':
+      return `<div class="${cls}" data-f="${fd.n}">${lab}<textarea class="in" id="${id}" name="${fd.n}" rows="3" maxlength="600"${ph} ${desc}></textarea><span class="cnt" aria-hidden="true">0 / 600</span>${err}</div>`;
+    case 'one': case 'many': {
+      const type=fd.t==='one'?'radio':'checkbox';
+      const tiles=fd.opts.map(([v,l,ic])=>{ const lead=fd.flags?(v==='other'?'':`<img src="img/flags/${v}.png" alt="" width="22" height="16">`):(ic?`<span class="opt-ico">${I[ic]||''}</span>`:'');
+        return `<label class="opt"><input type="${type}" name="${fd.n}" value="${esc(v)}"><span class="opt-i">${lead}<span>${esc(l)}</span><span class="opt-ck">${I.check}</span></span></label>`; }).join('');
+      const other=fd.other?`<div class="other" hidden><label class="sr" for="${id}-other">${esc(fd.other)}</label><input class="in" id="${id}-other" name="${fd.n}_other" type="text" maxlength="80" placeholder="${esc(fd.other)} (optional)"></div>`:'';
+      const extra=fd.t==='many'&&!fd.opt?' <span class="opt-t">(pick all that apply)</span>':'';
+      return `<fieldset class="${cls}" data-f="${fd.n}" id="${id}" aria-describedby="${id}-e"><legend class="lab">${esc(fd.l)}${opt}${extra}</legend><div class="opts${fd.pills?' pills':''}">${tiles}</div>${other}${err}</fieldset>`; }
+    case 'consent':
+      return `<div class="f" data-f="consent"><label class="cons"><input type="checkbox" name="consent" id="${id}" aria-describedby="${id}-e"><span class="box">${I.check}</span><span>I agree that Students Choice may contact me by phone, WhatsApp or email about this partnership enquiry. Read our <a href="${D.site}/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>${err}</div>`;
+  }
+  return '';
+}
+function stepHTML(fm,s,k){
+  return `<section class="pf-step" data-k="${k}"${k?' hidden':''} aria-labelledby="${fm.id}-s${k}">
+   <p class="pf-sn">Step ${k+1} of ${fm.steps.length}</p><h3 id="${fm.id}-s${k}" tabindex="-1">${esc(s.title)}</h3><p class="pf-ss">${esc(s.sub)}</p>
+   <div class="fg">${s.fields.map(fd=>fieldHTML(fm,fd)).join('')}</div></section>`;
+}
+const HP='<div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>';
+
+/* ---------- values and checks ---------- */
+const NAME_RE=/\p{L}[\s\S]*\p{L}/u, EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, URL_RE=/^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?(\/\S*)?$/i;
+function phoneDigits(iso,num){ let d=String(num).replace(/\D/g,'');
+  if(iso==='IN'){ if(d.length===12&&d.startsWith('91')) d=d.slice(2); else if(d.length===11&&d.startsWith('0')) d=d.slice(1); return /^[6-9]\d{9}$/.test(d)?d:null; }
+  d=d.replace(/^0+/,''); return d.length>=6&&d.length<=14?d:null; }
+function fmtPhone(iso,d){ const c=codeOf(iso); if(!d) return ''; return iso==='IN'&&d.length===10?`${c} ${d.slice(0,5)} ${d.slice(5)}`:`${c} ${d}`; }
+function val(st,fd){ const f=st.form;
+  if(fd.t==='one') return (f.querySelector(`input[name="${fd.n}"]:checked`)||{}).value||'';
+  if(fd.t==='many') return $$(`input[name="${fd.n}"]:checked`,f).map(x=>x.value);
+  if(fd.t==='consent') return f.elements.namedItem('consent').checked;
+  if(fd.t==='tel') return {iso:f.elements.namedItem(fd.n+'_cc').value, num:f.elements.namedItem(fd.n).value.trim()};
+  return f.elements.namedItem(fd.n).value.trim(); }
+function check(st,fd){ const v=val(st,fd), agent=st.fm.id==='agent';
+  switch(fd.t){
+    case 'text':
+      if(!v) return fd.req?({name:'Please enter your full name.',city:'Please enter your city.',role:'Please enter your job title.',org:agent?'Please enter your business or agency name.':'Please enter your institution’s name.'}[fd.n]||'Please fill this in.'):'';
+      if(fd.n==='name'&&!NAME_RE.test(v)) return 'Please enter your full name.';
+      if(v.length<2) return 'Please enter at least 2 characters.'; return '';
+    case 'email': if(!v) return 'Please enter your email address.'; if(!EMAIL_RE.test(v)) return 'Please enter a valid email address, like name@company.com.'; return '';
+    case 'url': if(!v) return fd.req?'Please enter your institution’s website.':''; if(!URL_RE.test(v)) return 'Please enter a valid website, like www.youruniversity.edu.'; return '';
+    case 'tel': if(!v.num) return 'Please enter your phone number.'; if(!phoneDigits(v.iso,v.num)) return v.iso==='IN'?'Please enter a valid 10-digit mobile number.':'Please enter a valid phone number, without the country code.'; return '';
+    case 'select': return !v&&fd.req?'Please select your country.':'';
+    case 'one': return !v&&fd.req?'Please choose one option.':'';
+    case 'many': return !v.length&&fd.req?'Please choose at least one option.':'';
+    case 'consent': return v?'':'Please tick this box so our team can contact you.';
+  }
+  return ''; }
+function wrapOf(st,n){ return $(`[data-f="${n}"]`,st.form); }
+function showErr(st,fd,msg){ const w=wrapOf(st,fd.n), e=$('.ferr',w);
+  w.classList.toggle('bad',!!msg); e.innerHTML=msg?`${I['circle-alert']}<span>${esc(msg)}</span>`:'';
+  $$('.in',w).forEach(x=>{ if(x.name.endsWith('_other')||x.classList.contains('cc')) return; msg?x.setAttribute('aria-invalid','true'):x.removeAttribute('aria-invalid'); }); }
+function vStep(st,k){ const bad=[]; st.fm.steps[k].fields.forEach(fd=>{ const m=check(st,fd); showErr(st,fd,m); st.shown[fd.n]=true; if(m) bad.push(fd); }); return bad; }
+function emailTip(st,fd){ const inp=st.form.elements.namedItem(fd.n), tip=$('#'+st.fm.id+'-'+fd.n+'-t'); const v=inp.value.trim().toLowerCase(), at=v.lastIndexOf('@'), dom=at>0?v.slice(at+1):'';
+  if(TYPO[dom]){ const fix=v.slice(0,at)+'@'+TYPO[dom]; tip.innerHTML=`${I.info}<span>Did you mean <button type="button" data-fix="${esc(fix)}" data-for="${fd.n}">${esc(fix)}</button>?</span>`; tip.hidden=false; return; }
+  if(fd.work&&FREE.includes(dom)){ tip.innerHTML=`${I.info}<span>Tip: an email at your institution’s own domain helps us verify your request faster.</span>`; tip.hidden=false; return; }
+  tip.hidden=true; tip.innerHTML=''; }
+
+/* ---------- per-form state ---------- */
+const F={}; let openSt=null;
+const fieldsOf=fm=>fm.steps.flatMap(s=>s.fields), defOf=(fm,n)=>fieldsOf(fm).find(fd=>fd.n===n);
+Object.values(D.forms).forEach(fm=>{
+  const root=$('#pf-'+fm.id), form=$('form',root);
+  form.innerHTML=fm.steps.map((s,k)=>stepHTML(fm,s,k)).join('')+HP;
+  const st={fm,root,form,dlg:$('.pf-dlg',root),body:$('.pf-body',root),foot:$('.pf-foot',root),go:$('.pf-go',root),back:$('.pf-back',root),n:$('.pf-n',root),
+    res:$('.pf-res',root),fail:$('.pf-fail',root),why:$('.pf-why',root),steps:$$('.pf-step',root),dots:$$('.pf-stepper li',root),
+    k:0,shown:{},dirty:false,done:false,busy:false,opener:null,cta:'',ccTouched:false,hideT:0};
+  F[fm.id]=st;
+  const wa=$('[data-wa]',root); if(wa) wa.href=`https://wa.me/${D.wa}?text=${encodeURIComponent(fm.id==='agent'?'Hi Students Choice, I’d like to know more about becoming a partner (consultant / agent).':'Hi Students Choice, I’d like to discuss a partnership for our institution.')}`;
+  root.addEventListener('click',e=>{ if(e.target.closest('[data-close]')) close(st); });
+  form.addEventListener('submit',e=>{ e.preventDefault(); next(st); });
+  st.back.addEventListener('click',()=>{ if(st.k>0) setStep(st,st.k-1,-1); });
+  form.addEventListener('input',e=>{ st.dirty=true; const w=e.target.closest('[data-f]'); if(!w) return; const fd=defOf(fm,w.dataset.f); if(!fd) return;
+    if(e.target.tagName==='TEXTAREA'){ const c=$('.cnt',w); if(c) c.textContent=e.target.value.length+' / 600'; }
+    if(fd.t==='email') emailTip(st,fd);
+    if(st.shown[fd.n]&&w.classList.contains('bad')) showErr(st,fd,check(st,fd)); });
+  form.addEventListener('change',e=>{ st.dirty=true; const t=e.target, w=t.closest('[data-f]'); if(!w) return; const fd=defOf(fm,w.dataset.f); if(!fd) return;
+    if(t.classList.contains('cc')){ st.ccTouched=true; const inp=form.elements.namedItem(fd.n); inp.placeholder=t.value==='IN'?'98765 43210':'Phone number'; if(st.shown[fd.n]&&inp.value) showErr(st,fd,check(st,fd)); return; }
+    if(t.tagName==='SELECT'){ t.classList.toggle('ph',!t.value);
+      if(fd.setsCC&&t.value&&!st.ccTouched&&DIAL.some(d=>d[0]===t.value)){ const cc=form.elements.namedItem(fd.setsCC+'_cc'); cc.value=t.value; form.elements.namedItem(fd.setsCC).placeholder=t.value==='IN'?'98765 43210':'Phone number'; } }
+    if(t.type==='radio'||t.type==='checkbox'){ const l=t.closest('.opt'); if(l&&!reduce){ l.classList.remove('pop'); void l.offsetWidth; l.classList.add('pop'); }
+      if(fd.other){ const o=$('.other',w); const on=val(st,fd)==='other'; o.hidden=!on; if(on&&t.value==='other') setTimeout(()=>$('input',o).focus({preventScroll:true}),30); } }
+    if(st.shown[fd.n]||w.classList.contains('bad')||t.type==='radio'||t.type==='checkbox') showErr(st,fd,check(st,fd)); });
+  form.addEventListener('focusout',e=>{ const t=e.target, w=t.closest('[data-f]'); if(!w||!t.classList.contains('in')||t.classList.contains('cc')||t.name.endsWith('_other')) return; const fd=defOf(fm,w.dataset.f); if(!fd||fd.t==='area') return;
+    if(t.value.trim()){ st.shown[fd.n]=true; showErr(st,fd,check(st,fd)); } });
+  form.addEventListener('click',e=>{ const b=e.target.closest('[data-fix]'); if(!b) return; const inp=form.elements.namedItem(b.dataset.for); inp.value=b.dataset.fix; const fd=defOf(fm,b.dataset.for); emailTip(st,fd); showErr(st,fd,check(st,fd)); inp.focus(); });
+});
+
+/* ---------- steps ---------- */
+function setStep(st,k,dir){
+  st.k=k; const last=k===st.fm.steps.length-1;
+  st.steps.forEach((s,i)=>{ s.hidden=i!==k; s.classList.remove('in-r','in-l'); });
+  const cur=st.steps[k]; if(dir&&!reduce){ void cur.offsetWidth; cur.classList.add(dir>0?'in-r':'in-l'); }
+  st.dots.forEach((li,i)=>{ li.classList.toggle('done',i<k); li.classList.toggle('cur',i===k); i===k?li.setAttribute('aria-current','step'):li.removeAttribute('aria-current'); });
+  st.back.hidden=k===0; st.n.textContent=k+1; st.why.hidden=k!==0; st.fail.hidden=true;
+  st.go.innerHTML=last?`<span>${esc(st.fm.submit)}</span>${I['send-horizontal']}`:`<span>Continue</span>${I['arrow-right']}`;
+  st.body.scrollTop=0;
+  if(dir){ $('h3',cur).focus({preventScroll:true}); say(`Step ${k+1} of ${st.fm.steps.length}: ${st.fm.steps[k].title}`); }
+}
+function focusBad(st,fd){ const w=wrapOf(st,fd.n);
+  const el=fd.t==='one'||fd.t==='many'||fd.t==='consent'?$('input',w):fd.t==='tel'?st.form.elements.namedItem(fd.n):$('.in',w);
+  w.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'}); if(el) el.focus({preventScroll:true}); }
+function next(st){
+  if(st.busy) return;
+  const bad=vStep(st,st.k);
+  if(bad.length){ focusBad(st,bad[0]); say(bad.length===1?'Please fix 1 field to continue.':`Please fix ${bad.length} fields to continue.`); return; }
+  if(st.k<st.fm.steps.length-1){ setStep(st,st.k+1,1); return; }
+  send(st);
+}
+
+/* ---------- submit ---------- */
+function collect(st){
+  const fm=st.fm, answers={}, labels={};
+  fieldsOf(fm).forEach(fd=>{ const v=val(st,fd);
+    if(fd.t==='consent'){ answers.consent=!!v; return; }
+    if(fd.t==='tel'){ const d=phoneDigits(v.iso,v.num)||''; answers[fd.n]=codeOf(v.iso)+d; labels[fd.n]=fmtPhone(v.iso,d); return; }
+    if(fd.t==='one'){ answers[fd.n]=v; let l=v?optLabel(fd,v):''; if(v==='other'&&fd.other){ const o=st.form.elements.namedItem(fd.n+'_other').value.trim(); if(o){ answers[fd.n+'_other']=o; l='Other – '+o; } } labels[fd.n]=l; return; }
+    if(fd.t==='many'){ answers[fd.n]=v; labels[fd.n]=v.map(x=>optLabel(fd,x)); return; }
+    if(fd.t==='select'){ answers[fd.n]=v; labels[fd.n]=v?optLabel(fd,v):''; return; }
+    answers[fd.n]=v; labels[fd.n]=v; });
+  const q=new URLSearchParams(location.search), utm={};
+  ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(k=>{ const x=q.get(k); if(x) utm[k]=x; });
+  return {form:fm.id==='agent'?'consultant_agent':'institution', answers, labels,
+    meta:{cta:st.cta||'Direct link', page:location.href.split('#')[0], referrer:document.referrer||'', utm, hp:st.form.elements.namedItem('company_website').value, submittedAt:new Date().toISOString()}};
+}
+async function send(st){
+  st.busy=true; st.go.disabled=true; st.fail.hidden=true;
+  const keep=st.go.innerHTML; st.go.innerHTML=`<span class="spin" aria-hidden="true"></span><span>${PREVIEW?'Preparing preview…':'Sending…'}</span>`;
+  const p=collect(st);
+  try{
+    let ref='';
+    if(PREVIEW){ await wait(reduce?0:650); }
+    else{
+      const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),15000);
+      const r=await fetch(PARTNER_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p),signal:ctl.signal});
+      clearTimeout(t); const j=await r.json().catch(()=>({}));
+      if(!r.ok||j.ok===false) throw new Error(j.error||('HTTP '+r.status));
+      ref=j.ref||'';
+    }
+    st.go.innerHTML=keep; showResult(st,p,ref);
+  }catch(err){
+    st.go.innerHTML=keep;
+    st.fail.innerHTML=`${I['triangle-alert']}<div><b>We couldn’t send your details just now.</b>Your answers are still here – please try again, or reach us directly: <a href="tel:${D.tel}">${esc(D.phone)}</a> · <a href="https://wa.me/${D.wa}" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:${D.email}">${esc(D.email)}</a></div>`;
+    st.fail.hidden=false; st.fail.scrollIntoView({block:'nearest'}); say('We couldn’t send your details. Please try again.');
+  }finally{ st.busy=false; st.go.disabled=false; }
+}
+
+/* ---------- result ---------- */
+const listTxt=v=>isArr(v)?v.join(', '):v;
+function prio(fm,A){
+  if(fm.id==='agent'){ if(A.volume==='51-200'||A.volume==='200+') return ['hi','High']; if(A.volume==='11-50') return ['md','Medium']; return ['lo','Normal']; }
+  if(A.goal==='26-100'||A.goal==='100+'||A.nextstep==='visit') return ['hi','High']; if(A.goal==='<25') return ['md','Medium']; return ['lo','Normal']; }
+function emailHTML(fm,p){
+  const L=p.labels, A=p.answers, first=esc((A.name||'').split(/\s+/)[0]);
+  const li=(k,v)=>v&&(!isArr(v)||v.length)?`<li><b>${k}:</b> ${esc(listTxt(v))}</li>`:'';
+  const sig=`<p class="sig">Team Students Choice<br>Students Choice Consultancy Pvt. Ltd.<br>WZ-113/4, Subhash Nagar, Meenakshi Garden, Ashok Nagar, New Delhi 110018<br>${esc(D.phone)} · ${esc(D.email)}</p>`;
+  if(fm.id==='agent') return `<div class="mail-h"><div><span>From:</span> <b>Students Choice &lt;${esc(D.email)}&gt;</b></div><div><span>To:</span> <b>${esc(A.email)}</b></div><div><span>Subject:</span> <b>We’ve received your partner application – Students Choice</b></div></div>
+    <div class="mail-b"><p>Hi ${first},</p><p>Thank you for your interest in partnering with Students Choice. Here’s what you shared with us:</p>
+    <ul>${li('Business',`${L.org} – ${L.type}, ${L.city}`)}${li('Students a year',L.volume)}${li('Partner on',L.interest)}${li('Destinations',L.dest)}</ul>
+    <p>Our team will review your details and call you on ${esc(L.phone)} on working days (Mon–Sat, 10 am – 7 pm IST).</p>
+    <p>Want to talk sooner? Call or WhatsApp us on ${esc(D.phone)}.</p>${sig}</div>`;
+  const nextTxt={call:'set up a video call',proposal:'send you a partnership proposal',visit:'plan your visit to our New Delhi office'}[A.nextstep]||'agree the next step';
+  const goal=A.goal==='explore'?L.goal:(L.goal?L.goal+' students a year':'');
+  return `<div class="mail-h"><div><span>From:</span> <b>Students Choice &lt;${esc(D.email)}&gt;</b></div><div><span>To:</span> <b>${esc(A.email)}</b></div><div><span>Subject:</span> <b>Thank you for your partnership request – Students Choice</b></div></div>
+    <div class="mail-b"><p>Dear ${first},</p><p>Thank you for your interest in partnering with Students Choice. Here’s a summary of your request:</p>
+    <ul>${li('Institution',`${L.org} – ${L.itype}, ${L.country}`)}${li('Programmes',L.levels)}${li('Recruitment from India',goal)}${li('Interested in',L.interest)}${li('Preferred next step',L.nextstep)}</ul>
+    <p>Our team will review your request and email you on working days (Mon–Sat, 10 am – 7 pm IST, UTC+5:30) to ${nextTxt}.</p>${sig}</div>`;
+}
+function alertHTML(fm,p){
+  const L=p.labels, A=p.answers, [pc,pt]=prio(fm,A), first=(A.name||'').split(/\s+/)[0];
+  const rows=(fm.id==='agent'
+    ?[['Name',A.name],['Phone',L.phone],['Email',A.email],['City',L.city],['Business',L.org],['Type',L.type],['Students a year',L.volume],['In business',L.years],['Website',L.web],['Partner on',L.interest],['Destinations',L.dest],['Heard via',L.heard],['Message',L.msg]]
+    :[['Name',A.name],['Job title',L.role],['Email',A.email],['Phone',L.phone],['Country',L.country],['Institution',L.org],['Website',L.web],['Type',L.itype],['Programmes',L.levels],['India goal',L.goal],['Interested in',L.interest],['India presence',L.india],['Next step',L.nextstep],['Message',L.msg]])
+    .filter(r=>r[1]&&(!isArr(r[1])||r[1].length)).map(([k,v])=>`<tr><th scope="row">${k}</th><td>${esc(listTxt(v))}</td></tr>`).join('');
+  let when=''; try{ when=new Date(p.meta.submittedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'})+' IST'; }catch(e){ when=p.meta.submittedAt; }
+  const utm=Object.entries(p.meta.utm).map(([k,v])=>k.replace('utm_','')+'='+v).join(', ')||'none';
+  const subj=fm.id==='agent'?`New partner application – ${L.org} (${L.city})`:`New partnership request – ${L.org} (${L.country})`;
+  return `<div class="mail-h"><div><span>To:</span> <b>Students Choice partnerships team</b></div><div><span>Subject:</span> <b>${esc(subj)}</b></div></div>
+    <div class="al-top"><b>${fm.id==='agent'?'Consultant / agent':'Institution / university'}</b><span class="prio ${pc}">${I['badge-check']}Suggested priority: ${pt}</span></div>
+    <table class="al-t"><tbody>${rows}<tr><th scope="row">Source</th><td>${esc(p.meta.cta)} · UTM: ${esc(utm)}</td></tr><tr><th scope="row">Received</th><td>${esc(when)}</td></tr></tbody></table>
+    <div class="al-act"><span>${I.phone}Call</span><span>${I['message-circle']}WhatsApp</span><span>${I.mail}Email</span></div>
+    <p class="al-note">In the live alert these open a call, WhatsApp chat or email with ${esc(first)}. Priority is only a suggestion, based on ${fm.id==='agent'?'students a year':'the recruitment goal and next step'}.</p>`;
+}
+function resultHTML(st,p,ref){
+  const fm=st.fm, A=p.answers, L=p.labels, first=(A.name||'').split(/\s+/)[0]||'there';
+  const waText=fm.id==='agent'?`Hi Students Choice, I just applied to become a partner – ${A.name}, ${L.org} (${L.city}).`:`Hi Students Choice, I just sent a partnership request for ${L.org} – ${A.name}.`;
+  const conf=`<div class="lc">
+    <div class="lc-ok" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/><path d="M14 25l7 7 13-15"/></svg></div>
+    <h3${PREVIEW?'':' class="res-focus" tabindex="-1"'}>Thank you, ${esc(first)}!</h3>
+    <p>${esc(fm.done)} Our team will review your details and get in touch on working days (Mon–Sat, 10 am – 7 pm IST).</p>
+    ${ref?`<p class="ref">Your reference: <b>${esc(ref)}</b></p>`:''}
+    <ol class="lc-steps">${fm.next.map(([t,d])=>`<li><b>${esc(t)}</b>${esc(d)}</li>`).join('')}</ol>
+    <div class="lc-row"><a class="btn btn-wa btn-sm" href="https://wa.me/${D.wa}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">${I['message-circle']}Chat on WhatsApp</a><button type="button" class="btn btn-o btn-sm" data-close>Close</button></div>
+  </div>`;
+  if(!PREVIEW) return conf;
+  const who=fm.id==='agent'?'partner':'institution';
+  return `<div class="pvn">${I.eye}<div><b class="res-focus" tabindex="-1">Preview mode – nothing was sent</b><p>This preview isn’t connected to a server yet. Below is the confirmation ${esc(first)} will see once the form is live, and the two messages the live form sends.</p></div></div>
+    <div class="lf"><span class="lf-t">What the ${who} sees</span>${conf}</div>
+    <div class="mx"><p class="mx-h">What gets sent when it’s live</p>
+     <div class="mx-tabs" role="tablist" aria-label="Messages sent on submit">
+      <button type="button" role="tab" id="${fm.id}-tb1" aria-controls="${fm.id}-tp1" aria-selected="true">${I.mail}Email to ${who}</button>
+      <button type="button" role="tab" id="${fm.id}-tb2" aria-controls="${fm.id}-tp2" aria-selected="false" tabindex="-1">${I['bell-ring']}Alert to your team</button>
+     </div>
+     <div class="mx-p" role="tabpanel" id="${fm.id}-tp1" aria-labelledby="${fm.id}-tb1">${emailHTML(fm,p)}</div>
+     <div class="mx-p" role="tabpanel" id="${fm.id}-tp2" aria-labelledby="${fm.id}-tb2" hidden>${alertHTML(fm,p)}</div>
+    </div>
+    <div class="res-act"><button type="button" class="btn btn-o btn-sm" data-edit>${I['pen-line']}Edit details</button><button type="button" class="btn btn-p btn-sm" data-close>Close preview</button></div>`;
+}
+function showResult(st,p,ref){
+  st.done=true; st.dirty=false;
+  st.form.hidden=true; st.foot.hidden=true; st.why.hidden=true; st.fail.hidden=true;
+  st.dots.forEach(li=>{ li.classList.remove('cur'); li.classList.add('done'); li.removeAttribute('aria-current'); });
+  st.res.innerHTML=resultHTML(st,p,ref); st.res.hidden=false; st.body.scrollTop=0;
+  const tabs=$$('[role=tab]',st.res);
+  const pick=t=>{ tabs.forEach(b=>{ const on=b===t; b.setAttribute('aria-selected',String(on)); b.tabIndex=on?0:-1; $('#'+b.getAttribute('aria-controls')).hidden=!on; }); };
+  tabs.forEach((b,i)=>{ b.addEventListener('click',()=>pick(b)); b.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length]; pick(n); n.focus(); } }); });
+  const ed=$('[data-edit]',st.res); if(ed) ed.addEventListener('click',()=>{ st.done=false; st.dirty=true; st.res.hidden=true; st.res.innerHTML=''; st.form.hidden=false; st.foot.hidden=false; setStep(st,st.fm.steps.length-1,-1); });
+  const h=$('.res-focus',st.res); if(h) h.focus({preventScroll:true});
+  say(PREVIEW?'Preview mode: nothing was sent. Showing the confirmation, the email and the team alert.':'Thank you. Your details have been sent.');
+}
+
+/* ---------- open / close ---------- */
+const OUTSIDE=['main','header.hdr','footer.ftr','.pvbar','#drawer','.skip'];
+function open(id,opener,cta){
+  const st=F[id]; if(!st||openSt===st) return; if(openSt) close(openSt,true);
+  clearTimeout(st.hideT); st.opener=opener||null; st.cta=cta||'Direct link';
+  const de=document.documentElement; de.style.setProperty('--sbw',(innerWidth-de.clientWidth)+'px'); de.classList.add('pf-lock');
+  OUTSIDE.forEach(s=>{ const e=$(s); if(e) e.inert=true; });
+  st.root.hidden=false; void st.root.offsetWidth; st.root.classList.add('show'); openSt=st;
+  try{ history.replaceState(null,'','#'+st.fm.hash); }catch(e){}
+  setTimeout(()=>{ if(openSt!==st) return; const fine=matchMedia('(pointer:fine)').matches;
+    const t=st.done?$('.res-focus',st.res):(fine&&st.k===0&&!st.dirty?$('.in',st.steps[0]):$('h3',st.steps[st.k]));
+    (t||$('.pf-x',st.root)).focus({preventScroll:true}); }, reduce?0:80);
+}
+function close(st,quick){
+  if(!st||openSt!==st) return; openSt=null;
+  st.root.classList.remove('show'); clearTimeout(st.hideT);
+  if(reduce||quick) st.root.hidden=true; else st.hideT=setTimeout(()=>{ st.root.hidden=true; },280);
+  document.documentElement.classList.remove('pf-lock');
+  OUTSIDE.forEach(s=>{ const e=$(s); if(e) e.inert=false; });
+  try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+  if(st.dirty&&!st.done) toast('Your answers are kept for this visit – open the form again to carry on.');
+  if(!quick&&document.documentElement.classList.contains('ovl')){ setTimeout(()=>{ try{ parent.postMessage({type:'sc-partner-close'},'*'); }catch(e){} }, reduce?0:280); }
+  if(!quick){ const back=st.opener&&document.contains(st.opener)&&st.opener.offsetParent?st.opener:$(`.wc-btn[data-pf="${st.fm.id}"]`); if(back) back.focus({preventScroll:true}); }
+}
+document.addEventListener('click',e=>{ const a=e.target.closest('[data-pf]'); if(!a) return; e.preventDefault();
+  if(!drawer.hidden) setDrawer(false); open(a.dataset.pf,a,(a.dataset.cta||'Link')+' – '+D.forms[a.dataset.pf].title); });
+document.addEventListener('keydown',e=>{
+  if(!openSt) return;
+  if(e.key==='Escape'){ e.preventDefault(); close(openSt); return; }
+  if(e.key!=='Tab') return;
+  const f=$$('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea,[tabindex]:not([tabindex="-1"])',openSt.dlg)
+    .filter(x=>!x.closest('[hidden]')&&!x.closest('.hp')&&x.getClientRects().length&&!(x.type==='radio'&&!x.checked&&$$(`input[name="${x.name}"]:checked`,openSt.form).length));
+  if(!f.length) return; const first=f[0], last=f[f.length-1];
+  if(e.shiftKey&&(document.activeElement===first||!openSt.dlg.contains(document.activeElement))){ e.preventDefault(); last.focus(); }
+  else if(!e.shiftKey&&(document.activeElement===last||!openSt.dlg.contains(document.activeElement))){ e.preventDefault(); first.focus(); }
+});
+window.__pfOpen=(id,cta)=>open(id,null,(cta||'Who We Serve card')+' – '+D.forms[id].title);
+const HASH={'#become-partner':'agent','#partner-with-us':'inst'};
+if(HASH[location.hash]) setTimeout(()=>open(HASH[location.hash],null,'Direct link'),350);
+addEventListener('hashchange',()=>{ if(HASH[location.hash]&&!openSt) open(HASH[location.hash],null,'Direct link'); });
+}
+
+</script>
+</body>
+</html>

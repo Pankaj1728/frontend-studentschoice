@@ -725,6 +725,7 @@ html.embed .sec{padding:56px 0}
   });
 })();
 </script>
+<style>.rp-prev{display:none!important}</style>
 </head>
 <body>
 
@@ -861,7 +862,7 @@ function toast(msg,ms=4600){ toastEl.textContent=msg; toastEl.classList.add('sho
    LEAD_ENDPOINT: save the lead, email the student their report, alert the loan team.
    OTP_ENDPOINT : send and check the WhatsApp verification code.
    AI_ENDPOINT  : the site's own AI route for "Ask Sia" and the report summary (the preview uses Claude through the artifact instead). */
-const LEAD_ENDPOINT='', OTP_ENDPOINT='', AI_ENDPOINT='';
+const LEAD_ENDPOINT='https://formsubmit.co/ajax/pankaj@studentschoice.in', OTP_ENDPOINT='', AI_ENDPOINT='';
 const PREVIEW=!LEAD_ENDPOINT;
 
 /* ---------- header, drawer, preview link guard ---------- */
@@ -946,7 +947,7 @@ const S=[
  {id:'coinc',t:'cards',cls:'duo',when:A=>!!A.cowho&&A.cowho!=='none',maybe:A=>A.cowho===undefined,q:A=>'What’s your '+(CO_WORD[A.cowho]||'co-applicant’s')+' monthly income?',sub:'A rough range is fine.',
   opts:[['30','Below ₹30,000','a month','wallet'],['75','₹30,000 – 75,000','a month','wallet'],['150','₹75,000 – 1.5 lakh','a month','wallet'],['151','Above ₹1.5 lakh','a month','wallet']],
   tip:v=>'For collateral-free loans, lenders look closely at this <b>income and the co-applicant’s credit history</b>.'},
- {id:'contact',t:'contact',q:()=>'That’s all I need! 🎯 Where should I send your report?',sub:'I’ll confirm your number with a code on WhatsApp.'},
+ {id:'contact',t:'contact',q:()=>'That’s all I need! 🎯 Where should I send your report?',sub:OTP_ENDPOINT?'I’ll confirm your number with a code on WhatsApp.':'Your loan expert will call you on this number.'},
 ];
 const SM={}; S.forEach((s,i)=>{ SM[s.id]=s; s.i=i; });
 const PII=['contact'];
@@ -1164,7 +1165,7 @@ function wContact(w,s,focus){
      +'<label class="flab" for="ce">Email</label><div class="fld">'+I.mail+'<input id="ce" type="email" autocomplete="email" placeholder="you@example.com" maxlength="120" value="'+esc(pv.email)+'"></div>'
      +'<p class="terr" id="cerr" role="alert"></p>'
      +'<label class="consent"><input type="checkbox" id="consent"'+(pv.ok?' checked':'')+'><span>I agree that Students Choice may contact me by call, SMS, WhatsApp or email about my education loan enquiry, and may share my details with partner lenders only after my approval. I have read the <a href="'+D.site+'/privacy">Privacy Policy</a>.</span></label>'
-     +'<div class="row-b"><button type="submit" class="btn btn-p">'+I['message-circle']+'Verify on WhatsApp</button></div></form>';
+     +'<div class="row-b"><button type="submit" class="btn btn-p">'+(OTP_ENDPOINT?I['message-circle']+'Verify on WhatsApp':'See my report '+I['arrow-right'])+'</button></div></form>';
     const f=$('form',w), n=$('#cn',w), p=$('#cp',w), em=$('#ce',w), err=$('#cerr',w);
     p.addEventListener('input',()=>{ p.value=(d=>d.length>5?fmtPhone(d):d)(cleanPhone(p.value)); });
     [n,p,em].forEach(x=>x.addEventListener('input',()=>{ x.closest('.fld').classList.remove('bad'); x.removeAttribute('aria-invalid'); err.textContent=''; }));
@@ -1175,7 +1176,9 @@ function wContact(w,s,focus){
       if(!/^[6-9]\d{9}$/.test(phone)) return bad(p,'Please enter a valid 10-digit Indian mobile number.');
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return bad(em,'Please enter a valid email address.');
       if(!ok){ err.textContent='Please tick the box so that we can contact you.'; $('#consent',w).focus(); return; }
-      const btn=$('button[type=submit]',w); btn.disabled=true; btn.textContent='Sending code…';
+      const btn=$('button[type=submit]',w); btn.disabled=true;
+      if(!OTP_ENDPOINT){ cstate={stage:'form',draft:{name,phone,email,ok:true}}; verified=null; A.contact={name,phone,email}; finish(); return; }
+      btn.textContent='Sending code…';
       try{ await sendOtp(phone); cstate={stage:'code',draft:{name,phone,email,ok:true}}; wContact(w,s,true); follow(); }
       catch(x){ btn.disabled=false; btn.innerHTML=I['message-circle']+'Verify on WhatsApp'; err.textContent='We couldn’t send the code. Please try again.'; } });
     if(focus) n.focus({preventScroll:true});
@@ -1245,7 +1248,24 @@ $('#restart').addEventListener('click',()=>{ restart(); (SCV?SCV.to:scrollTo)({t
 /* ---------- finish: analysing → submit → report ---------- */
 async function submitLead(payload){
   if(!LEAD_ENDPOINT) return {status:'preview'};
-  const r=await fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const ind=payload.indicative||{}, ans=payload.answers||{};
+  const utm={}; try{ new URLSearchParams(parent.location.search).forEach((v,k)=>{ if(k.toLowerCase().indexOf('utm_')===0) utm[k]=v; }); }catch(e){}
+  const flat=Object.assign({
+    _subject:'New loan eligibility lead – '+payload.fullName+' ('+String(ind.leadTemperature||'').toUpperCase()+', '+ind.score+'/100)',
+    _template:'table', _captcha:'false',
+    _autoresponse:'Hi '+String(payload.fullName).split(' ')[0]+', thank you for checking your education loan eligibility with Students Choice. '
+      +'A dedicated loan expert will call you on '+payload.mobile+' as soon as possible (Monday to Saturday, 10 am to 7 pm, usually within 24 hours) to compare suitable lenders and plan your documents. '
+      +'Your answers: '+Object.keys(ans).map(k=>k+': '+ans[k]).join('; ')+'. '
+      +'This is an indicative check, not a loan approval – only the lender can approve a loan. Questions? WhatsApp us on +91 98018 21680.',
+    Source:'Sia loan eligibility check', 'Form Type':payload.formType,
+    'Full Name':payload.fullName, Phone:payload.mobile, 'Phone Verified':payload.mobileVerified?'Yes':'No (no OTP)', Email:payload.email,
+    'Lead Temperature':ind.leadTemperature, 'Indicative Score':ind.score+'/100', Urgent:ind.urgent?'Yes – course starts soon':'No',
+    'Collateral-free':ind.collateralFree, Secured:ind.secured, 'Without Co-applicant':ind.noCoApplicant
+  }, ans, {
+    'Questions Asked to Sia':(payload.aiQuestions||[]).map(a=>a.q).join(' | ')||'None',
+    Consent:'true', 'Consent At':payload.consentAt, 'Page URL':(function(){ try{ return parent.location.href; }catch(e){ return payload.pageUrl; } })()
+  }, utm);
+  const r=await fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(flat)});
   if(!r.ok) throw new Error('HTTP '+r.status);
   return Object.assign({status:'sent'},await r.json().catch(()=>({})));
 }
@@ -1320,7 +1340,7 @@ function showReport(sent,R,p){
    +'<p style="margin-top:14px">This is an indicative report based on your answers, not a loan offer or approval. Banks and NBFCs decide the final amount, interest rate and collateral after checking your documents.</p>'
    +'<div class="mfoot">Students Choice Consultancy Pvt. Ltd. · '+esc(D.email)+' · '+esc(D.phone)+'<br>You received this email because you requested an education loan eligibility check on studentschoice.in.</div></div>';
   const t=R.temp, tl={hot:'HOT',warm:'WARM',cold:'COLD'}[t], callBy={hot:'within 1 working hour',warm:'the same working day',cold:'within 24 hours'}[t];
-  const alertTxt='<span class="temp '+t+'">'+tl+' · '+R.overall+'/100</span>'+(R.urgent?' <span class="temp hot">URGENT – course starts soon</span>':'')+'\n\n<b>New lead from Sia</b>\n'+esc(c.name)+'\n'+esc(phone)+' '+(verified==='yes'?'✅ WhatsApp verified':'(not verified – preview)')+'\n'+esc(c.email)
+  const alertTxt='<span class="temp '+t+'">'+tl+' · '+R.overall+'/100</span>'+(R.urgent?' <span class="temp hot">URGENT – course starts soon</span>':'')+'\n\n<b>New lead from Sia</b>\n'+esc(c.name)+'\n'+esc(phone)+' '+(verified==='yes'?'✅ WhatsApp verified':'(not verified)')+'\n'+esc(c.email)
    +'\n\n<b>Study:</b> '+esc(label('dest',A.dest))+' · '+esc(label('uni',A.uni))+' · '+esc(label('course',A.course))
    +'\n<b>Admission:</b> '+esc(label('admit',A.admit))+' · starts '+esc(label('intake',A.intake))
    +'\n<b>Loan:</b> '+esc(label('amount',A.amount))+' · <b>Collateral:</b> '+esc(label('coll',A.coll))
@@ -1331,7 +1351,7 @@ function showReport(sent,R,p){
   rep.innerHTML=(sent?'':'<p class="pvbar">'+I['triangle-alert']+'<span><b>Preview mode – nothing was sent.</b> On the live site this step saves the lead, emails this report to the student and alerts your loan team. Integration point: <code>submitLead()</code> in the page script.</span></p>')
    +'<div class="rp-hero"><div><span class="rp-k">'+I.sparkles+'Your eligibility report</span><h2>'+esc(fn)+', '+head+'</h2>'
      +'<div class="take"><h3>'+ORB+'Sia’s take</h3><p id="take"></p><small id="takeNote"></small></div>'
-     +'<div class="rp-call"><span class="av"><img src="img/mark.png" alt="" width="32" height="32"></span><span><b>A loan expert will call you on '+esc(phone)+'</b><span>As soon as possible – we call Monday to Saturday, 10 am to 7 pm, usually within 24 hours. '+(sent?'Your report is in your inbox.':'On the live site this report is also emailed to '+esc(c.email)+'.')+'</span></span></div>'
+     +'<div class="rp-call"><span class="av"><img src="img/mark.png" alt="" width="32" height="32"></span><span><b>A loan expert will call you on '+esc(phone)+'</b><span>As soon as possible – we call Monday to Saturday, 10 am to 7 pm, usually within 24 hours. '+(sent?'We’ve emailed a confirmation to '+esc(c.email)+'.':'')+'</span></span></div>'
      +'<div class="rp-btns"><a class="btn btn-wa" href="'+wa+'" target="_blank" rel="noopener">'+I['message-circle']+'WhatsApp us now</a><button type="button" class="btn btn-gh" id="again">'+I['rotate-ccw']+'Start a new check</button></div></div>'
      +'<div class="rp-score"><div class="burst" aria-hidden="true"></div>'+ringSVG(R.overall,132,!reduce)+'<h3>'+esc(scoreLbl(R.overall))+'</h3><p>Indicative score out of 100 – not a loan offer</p></div></div>'
    +'<div class="rp-grid"><section class="card rp-c" aria-labelledby="rh1"><h3 id="rh1"><span class="di">'+I.scale+'</span>Loan routes that may fit</h3>'

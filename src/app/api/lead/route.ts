@@ -1,7 +1,7 @@
 import { after } from 'next/server';
 import { assess, bandOf, type Answers } from '@/lib/eligibility/score';
 import { BAND_LABEL } from '@/lib/eligibility/report';
-import { findLead, saveLead } from '@/lib/leads/store';
+import { durable, saveLead, storeName } from '@/lib/leads/store';
 import { notifyLead, type LeadNotice } from '@/lib/leads/notify';
 
 /**
@@ -43,9 +43,6 @@ export async function POST(request: Request) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return bad('Invalid email');
   if (body.consent !== true) return bad('Consent required');
 
-  // Already saved (retry or refresh): confirm without notifying again.
-  if (await findLead(id)) return Response.json({ ok: true, id, duplicate: true });
-
   const answers = (body.answers && typeof body.answers === 'object' ? body.answers : {}) as Answers;
   const R = assess(answers, body.uniPopular === true);
   const band = BAND_LABEL[bandOf(R.overall)];
@@ -72,12 +69,16 @@ export async function POST(request: Request) {
     userAgent: str(request.headers.get('user-agent'), 300),
   };
 
+  let saved;
   try {
-    await saveLead(lead);
+    saved = await saveLead(lead);
   } catch (e) {
-    console.error(`[lead ${id}] save failed:`, e);
+    console.error(`[lead ${id}] save failed (${storeName}):`, e);
     return bad('Could not save your details', 500);
   }
+  // Already saved (retry or refresh): confirm without notifying again.
+  if (saved === 'duplicate') return Response.json({ ok: true, id, duplicate: true });
+  if (!durable) console.warn(`[lead ${id}] saved to a temporary disk – connect Upstash Redis so leads are kept.`);
 
   after(() => notifyLead(lead));
 

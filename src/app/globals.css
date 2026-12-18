@@ -176,3 +176,8 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .btn-shine::after { animation: none; }
 }
+
+/* Eligibility report: "details received" tick */
+@keyframes sc-pop { from { transform: scale(.4); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+.sc-pop { animation: sc-pop .6s cubic-bezier(.2,.9,.3,1.3) both }
+@media (prefers-reduced-motion: reduce) { .sc-pop { animation: none } }

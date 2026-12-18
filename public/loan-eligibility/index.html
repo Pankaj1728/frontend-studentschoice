@@ -859,10 +859,11 @@ const toastEl=$('#toast'); let toastT;
 function toast(msg,ms=4600){ toastEl.textContent=msg; toastEl.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>toastEl.classList.remove('show'),ms); }
 
 /* INTEGRATION POINTS – empty in the preview.
-   LEAD_ENDPOINT: save the lead, email the student their report, alert the loan team.
+   LEAD_ENDPOINT: the site's lead API. The report page (not this chat) posts to it: it saves the lead
+                  at once, then emails the student, alerts the loan team and pushes to the CRM in the background.
    OTP_ENDPOINT : send and check the WhatsApp verification code.
    AI_ENDPOINT  : the site's own AI route for "Ask Sia" and the report summary (the preview uses Claude through the artifact instead). */
-const LEAD_ENDPOINT='https://formsubmit.co/ajax/pankaj@studentschoice.in', OTP_ENDPOINT='', AI_ENDPOINT='';
+const LEAD_ENDPOINT='/api/lead', OTP_ENDPOINT='', AI_ENDPOINT='';
 const PREVIEW=!LEAD_ENDPOINT;
 
 /* ---------- header, drawer, preview link guard ---------- */
@@ -970,31 +971,7 @@ function years(){ const c=A.course,d=A.dest;
   return ['uk','ireland','spain','singapore'].indexOf(d)>-1?1:(d==='nz'?1.5:2); }
 function plan(L,y){ const P=L*1e5, mi=P*0.105/12, acc=P*0.105*y, ea=emi(P), eb=emi(P+acc); return {P,mi,acc,ea,eb,save:(eb-ea)*120-acc}; }
 
-/* ---------- indicative assessment (tunable heuristic, not a lender rule) ---------- */
-function assess(){
-  const {dest,uni,course,admit,amount,coll,cowho,coinc}=A, L=amount?amount.L:undefined;
-  let u=0;
-  if(dest) u+=TOP.indexOf(dest)>-1?12:6;
-  if(uni) u+=isPopular(uni)?6:2;
-  if(course) u+={ms_stem:24,ms_oth:18,mba:21,ug:12,phd:18,dip:6}[course];
-  if(admit) u+={final:16,applied:6,none:0}[admit];
-  if(amount) u+=L===null?2:(L<=20?6:L<=40?5:L<=60?3:L<=80?0:L<=100?-4:-8);
-  if(cowho&&cowho!=='none'&&coinc) u+={'30':3,'75':8,'150':14,'151':19}[coinc];
-  u=Math.max(0,Math.min(100,Math.round(u)));
-  const coDone=cowho==='none'||(!!cowho&&!!coinc);
-  const uStatus=!(dest&&course&&admit&&amount&&coDone)?'pending':(cowho==='none'?'review':u>=70?'strong':u>=48?'possible':'review');
-  const sStatus=!coll?'pending':coll==='no'?'na':(cowho==='none'||coinc==='30')?'possible':'strong';
-  const nStatus=!cowho?'pending':cowho!=='none'?'na':(TOP.indexOf(dest)>-1&&['ms_stem','ms_oth','mba','phd'].indexOf(course)>-1&&admit==='final')?'possible':'review';
-  const overall=Math.max(0,Math.min(100,u+(sStatus==='strong'?12:sStatus==='possible'?6:0)));
-  const urgent=A.intake==='w0';
-  const temp=(overall>=70||(urgent&&admit==='final'))?'hot':overall>=48?'warm':'cold';
-  return {u,overall,uStatus,sStatus,nStatus,urgent,temp,L};
-}
-const PILL={strong:'Strong match',possible:'Possible',review:'Needs a closer look',na:'Not applicable',pending:'—'};
-const pill=s=>'<span class="pill '+s+'">'+PILL[s]+'</span>';
-const scoreLbl=s=>s>=70?'Strong profile':s>=48?'Good – a few things to check':'Needs a closer look';
-const scoreCol=s=>s>=70?'#0B7A43':s>=48?'#C26A00':'#6E00E0';
-function ringSVG(score,size,start){ const r=38,C=2*Math.PI*r, off=start?C:C*(1-score/100); return '<div class="ring" style="width:'+size+'px;height:'+size+'px"><svg viewBox="0 0 86 86" aria-hidden="true" style="width:'+size+'px;height:'+size+'px"><circle class="bg" cx="43" cy="43" r="'+r+'"/><circle class="fg" cx="43" cy="43" r="'+r+'" stroke-dasharray="'+C.toFixed(2)+'" stroke-dashoffset="'+off.toFixed(2)+'" data-off="'+(C*(1-score/100)).toFixed(2)+'" style="stroke:'+scoreCol(score)+'"/></svg><b>'+(start?0:score)+'</b></div>'; }
+/* Scoring and the report now live in src/lib/eligibility (score.ts, report.ts). */
 
 /* ---------- progress ---------- */
 function progress(cur){
@@ -1245,144 +1222,29 @@ function restart(){ A={}; prev={}; seen=new Set(); asides=[]; phase='ask'; resto
   try{ store&&store.removeItem(KEY); }catch(e){} $('#report').hidden=true; $('#report').textContent=''; $('.stage').hidden=false; render(false); }
 $('#restart').addEventListener('click',()=>{ restart(); (SCV?SCV.to:scrollTo)({top:0,behavior:reduce?'auto':'smooth'}); toast('Started a new eligibility check.'); });
 
-/* ---------- finish: analysing → submit → report ---------- */
-async function submitLead(payload){
-  if(!LEAD_ENDPOINT) return {status:'preview'};
-  const ind=payload.indicative||{}, ans=payload.answers||{};
-  const utm={}; try{ new URLSearchParams(parent.location.search).forEach((v,k)=>{ if(k.toLowerCase().indexOf('utm_')===0) utm[k]=v; }); }catch(e){}
-  const flat=Object.assign({
-    _subject:'New loan eligibility lead – '+payload.fullName+' ('+String(ind.leadTemperature||'').toUpperCase()+', '+ind.score+'/100)',
-    _template:'table', _captcha:'false',
-    _autoresponse:'Hi '+String(payload.fullName).split(' ')[0]+', thank you for checking your education loan eligibility with Students Choice. '
-      +'A dedicated loan expert will call you on '+payload.mobile+' as soon as possible (Monday to Saturday, 10 am to 7 pm, usually within 24 hours) to compare suitable lenders and plan your documents. '
-      +'Your answers: '+Object.keys(ans).map(k=>k+': '+ans[k]).join('; ')+'. '
-      +'This is an indicative check, not a loan approval – only the lender can approve a loan. Questions? WhatsApp us on +91 98018 21680.',
-    Source:'Sia loan eligibility check', 'Form Type':payload.formType,
-    'Full Name':payload.fullName, Phone:payload.mobile, 'Phone Verified':payload.mobileVerified?'Yes':'No (no OTP)', Email:payload.email,
-    'Lead Temperature':ind.leadTemperature, 'Indicative Score':ind.score+'/100', Urgent:ind.urgent?'Yes – course starts soon':'No',
-    'Collateral-free':ind.collateralFree, Secured:ind.secured, 'Without Co-applicant':ind.noCoApplicant
-  }, ans, {
-    'Questions Asked to Sia':(payload.aiQuestions||[]).map(a=>a.q).join(' | ')||'None',
-    Consent:'true', 'Consent At':payload.consentAt, 'Page URL':(function(){ try{ return parent.location.href; }catch(e){ return payload.pageUrl; } })()
-  }, utm);
-  const r=await fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(flat)});
-  if(!r.ok) throw new Error('HTTP '+r.status);
-  return Object.assign({status:'sent'},await r.json().catch(()=>({})));
-}
+/* ---------- finish: hand the answers to the report page – no waiting ----------
+   The report page (src/app/tools/loan-eligibility/report) builds the report from
+   these answers and sends the lead to /api/lead, which saves it and replies at
+   once; the email, team alert and CRM push run in the background. */
 const ROWS={dest:'Destination',uni:'University',course:'Course',admit:'Admission',intake:'Course start',amount:'Loan needed',coll:'Collateral',cowho:'Co-applicant',coinc:'Co-applicant income'};
-async function finish(){
-  phase='analysing'; animToken++; const R=assess();
-  $$('.wg,.ask',thread).forEach(x=>x.remove());
-  const me=document.createElement('div'); me.className='me in'; me.innerHTML='<span class="lbl">You</span><span class="chip-me" style="cursor:default">'+esc(label('contact',A.contact))+'</span>'; thread.appendChild(me);
-  const steps=['Reading your answers','Checking typical lender criteria','Estimating your EMI','Preparing your report'];
-  const box=aiRow('<p class="qq">Thanks, '+esc(first(A.contact.name))+'! Give me a second…</p><ul class="analyse">'+steps.map(t=>'<li><i>'+I.check+'</i>'+t+'</li>').join('')+'</ul>',false);
-  $('.orb',box).classList.add('think'); box.classList.add('in'); thread.appendChild(box); progress(null); follow(box);
-  const b=A.amount, L=b&&b.L, p=L?plan(L,years()):null;
-  const payload={formType:'loan-eligibility-v4',fullName:A.contact.name,mobile:'+91'+A.contact.phone,mobileVerified:verified==='yes',email:A.contact.email,
-    answers:Object.fromEntries(S.filter(s=>A[s.id]!==undefined&&s.id!=='contact'&&active(s)).map(s=>[ROWS[s.id],label(s.id,A[s.id])])),raw:Object.assign({},A,{contact:undefined}),
-    indicative:{score:R.overall,collateralFree:R.uStatus,secured:R.sStatus,noCoApplicant:R.nStatus,leadTemperature:R.temp,urgent:R.urgent},
-    aiQuestions:asides.map(a=>({q:a.q,a:a.a})),consent:true,consentAt:new Date().toISOString(),pageUrl:location.href};
-  const sub=submitLead(payload).then(r=>({ok:true,r}),e=>({ok:false,e}));
-  const lis=$$('.analyse li',box);
-  for(let i=0;i<lis.length;i++){ lis[i].classList.add('on'); await wait(reduce?60:520); lis[i].classList.remove('on'); lis[i].classList.add('done'); }
-  const res=await sub;
-  if(!res.ok){ $('.orb',box).classList.remove('think'); $('.bd',box).insertAdjacentHTML('beforeend','<p class="terr" style="margin-top:10px">We couldn’t submit your details. <button type="button" class="linkb" id="retry">Try again</button> or <a href="https://wa.me/'+D.wa+'" target="_blank" rel="noopener">WhatsApp us</a>.</p>'); $('#retry').addEventListener('click',()=>{ box.remove(); me.remove(); finish(); }); return; }
-  phase='done'; try{ store&&store.removeItem(KEY); }catch(e){}
-  showReport(res.r.status==='sent',R,p);
+const REPORT_KEY='sc-eligibility-report', REPORT_PATH='/tools/loan-eligibility/report';
+function reportId(){ const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', b=new Uint32Array(6); crypto.getRandomValues(b); let s=''; b.forEach(x=>{ s+=c[x%c.length]; }); return 'SC-'+s; }
+function finish(){
+  phase='done'; animToken++;
+  $$('.wg,.ask',thread).forEach(x=>x.remove()); $$('.terr.hand',thread).forEach(x=>x.remove());
+  const utm={}; let pageUrl=location.href;
+  try{ new URLSearchParams(parent.location.search).forEach((v,k)=>{ if(k.toLowerCase().indexOf('utm_')===0) utm[k]=v; }); pageUrl=parent.location.href; }catch(e){}
+  const answers=Object.assign({},A); delete answers.contact;
+  const data={reportId:reportId(),createdAt:new Date().toISOString(),contact:A.contact,answers,uniPopular:!!A.uni&&isPopular(A.uni),
+    labels:Object.fromEntries(S.filter(s=>A[s.id]!==undefined&&s.id!=='contact'&&active(s)).map(s=>[ROWS[s.id],label(s.id,A[s.id])])),
+    mobileVerified:verified==='yes',aiQuestions:asides.map(a=>a.q),consentAt:new Date().toISOString(),pageUrl,utm};
+  try{ sessionStorage.setItem(REPORT_KEY,JSON.stringify(data)); }
+  catch(e){ phase='ask'; const p=document.createElement('p'); p.className='terr hand'; p.style.marginTop='10px';
+    p.innerHTML='We couldn’t open your report in this browser. <a href="https://wa.me/'+D.wa+'" target="_blank" rel="noopener">WhatsApp us</a> and a loan expert will help.'; thread.appendChild(p); return; }
+  try{ store&&store.removeItem(KEY); }catch(e){}
+  progress(null);
+  if(parent!==window) parent.postMessage({type:'sc-eligibility-report'},location.origin); else location.assign(REPORT_PATH);
 }
-const ROUTE_TXT={
- u:{strong:'Your study plan and co-applicant profile fit what NBFCs and private banks look for.',possible:'Possible with some lenders – your loan expert will check the limits for your university and course.',review:'Harder without collateral right now. A stronger co-applicant or collateral can help.'},
- s:{strong:'Your collateral can open up bank loans with larger amounts.',possible:'Possible – lenders will look closely at income, credit history and documents.',na:'Not applicable – you chose a collateral-free loan.'},
- n:{possible:'A few international lenders may fund you at selected universities.',review:'Limited – most lenders need a co-applicant.',na:'Not needed – you have a co-applicant.'}
-};
-function destFact(){ return ({usa:'Your I-20 lists the cost of attendance. A loan sanction letter is commonly used to show funds for the F-1 visa.',uk:'For your UK visa you show course fees plus living costs. A sanction letter from a regulated lender is commonly used.',canada:'Canada asks for first-year tuition plus a set living-cost amount. An education loan letter is an accepted proof of funds.',australia:'An education loan is accepted evidence of funds for the Australian student visa.',germany:'Plan the loan to cover your blocked account – most students need one for the German visa.',ireland:'Show you can cover living costs for your first year in Ireland – a loan letter can help.',france:'France asks for proof of funds for each month of your stay – a loan letter can help.',nz:'New Zealand asks for proof of funds for living costs – a loan letter can help.',italy:'Italy’s student visa asks for proof of funds for your stay – a loan letter can help.',spain:'Spain’s student visa asks you to show enough funds for your stay – a loan letter can help.',switzerland:'Switzerland asks you to show you can cover living costs – a loan letter can help.',singapore:'Singapore’s Student’s Pass process asks how you’ll fund your studies – a loan letter can help.',uae:'UAE student visas are usually arranged through your university – the loan can cover tuition and living costs.'})[A.dest]||'Most student visas ask for proof of funds – a loan sanction letter is commonly used.'; }
-function docsList(){
-  const k=['Passport','Aadhaar and PAN card','Class 10, 12 and degree mark sheets','Test scores (IELTS, TOEFL, GRE, GMAT – if taken)'];
-  k.push(A.admit==='final'?'Your admission letter or I-20, CAS or offer letter':'Your university shortlist (the admit letter comes later)');
-  if(A.cowho&&A.cowho!=='none'){ k.push('Co-applicant’s PAN, Aadhaar and income proof (salary slips or ITRs)'); k.push('Last 6 months’ bank statements'); }
-  if(A.coll==='yes') k.push('Collateral papers: property title or fixed deposit receipts');
-  return k;
-}
-function templateTake(R){
-  const strengths={ms_stem:'a STEM master’s, which many lenders favour',mba:'an MBA, which lenders often fund well',ms_oth:'a master’s at a recognised university',phd:'a PhD, which may come with funding',ug:'a clear study plan',dip:'a clear study plan'};
-  const L=[];
-  L.push('• Strength: '+(A.admit==='final'?'your admit is confirmed, and you’re planning ':'you’re planning ')+(strengths[A.course]||'a clear study plan')+(A.uni&&isPopular(A.uni)?' at a university lenders know well':'')+'.');
-  L.push('• To check: '+(A.cowho==='none'?'without a co-applicant, fewer lenders can help – we’ll look at international options.':A.coinc==='30'?'your co-applicant’s income may limit collateral-free amounts – collateral can help.':A.coll==='no'?'collateral-free limits for your university and course.':'the collateral valuation and documents.'));
-  L.push('• Next step: keep your documents ready for the call with your loan expert.');
-  return L.join('\n');
-}
-function showReport(sent,R,p){
-  const c=A.contact, fn=first(c.name), phone='+91 '+fmtPhone(c.phone), b=A.amount;
-  const routes=[['Collateral-free loan',R.uStatus,'u'],['Secured loan',R.sStatus,'s'],['Without a co-applicant',R.nStatus,'n']];
-  const head=R.overall>=70?'your profile looks strong':R.overall>=48?'you have good options':'let’s find the right route';
-  const logos=arr=>'<div class="lgrid">'+arr.map(x=>'<div><img src="img/lenders/'+x[1]+'" alt="'+esc(x[0])+'" loading="lazy"></div>').join('')+'</div>';
-  const y=years();
-  const planHTML=p?('<div class="plan"><div class="kv"><span>Loan you need</span><b>'+fmtL(b.L)+'</b></div><div class="kv"><span>Course length (typical)</span><b>'+y+(y===1?' year':' years')+'</b></div>'
-     +'<div class="sc2"><div class="best"><h4>Pay interest while you study</h4><div class="v">'+inr(r100(p.mi))+'<span style="font-size:14px;font-weight:600">/month</span></div><small>during your course, then an EMI of about '+inr(r100(p.ea))+'/month</small></div>'
-     +'<div><h4>Pay nothing while you study</h4><div class="v">'+inr(r100(p.eb))+'<span style="font-size:14px;font-weight:600">/month</span></div><small>EMI after the course – about '+fmtL(Math.round(p.acc/1e4)/10)+' of interest is added to your loan</small></div></div>'
-     +(p.save>0?'<p class="save">'+I['piggy-bank']+'<span>Paying the interest during your course could save about <b>'+fmtL(Math.round(p.save/1e4)/10)+'</b> overall.</span></p>':'')
-     +'<p class="assume">Illustration at 10.5% a year with a 10-year repayment after the course, assuming the full amount is paid out at the start. Rates, payout schedules and grace periods vary by lender.</p></div>')
-    :'<p class="sub" style="margin-top:10px;color:var(--ink2)">You haven’t decided the amount yet – your loan expert will work it out with you from your university’s cost of attendance.</p>';
-  const facts=[{i:'receipt-indian-rupee',t:'No TCS on loan-funded fees',d:'Fees sent abroad from your education loan attract no TCS. From your own funds, 2% TCS applies above ₹10 lakh a year (from 1 April 2026).',src:'tcs'},
-    {i:'badge-percent',t:'Tax deduction on the interest',d:'The person repaying can deduct the interest for up to 8 years under Section 129 of the Income-tax Act, 2025 (earlier 80E) – old tax regime only.',src:'s129'},
-    {i:'file-check',t:'Proof of funds for your visa',d:destFact()}];
-  const factsHTML='<ul class="facts">'+facts.map(f=>'<li><span class="di">'+I[f.i]+'</span><div><b>'+esc(f.t)+'</b><p>'+esc(f.d)+'</p>'+(f.src?'<span class="src">Source: <a href="'+D.sources[f.src].u+'" target="_blank" rel="noopener">'+esc(D.sources[f.src].t)+'</a></span>':'')+'</div></li>').join('')+'</ul>';
-  const wa='https://wa.me/'+D.wa+'?text='+encodeURIComponent('Hi Students Choice, I just checked my education loan eligibility with Sia. Name: '+c.name+'. Destination: '+label('dest',A.dest)+(A.uni?'. University: '+A.uni:'')+'. Loan needed: '+label('amount',A.amount)+'. Please call me.');
-  const rows=S.filter(s=>A[s.id]!==undefined&&s.id!=='contact'&&active(s)).map(s=>[ROWS[s.id],label(s.id,A[s.id])]);
-  const tbl='<table>'+rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('')+'</table>';
-  const mail='<div class="mhead"><span><b>From:</b> Sia at Students Choice &lt;'+esc(D.email)+'&gt;</span><span><b>To:</b> '+esc(c.email)+'</span><span class="subj">'+esc(fn)+', your education loan eligibility report</span></div>'
-   +'<div class="mbody"><img class="mlogo" src="img/logo.png" alt="Students Choice"><p>Hi '+esc(fn)+',</p><p>Thanks for checking your education loan eligibility with Sia. Here is your report.</p>'
-   +'<h4>Your indicative score: '+R.overall+'/100 – '+esc(scoreLbl(R.overall))+'</h4><ul>'+routes.filter(r=>['strong','possible','review'].indexOf(r[1])>-1).map(r=>'<li><b>'+r[0]+':</b> '+PILL[r[1]]+'</li>').join('')+'</ul>'
-   +(p?'<h4>Your loan plan</h4><ul><li>Loan needed: '+fmtL(b.L)+'</li><li>Paying interest while you study: about '+inr(r100(p.mi))+'/month, then an EMI of about '+inr(r100(p.ea))+'/month</li><li>Paying nothing while you study: an EMI of about '+inr(r100(p.eb))+'/month after the course</li></ul><p style="font-size:13px">Illustration at 10.5% a year over 10 years; actual terms vary by lender.</p>':'')
-   +'<h4>Your answers</h4>'+tbl
-   +'<div class="mcall"><b>What happens next:</b> a dedicated loan expert will call you on '+esc(phone)+' as soon as possible – we call Monday to Saturday, 10 am to 7 pm, usually within 24 hours. Please save our number: '+esc(D.phone)+'.</div>'
-   +'<h4>Keep these handy for the call</h4><ul>'+docsList().map(k=>'<li>'+esc(k)+'</li>').join('')+'</ul>'
-   +'<p style="margin-top:14px">This is an indicative report based on your answers, not a loan offer or approval. Banks and NBFCs decide the final amount, interest rate and collateral after checking your documents.</p>'
-   +'<div class="mfoot">Students Choice Consultancy Pvt. Ltd. · '+esc(D.email)+' · '+esc(D.phone)+'<br>You received this email because you requested an education loan eligibility check on studentschoice.in.</div></div>';
-  const t=R.temp, tl={hot:'HOT',warm:'WARM',cold:'COLD'}[t], callBy={hot:'within 1 working hour',warm:'the same working day',cold:'within 24 hours'}[t];
-  const alertTxt='<span class="temp '+t+'">'+tl+' · '+R.overall+'/100</span>'+(R.urgent?' <span class="temp hot">URGENT – course starts soon</span>':'')+'\n\n<b>New lead from Sia</b>\n'+esc(c.name)+'\n'+esc(phone)+' '+(verified==='yes'?'✅ WhatsApp verified':'(not verified)')+'\n'+esc(c.email)
-   +'\n\n<b>Study:</b> '+esc(label('dest',A.dest))+' · '+esc(label('uni',A.uni))+' · '+esc(label('course',A.course))
-   +'\n<b>Admission:</b> '+esc(label('admit',A.admit))+' · starts '+esc(label('intake',A.intake))
-   +'\n<b>Loan:</b> '+esc(label('amount',A.amount))+' · <b>Collateral:</b> '+esc(label('coll',A.coll))
-   +'\n<b>Co-applicant:</b> '+esc(label('cowho',A.cowho))+(A.cowho!=='none'&&A.coinc?' · '+esc(label('coinc',A.coinc))+' a month':'')
-   +(asides.length?'\n<b>Asked Sia:</b> '+asides.map(a=>'“'+esc(a.q)+'”').join(', '):'')
-   +'\n\n<b>Suggested first call:</b> '+callBy;
-  const rep=$('#report');
-  rep.innerHTML=(sent?'':'<p class="pvbar">'+I['triangle-alert']+'<span><b>Preview mode – nothing was sent.</b> On the live site this step saves the lead, emails this report to the student and alerts your loan team. Integration point: <code>submitLead()</code> in the page script.</span></p>')
-   +'<div class="rp-hero"><div><span class="rp-k">'+I.sparkles+'Your eligibility report</span><h2>'+esc(fn)+', '+head+'</h2>'
-     +'<div class="take"><h3>'+ORB+'Sia’s take</h3><p id="take"></p><small id="takeNote"></small></div>'
-     +'<div class="rp-call"><span class="av"><img src="img/mark.png" alt="" width="32" height="32"></span><span><b>A loan expert will call you on '+esc(phone)+'</b><span>As soon as possible – we call Monday to Saturday, 10 am to 7 pm, usually within 24 hours. '+(sent?'We’ve emailed a confirmation to '+esc(c.email)+'.':'')+'</span></span></div>'
-     +'<div class="rp-btns"><a class="btn btn-wa" href="'+wa+'" target="_blank" rel="noopener">'+I['message-circle']+'WhatsApp us now</a><button type="button" class="btn btn-gh" id="again">'+I['rotate-ccw']+'Start a new check</button></div></div>'
-     +'<div class="rp-score"><div class="burst" aria-hidden="true"></div>'+ringSVG(R.overall,132,!reduce)+'<h3>'+esc(scoreLbl(R.overall))+'</h3><p>Indicative score out of 100 – not a loan offer</p></div></div>'
-   +'<div class="rp-grid"><section class="card rp-c" aria-labelledby="rh1"><h3 id="rh1"><span class="di">'+I.scale+'</span>Loan routes that may fit</h3>'
-     +routes.map(r=>'<div class="route"><b>'+r[0]+'</b>'+pill(r[1])+'<p>'+esc((ROUTE_TXT[r[2]]||{})[r[1]]||'')+'</p></div>').join('')+'</section>'
-     +'<section class="card rp-c" aria-labelledby="rh2"><h3 id="rh2"><span class="di">'+I.calculator+'</span>Your loan plan</h3>'+planHTML+'</section></div>'
-   +'<section class="card rp-c" aria-labelledby="rh3"><h3 id="rh3"><span class="di">'+I.landmark+'</span>Lenders your expert will compare</h3><p class="sub">Which lenders fit depends on your documents – your loan expert will shortlist them with you.</p><div class="lgrp"><h4>Banks</h4>'+logos(D.lenders.banks)+'<h4>NBFCs and global lenders</h4>'+logos(D.lenders.nbfcs)+'</div></section>'
-   +'<div class="rp-grid"><section class="card rp-c" aria-labelledby="rh4"><h3 id="rh4"><span class="di">'+I.lightbulb+'</span>Good to know</h3>'+factsHTML+'</section>'
-     +'<section class="card rp-c" aria-labelledby="rh5"><h3 id="rh5"><span class="di">'+I['list-checks']+'</span>Keep these ready for the call</h3><ul class="chk">'+docsList().map(k=>'<li>'+I['circle-check-big']+'<span>'+esc(k)+'</span></li>').join('')+'</ul></section></div>'
-   +'<section class="rp-prev"><details><summary>What gets sent after submit <small>Preview of the student email and the loan-team alert</small></summary><div class="card mail"><div class="mtabs" role="tablist" aria-label="Messages sent after submission"><button type="button" role="tab" id="mt1" aria-selected="true" aria-controls="mp1">Email to the student</button><button type="button" role="tab" id="mt2" aria-selected="false" aria-controls="mp2" tabindex="-1">Alert to your loan team</button></div>'
-     +'<div id="mp1" role="tabpanel" aria-labelledby="mt1">'+mail+'</div><div id="mp2" role="tabpanel" aria-labelledby="mt2" hidden><div class="alert"><div class="wa">'+alertTxt+'</div><p class="note">Suggested call targets are only a starting point – set your own service levels. The score is an internal priority guide, not a credit decision.</p></div></div></div></details></section>';
-  $('.stage').hidden=true; rep.hidden=false; progress(null);
-  $('#again').addEventListener('click',()=>{ restart(); (SCV?SCV.to:scrollTo)({top:0,behavior:reduce?'auto':'smooth'}); });
-  const tabs=[$('#mt1'),$('#mt2')];
-  tabs.forEach((bt,i)=>{ bt.addEventListener('click',()=>{ tabs.forEach((x,j)=>{ x.setAttribute('aria-selected',String(i===j)); x.tabIndex=i===j?0:-1; $('#'+x.getAttribute('aria-controls')).hidden=i!==j; }); });
-    bt.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); tabs[1-i].click(); tabs[1-i].focus(); } }); });
-  const top=$('#check').getBoundingClientRect().top+scrollY-(SCV?0:hdrH())+4; (SCV?SCV.to:scrollTo)({top,behavior:reduce?'auto':'smooth'});
-  const h=$('.rp-hero h2'); h.setAttribute('tabindex','-1'); h.focus({preventScroll:true});
-  const fg=$('.rp-score .fg'), num=$('.rp-score .ring b');
-  if(!reduce){ requestAnimationFrame(()=>requestAnimationFrame(()=>{ fg.style.strokeDashoffset=fg.dataset.off; }));
-    const t0=performance.now(); const tick=t=>{ const k=Math.min(1,(t-t0)/1400), e=1-Math.pow(1-k,3); num.textContent=Math.round(R.overall*e); if(k<1) requestAnimationFrame(tick); else burst(); }; requestAnimationFrame(tick); }
-  const take=$('#take'), note=$('#takeNote');
-  if(aiOn()){
-    take.innerHTML='<span class="think-t" style="background:linear-gradient(90deg,#CDB8FF 0%,#fff 40%,#CDB8FF 80%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text">Sia is writing your summary…</span>';
-    const msgs=[{role:'user',content:RULES+'\n\nWrite exactly 3 short lines for this student’s eligibility report. Start each line with • and keep each under 22 words: 1) their biggest strength, 2) the main thing to check or improve, 3) one practical next step before the expert call. Base them only on the profile and indicative results below; do not mention the score number.\n\nProfile: '+profileText()+'.\nIndicative results: collateral-free loan '+PILL[R.uStatus]+'; secured loan '+PILL[R.sStatus]+'; loan without a co-applicant '+PILL[R.nStatus]+'.'}];
-    callAI(msgs,txt=>{ take.textContent=txt; }).then(txt=>{ take.textContent=(txt||'').trim()||templateTake(R); note.textContent='Written by Sia (AI) from your answers – your loan expert will confirm the details.'; })
-      .catch(()=>{ take.textContent=templateTake(R); note.textContent='Based on your answers.'; });
-  } else { take.textContent=templateTake(R); note.textContent='Based on your answers.'; }
-}
-function burst(){ const host=$('.rp-score .burst'); if(!host||reduce) return; const cols=['#6E00E0','#9B5CFF','#FF8CC6','#FFC56E','#22a05b'];
-  for(let i=0;i<18;i++){ const s=document.createElement('i'); const a=Math.random()*Math.PI*2, d=60+Math.random()*70; s.style.setProperty('--x',Math.cos(a)*d+'px'); s.style.setProperty('--y',Math.sin(a)*d-20+'px'); s.style.background=cols[i%cols.length]; s.style.animationDelay=(Math.random()*.15)+'s'; host.appendChild(s); }
-  setTimeout(()=>{ host.textContent=''; },1600); }
 
 /* ---------- knowledge section example ---------- */
 (()=>{ const el=$('#exCalc'); if(!el) return; const p=plan(40,2);

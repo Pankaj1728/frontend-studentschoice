@@ -7,8 +7,8 @@ import { REMEMBER_DAYS, SNOOZE_AFTER_SUBMIT_DAYS } from './config';
  * - sc_visitor (localStorage): the visitor's own details, ONLY if they ticked
  *   "Remember my details". Expires after REMEMBER_DAYS. Other forms on the
  *   site can read it with readVisitor() to pre-fill.
- * - Timing flags hold no personal data: sc_cb_seen (sessionStorage, once per
- *   visit) and sc_cb_snooze_until (localStorage, after a request).
+ * - Timing flags hold no personal data: sc_cb_auto_count (sessionStorage,
+ *   automatic opens this visit) and sc_cb_snooze_until (localStorage, after a request).
  * Mobile numbers and emails are never put in cookies.
  */
 
@@ -16,7 +16,7 @@ export type Need = 'loan' | 'abroad' | 'both';
 export interface Visitor { name: string; phone: string; email: string; city: string; need: Need; savedAt: string }
 
 const VISITOR_KEY = 'sc_visitor';
-const SEEN_KEY = 'sc_cb_seen';
+const AUTO_COUNT_KEY = 'sc_cb_auto_count';
 const SNOOZE_KEY = 'sc_cb_snooze_until';
 const UTM_KEY = 'sc_utm';
 const REF_KEY = 'sc_referrer';
@@ -40,8 +40,9 @@ export function clearVisitor() {
   try { ls()?.removeItem(VISITOR_KEY); } catch { /* storage off */ }
 }
 
-export const seenThisVisit = () => ss()?.getItem(SEEN_KEY) === '1';
-export const markSeen = () => { try { ss()?.setItem(SEEN_KEY, '1'); } catch { /* storage off */ } };
+/** How many times the popup has opened by itself in this visit. */
+export const autoOpenCount = () => Number(ss()?.getItem(AUTO_COUNT_KEY) || 0);
+export const countAutoOpen = () => { try { ss()?.setItem(AUTO_COUNT_KEY, String(autoOpenCount() + 1)); } catch { /* storage off */ } };
 
 export function isSnoozed() {
   const until = Number(ls()?.getItem(SNOOZE_KEY) || 0);

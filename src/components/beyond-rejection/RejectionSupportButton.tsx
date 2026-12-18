@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
+import { snoozeAutoOpen } from '@/components/callback/storage';
 
 const LEAD_EMAIL = 'pankaj@studentschoice.in';
 
@@ -55,6 +56,7 @@ export function RejectionSupportButton() {
         }),
       });
       if (!res.ok) throw new Error('failed');
+      snoozeAutoOpen(); // details sent – the call-back popup stops opening by itself
       setStatus('done');
       setForm(empty);
     } catch {

@@ -1,5 +1,9 @@
 /** Free call-back popup – all timings in one place. */
 export const AUTO_OPEN_DELAY_MS = 10_000;
+/** After the visitor closes it, it opens again this long later… */
+export const REOPEN_DELAY_MS = 10_000;
+/** …up to this many automatic opens per visit. Then only the floating button. */
+export const MAX_AUTO_OPENS = 3;
 /** After a successful request, no auto-open for this long (the floating button stays). */
 export const SNOOZE_AFTER_SUBMIT_DAYS = 30;
 /** "Remember my details" keeps them in this browser for this long. */

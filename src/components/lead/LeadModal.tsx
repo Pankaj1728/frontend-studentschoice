@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from './LeadModal.module.css';
-import { readVisitor } from '@/components/callback/storage';
+import { readVisitor, snoozeAutoOpen } from '@/components/callback/storage';
 
 const LEAD_EMAIL = 'pankaj@studentschoice.in';
 const WHATSAPP_URL = 'https://wa.me/919801821680';
@@ -277,6 +277,7 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
         body: JSON.stringify(payload),
       });
       if (!res.ok) throw new Error(`Lead submit failed: ${res.status}`);
+      snoozeAutoOpen(); // details sent – the call-back popup stops opening by itself
       const waText = `Hi Students Choice, I just booked a free ${copy.kind} consultation. Name: ${name}, City: ${city}.`;
       setDone({
         firstName: name.split(/\s+/)[0],

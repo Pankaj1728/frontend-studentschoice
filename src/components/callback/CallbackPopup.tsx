@@ -4,11 +4,12 @@
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import {
-  AUTO_OPEN_DELAY_MS, CONSENT_TEXT, NO_AUTO_OPEN_PATHS, NO_BUTTON_PATHS, QUICK_CONSENT_TEXT, WA_NUMBER, matches,
+  AUTO_OPEN_DELAY_MS, CONSENT_TEXT, MAX_AUTO_OPENS, NO_AUTO_OPEN_PATHS, NO_BUTTON_PATHS, QUICK_CONSENT_TEXT, REOPEN_DELAY_MS,
+  WA_NUMBER, matches,
 } from './config';
 import { useIsPhone, useVisitor, visitorStore } from './hooks';
 import { sendCallback, type CallbackForm } from './send';
-import { captureLanding, isSnoozed, markSeen, seenThisVisit, snoozeAutoOpen, type Need } from './storage';
+import { autoOpenCount, captureLanding, countAutoOpen, isSnoozed, snoozeAutoOpen, type Need } from './storage';
 
 /**
  * "Get a free call back" popup + floating button. Mounted once in the root
@@ -84,29 +85,34 @@ export function CallbackPopup() {
   }, []);
 
   const close = useCallback(() => {
-    markSeen(); // closed → no more auto-open this visit
     if (viewRef.current === 'success') { setF(blank()); setMore(false); setDone(null); }
     setView('closed'); setSending(false); setFailed(false); setErr({});
     const back = triggerRef.current && document.contains(triggerRef.current) ? triggerRef.current : pillRef.current;
     setTimeout(() => back?.focus({ preventScroll: true }), 0);
   }, []);
 
-  /* ---- auto-open: AUTO_OPEN_DELAY_MS after the site loads, once per visit ---- */
+  useEffect(() => { captureLanding(); }, []);
+
+  /* ---- auto-open: AUTO_OPEN_DELAY_MS after the site loads; each time the visitor
+     closes it, again REOPEN_DELAY_MS later – up to MAX_AUTO_OPENS times per visit.
+     Never again once they've sent a request (snoozed). ---- */
   useEffect(() => {
-    captureLanding();
-    if (seenThisVisit() || isSnoozed()) return;
+    if (view !== 'closed') return;
+    const done = () => isSnoozed() || autoOpenCount() >= MAX_AUTO_OPENS;
+    if (done()) return;
     let poll: ReturnType<typeof setInterval> | undefined;
     const tryOpen = () => {
-      if (viewRef.current !== 'closed' || seenThisVisit() || isSnoozed()) { clearInterval(poll); return; }
+      if (viewRef.current !== 'closed' || done()) { clearInterval(poll); return; }
       if (matches(pathRef.current, NO_AUTO_OPEN_PATHS)) return; // wait for a page where it may open
+      if (otherFormOpen()) return; // wait until the other form is closed
       clearInterval(poll);
-      markSeen();
-      if (otherFormOpen()) return; // the visitor is busy with another form – skip this visit
+      countAutoOpen();
       open(true);
     };
-    const t = setTimeout(() => { tryOpen(); poll = setInterval(tryOpen, 1000); }, AUTO_OPEN_DELAY_MS);
+    const delay = autoOpenCount() === 0 ? AUTO_OPEN_DELAY_MS : REOPEN_DELAY_MS;
+    const t = setTimeout(() => { tryOpen(); poll = setInterval(tryOpen, 1000); }, delay);
     return () => { clearTimeout(t); clearInterval(poll); };
-  }, [open]);
+  }, [view, open]);
 
   /* ---- while open: lock scroll, move focus in, keep Tab inside, Esc closes ---- */
   const isOpen = view !== 'closed';

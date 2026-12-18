@@ -68,6 +68,14 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
+/* Headings and panels that only receive focus from code (tabindex="-1"), e.g. a
+   popup title focused when it opens for screen readers: no focus box. Buttons,
+   links and inputs keep their keyboard outline. */
+[tabindex="-1"]:focus,
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
 @keyframes marquee-left {
   0%   { transform: translateX(0); }
   100% { transform: translateX(-50%); }

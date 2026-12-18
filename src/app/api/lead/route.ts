@@ -77,10 +77,11 @@ export async function POST(request: Request) {
     return bad('Could not save your details', 500);
   }
   // Already saved (retry or refresh): confirm without notifying again.
-  if (saved === 'duplicate') return Response.json({ ok: true, id, duplicate: true });
+  if (saved === 'duplicate') return Response.json({ ok: true, id, durable, duplicate: true });
   if (!durable) console.warn(`[lead ${id}] saved to a temporary disk – connect Upstash Redis so leads are kept.`);
 
   after(() => notifyLead(lead));
 
-  return Response.json({ ok: true, id });
+  // durable tells the page whether the email must be confirmed before "received".
+  return Response.json({ ok: true, id, durable });
 }

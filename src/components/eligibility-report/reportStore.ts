@@ -30,24 +30,32 @@ export function wasSent(id: string): boolean {
 // One request per report, even if React mounts the page twice.
 const inflight = new Map<string, Promise<void>>();
 
-async function postToApi(r: ReportInput) {
+const emailedKey = (id: string) => 'sc-eligibility-emailed:' + id;
+
+/** Saves the lead. Returns whether it is kept permanently (a database is connected). */
+async function postToApi(r: ReportInput): Promise<{ durable: boolean }> {
   const res = await fetch('/api/lead', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ ...r, consent: true }),
     signal: AbortSignal.timeout(15_000),
   });
-  const j = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+  const j = (await res.json().catch(() => ({}))) as { ok?: boolean; durable?: boolean; error?: string };
   if (!res.ok || !j.ok) throw new Error('API: ' + (j.error || 'HTTP ' + res.status));
+  return { durable: j.durable === true };
 }
 
 /**
- * Backup route if our API is down: send the lead straight to the team inbox
- * (FormSubmit, as the site did before). Only a confirmed send counts.
+ * Team alert + the student's confirmation email, via FormSubmit.
+ * Sent from the browser: FormSubmit blocks or stalls requests from server
+ * IPs (Vercel), so a server-side send does not arrive.
+ * Only a confirmed send counts, and it is sent once per report.
  */
-async function postToInbox(r: ReportInput) {
+async function emailLead(r: ReportInput, apiDown: boolean) {
+  try { if (sessionStorage.getItem(emailedKey(r.reportId)) === '1') return; } catch { /* private mode */ }
   const R = assess(r.answers, r.uniPopular);
   const firstName = r.contact.name.split(' ')[0];
+  const answers = Object.entries(r.labels).map(([k, v]) => `${k}: ${v}`).join('; ');
   const res = await fetch('https://formsubmit.co/ajax/pankaj@studentschoice.in', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -57,9 +65,10 @@ async function postToInbox(r: ReportInput) {
       _captcha: 'false',
       _autoresponse:
         `Hi ${firstName}, thank you for checking your education loan eligibility with Students Choice. Your report number is ${r.reportId}. ` +
-        `A dedicated loan expert will call you on +91${r.contact.phone} (Monday to Saturday, 10 am to 7 pm, usually within 24 hours). ` +
+        `A dedicated loan expert will call you on +91${r.contact.phone} (Monday to Saturday, 10 am to 7 pm, usually within 24 hours) to compare suitable lenders and plan your documents. ` +
+        (answers ? `Your answers: ${answers}. ` : '') +
         'This is an indicative check, not a loan offer or approval – the lender decides the final amount, interest rate and terms. Students Choice is not a lender. Questions? WhatsApp us on +91 98018 21680.',
-      Source: 'Sia loan eligibility check (backup route – API unavailable)',
+      Source: 'Sia loan eligibility check' + (apiDown ? ' (backup route – API unavailable)' : ''),
       'Report No': r.reportId,
       'Full Name': r.contact.name,
       Phone: '+91' + r.contact.phone,
@@ -75,23 +84,33 @@ async function postToInbox(r: ReportInput) {
       'Page URL': r.pageUrl,
       ...r.utm,
     }),
+    keepalive: true, // finishes even if the student leaves the page
     signal: AbortSignal.timeout(25_000),
   });
-  const j = (await res.json().catch(() => ({}))) as { success?: string | boolean };
-  if (!res.ok || String(j.success) !== 'true') throw new Error('Inbox: HTTP ' + res.status);
+  const j = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string };
+  if (!res.ok || String(j.success) !== 'true') throw new Error('Email: ' + (j.message || 'HTTP ' + res.status));
+  try { sessionStorage.setItem(emailedKey(r.reportId), '1'); } catch { /* private mode */ }
 }
 
-/** Resolves only when the lead is confirmed received; rejects otherwise. */
+/**
+ * Resolves only when the lead is confirmed received; rejects otherwise.
+ * - Saved in the database: "received" at once; the email goes in the background.
+ * - Saved only temporarily, or the API is down: the email is the record,
+ *   so "received" waits until it is confirmed.
+ */
 export function submitLead(r: ReportInput): Promise<void> {
   const existing = inflight.get(r.reportId);
   if (existing) return existing;
   const p = (async () => {
+    let durable = false, apiDown = false;
     try {
-      await postToApi(r);
+      durable = (await postToApi(r)).durable;
     } catch (apiErr) {
-      console.error('[lead] API failed, using backup route:', apiErr);
-      await postToInbox(r);
+      console.error('[lead] API failed, emailing the lead instead:', apiErr);
+      apiDown = true;
     }
+    if (durable) emailLead(r, false).catch((e) => console.error('[lead] email failed:', e));
+    else await emailLead(r, apiDown);
     try { sessionStorage.setItem(statusKey(r.reportId), '1'); } catch { /* private mode */ }
   })();
   inflight.set(r.reportId, p);

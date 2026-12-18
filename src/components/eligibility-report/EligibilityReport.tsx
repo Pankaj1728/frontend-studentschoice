@@ -7,7 +7,7 @@ import { buildReport, type ReportInput, type ReportView } from '@/lib/eligibilit
 import { parseReport, readReportRaw, submitLead, wasSent } from './reportStore';
 import { ReportSections } from './ReportSections';
 import { IcAlert, IcBank, IcChat, IcCheck, IcCheckCircle, IcHeadset, IcPhone, IcRetry } from './icons';
-import { CARD_SHADOW, CONTAINER, SC_PHONE, SC_TEL, WA_EXPERT, WaButton, waLink } from './ui';
+import { CARD_SHADOW, CONTAINER, SC_PHONE, SC_TEL, WA_EXPERT, WaButton, waLink, waReport } from './ui';
 
 type Status = 'sending' | 'ok' | 'error';
 
@@ -39,6 +39,12 @@ function Report({ input, view }: { input: ReportInput; view: ReportView }) {
   }, [input]);
 
   const phone = '+91 ' + input.contact.phone.slice(0, 5) + ' ' + input.contact.phone.slice(5);
+  const waHref = waReport({
+    name: input.contact.name,
+    reportId: input.reportId,
+    study: view.studyChip || undefined,
+    loan: view.loanLakh ? view.loanLabel : undefined,
+  });
   const date = new Date(input.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
   return (
@@ -79,7 +85,7 @@ function Report({ input, view }: { input: ReportInput; view: ReportView }) {
                 </div>
               </div>
               <div className="flex flex-wrap gap-3">
-                <WaButton href={WA_EXPERT}>WhatsApp your expert</WaButton>
+                <WaButton href={waHref}>WhatsApp your expert</WaButton>
                 <a href={SC_TEL} className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border-[1.5px] border-[#D6C8F3] bg-white px-[22px] text-base font-bold text-[#2A0C5E] hover:border-[#6E00E0]">
                   <IcPhone />Call {SC_PHONE}
                 </a>
@@ -97,11 +103,11 @@ function Report({ input, view }: { input: ReportInput; view: ReportView }) {
         </div>
       </section>
 
-      <ReportSections view={view} />
+      <ReportSections view={view} waHref={waHref} />
 
       {/* mobile quick-contact bar */}
       <div className="sticky bottom-0 z-10 flex gap-2.5 border-t border-[#E7E1F1] bg-white/95 px-4 py-3 shadow-[0_-8px_24px_-16px_rgba(42,12,94,.4)] md:hidden">
-        <a href={WA_EXPERT} target="_blank" rel="noopener" className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#0B7A43] text-base font-bold text-white"><IcChat size={19} />WhatsApp</a>
+        <a href={waHref} target="_blank" rel="noopener" className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#0B7A43] text-base font-bold text-white"><IcChat size={19} />WhatsApp</a>
         <a href={SC_TEL} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border-[1.5px] border-[#D6C8F3] bg-white text-base font-bold text-[#2A0C5E]"><IcPhone />Call</a>
       </div>
     </div>
@@ -118,7 +124,12 @@ function StatusBadge({ status, firstName, onRetry, input }: { status: Status; fi
     );
   }
   if (status === 'error') {
-    const wa = waLink(`Hi Students Choice, I tried to send my education loan eligibility details but it didn’t go through. Name: ${input.contact.name}. Report no. ${input.reportId}. Please call me.`);
+    const wa = waLink(
+      'Hi Students Choice Team,\n\n' +
+        'I tried to submit my details for my Study Abroad Education Loan report, but it didn’t go through.\n\n' +
+        `Name: ${input.contact.name}\nPhone: +91 ${input.contact.phone}\nReport no.: ${input.reportId}\n\n` +
+        'Please call me to discuss the next steps.\n\nThank you!',
+    );
     return (
       <div role="alert" className="inline-flex flex-wrap items-center gap-x-3 gap-y-2 rounded-[18px] bg-[#FDEEE4] py-2 pl-2 pr-3 text-[15px] font-bold text-[#8A3B0F]">
         <span className="grid h-7 w-7 flex-none place-items-center rounded-full bg-[#8A3B0F] text-white"><IcAlert size={16} /></span>

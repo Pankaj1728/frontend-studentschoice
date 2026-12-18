@@ -7,7 +7,7 @@ import {
   IcArrow, IcCap, IcCheck, IcChevron, IcFileCheck, IcHandCoins, IcInfo, IcPercent, IcPiggy, IcPhone,
   IcPlane, IcReceipt, IcSearch, IcShare, IcShield, IcTrend, IcUser, IcUsers,
 } from './icons';
-import { CONTAINER, SC_TEL, SectionHead, WA_EXPERT, WaButton } from './ui';
+import { CONTAINER, SC_TEL, SectionHead, WaButton } from './ui';
 
 const SECTION = 'py-12 lg:py-14';
 const WHITE_BAND = 'bg-white border-y border-[#E7E1F1]';
@@ -41,7 +41,7 @@ const TONE = {
   later: { tag: 'bg-[#EFEDF3] text-[#4F4A5E]', card: 'bg-[#FBFAFD]' },
 };
 
-export function ReportSections({ view }: { view: ReportView }) {
+export function ReportSections({ view, waHref }: { view: ReportView; waHref: string }) {
   return (
     <>
       <Factors view={view} />
@@ -52,7 +52,7 @@ export function ReportSections({ view }: { view: ReportView }) {
       <Docs view={view} />
       <GoodToKnow view={view} />
       <Faq />
-      <FinalCta />
+      <FinalCta waHref={waHref} />
     </>
   );
 }
@@ -360,7 +360,7 @@ function Faq() {
   );
 }
 
-function FinalCta() {
+function FinalCta({ waHref }: { waHref: string }) {
   const share = 'https://wa.me/?text=' + encodeURIComponent('My education loan report from Students Choice is ready. A loan expert will call us to compare lenders. studentschoice.in');
   return (
     <>
@@ -372,7 +372,7 @@ function FinalCta() {
             <a href={share} target="_blank" rel="noopener" className="mt-4 inline-flex items-center gap-2 text-[15px] font-bold text-white underline-offset-4 hover:underline"><IcShare size={17} />Share this report with your parents</a>
           </div>
           <div className="flex flex-wrap gap-3">
-            <WaButton href={WA_EXPERT}>WhatsApp your expert</WaButton>
+            <WaButton href={waHref}>WhatsApp your expert</WaButton>
             <a href={SC_TEL} className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-white px-[22px] text-base font-bold text-[#2A0C5E]"><IcPhone />Call us</a>
           </div>
         </div>

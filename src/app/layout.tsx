@@ -5,6 +5,7 @@ import { ColorSchemeScript, MantineProvider } from '@mantine/core';
 import '@mantine/core/styles.css';
 import { SiteEffects } from '@/components/layout/SiteEffects';
 import { LeadModalProvider } from '@/components/lead/LeadModal';
+import { CallbackPopup } from '@/components/callback/CallbackPopup';
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -46,6 +47,7 @@ export default function RootLayout({
           <LeadModalProvider>
             <SiteEffects />
             {children}
+            <CallbackPopup />
           </LeadModalProvider>
         </MantineProvider>
       </body>

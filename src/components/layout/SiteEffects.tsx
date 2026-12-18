@@ -65,7 +65,7 @@ function ScrollToTop() {
           onClick={() =>
             window.scrollTo({ top: 0, behavior: 'smooth' })
           }
-          className="fixed bottom-6 right-5 z-[90] flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#6E00E0] to-[#5b21b6] text-white shadow-[0_10px_30px_rgba(110,0,224,0.45)] ring-2 ring-white/30 transition-transform hover:scale-105 hover:shadow-[0_14px_36px_rgba(110,0,224,0.55)] active:scale-95 md:bottom-8 md:right-8"
+          className="fixed bottom-[88px] right-5 z-[90] flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#6E00E0] to-[#5b21b6] text-white shadow-[0_10px_30px_rgba(110,0,224,0.45)] ring-2 ring-white/30 transition-transform hover:scale-105 hover:shadow-[0_14px_36px_rgba(110,0,224,0.55)] active:scale-95 md:bottom-[104px] md:right-8"
           aria-label="Back to top"
         >
           <IconArrowUp size={22} stroke={2} />

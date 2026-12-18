@@ -2,6 +2,7 @@
 
 import { BAND_LABEL, type ReportInput } from '@/lib/eligibility/report';
 import { assess, bandOf } from '@/lib/eligibility/score';
+import { snoozeAutoOpen } from '@/components/callback/storage';
 
 /**
  * Hand-off between the chat and the report page. The chat (an iframe on the
@@ -112,6 +113,7 @@ export function submitLead(r: ReportInput): Promise<void> {
     if (durable) emailLead(r, false).catch((e) => console.error('[lead] email failed:', e));
     else await emailLead(r, apiDown);
     try { sessionStorage.setItem(statusKey(r.reportId), '1'); } catch { /* private mode */ }
+    snoozeAutoOpen(); // they've just given their details – no call-back popup for a while
   })();
   inflight.set(r.reportId, p);
   p.catch(() => inflight.delete(r.reportId)); // allow "Try again"

@@ -3,9 +3,11 @@ import { assess, bandOf, type Answers } from '@/lib/eligibility/score';
 import { BAND_LABEL } from '@/lib/eligibility/report';
 import { durable, saveLead, storeName } from '@/lib/leads/store';
 import { notifyLead, type LeadNotice } from '@/lib/leads/notify';
+import { handleCallback } from '@/lib/leads/callback';
 
 /**
- * POST /api/lead – eligibility-check lead.
+ * POST /api/lead – eligibility-check lead, or (kind: 'callback') a free
+ * call-back popup lead (see src/lib/leads/callback.ts).
  * Saves the lead and answers at once; the student email, team alert and CRM
  * push run after the response (after()). The report id is the idempotency
  * key, so a retry or a page refresh never creates a second lead.
@@ -30,6 +32,9 @@ export async function POST(request: Request) {
   } catch {
     return bad('Invalid JSON');
   }
+
+  // "Free call back" popup – same API, its own fields and dedupe (by mobile).
+  if (body.kind === 'callback') return handleCallback(body, request);
 
   const id = str(body.reportId, 20);
   const contact = (body.contact ?? {}) as Record<string, unknown>;

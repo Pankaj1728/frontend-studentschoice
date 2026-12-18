@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from './LeadModal.module.css';
+import { readVisitor } from '@/components/callback/storage';
 
 const LEAD_EMAIL = 'pankaj@studentschoice.in';
 const WHATSAPP_URL = 'https://wa.me/919801821680';
@@ -123,7 +124,9 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
     setCtaLabel(label || 'Website');
     setType(t);
     setStep(1);
-    setDetails(emptyDetails);
+    // Pre-fill from details the visitor chose to remember in the call-back popup.
+    const v = readVisitor();
+    setDetails(v ? { name: v.name, phone: v.phone, email: v.email, city: v.city } : emptyDetails);
     setChoices({});
     setConsent(false);
     setInvalid(new Set());

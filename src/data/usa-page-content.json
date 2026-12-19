@@ -1,0 +1,567 @@
+{
+  "_about": "Content for /study-abroad/usa. Taken from the approved design (claude.ai artifact A6phy7R5XW1cYSDYrtCsX4, checked 19 Dec 2026). Edit figures here; keep sources and disclaimers.",
+  "meta": {
+    "title": "Study in the USA",
+    "description": "Study in the USA from India: 2026–27 costs in rupees, QS 2027 top universities, intakes, F-1 visa steps, OPT and STEM OPT, scholarships and education loans from 15+ lenders. Checked 19 Dec 2026.",
+    "canonical": "https://www.studentschoice.in/study-abroad/usa"
+  },
+  "costData": {
+    "cb": {
+      "pub": {
+        "tuition": 32730,
+        "hf": 14430,
+        "books": 1370,
+        "transport": 1430,
+        "other": 2510
+      },
+      "pri": {
+        "tuition": 46350,
+        "hf": 16570,
+        "books": 1380,
+        "transport": 1230,
+        "other": 2080
+      }
+    },
+    "areas": [
+      {
+        "k": "ny",
+        "n": "New York – New York City",
+        "rpp": 112.563,
+        "f0": 2593,
+        "f2": 2971
+      },
+      {
+        "k": "ma",
+        "n": "Massachusetts – Boston area",
+        "rpp": 108.266,
+        "f0": 2440,
+        "f2": 3008
+      },
+      {
+        "k": "ca-sf",
+        "n": "California – San Francisco Bay Area",
+        "rpp": 115.613,
+        "f0": 2574,
+        "f2": 3697
+      },
+      {
+        "k": "ca-la",
+        "n": "California – Los Angeles",
+        "rpp": 113.566,
+        "f0": 2151,
+        "f2": 2964
+      },
+      {
+        "k": "il",
+        "n": "Illinois – Chicago",
+        "rpp": 103.595,
+        "f0": 1678,
+        "f2": 2011
+      },
+      {
+        "k": "tx-d",
+        "n": "Texas – Dallas",
+        "rpp": 103.09,
+        "f0": 1491,
+        "f2": 1807
+      },
+      {
+        "k": "tx-h",
+        "n": "Texas – Houston",
+        "rpp": 98.629,
+        "f0": 1233,
+        "f2": 1497
+      },
+      {
+        "k": "tx-a",
+        "n": "Texas – Austin",
+        "rpp": 98.066,
+        "f0": 1447,
+        "f2": 1817
+      },
+      {
+        "k": "ga",
+        "n": "Georgia – Atlanta",
+        "rpp": 100.058,
+        "f0": 1554,
+        "f2": 1762
+      },
+      {
+        "k": "wa",
+        "n": "Washington – Seattle",
+        "rpp": 111.133,
+        "f0": 2091,
+        "f2": 2549
+      },
+      {
+        "k": "az",
+        "n": "Arizona – Phoenix / Tempe",
+        "rpp": 103.316,
+        "f0": 1390,
+        "f2": 1734
+      },
+      {
+        "k": "pa",
+        "n": "Pennsylvania – Pittsburgh",
+        "rpp": 94.671,
+        "f0": 1075,
+        "f2": 1389
+      },
+      {
+        "k": "mi",
+        "n": "Michigan – Ann Arbor",
+        "rpp": 100.88,
+        "f0": 1458,
+        "f2": 1804
+      },
+      {
+        "k": "in",
+        "n": "Indiana – West Lafayette",
+        "rpp": 93.43,
+        "f0": 942,
+        "f2": 1273
+      },
+      {
+        "k": "us",
+        "n": "Not sure yet – US average",
+        "rpp": 100,
+        "f0": 1370,
+        "f2": 1750
+      }
+    ],
+    "food": 297.75,
+    "ship": {
+      "low": 1776,
+      "high": 4230
+    },
+    "once": {
+      "sevis": 350,
+      "mrv": 185
+    },
+    "mba": {
+      "low": 82734,
+      "high": 93908
+    },
+    "fx": 92.9139,
+    "wa": "919801821680"
+  },
+  "cities": [
+    {
+      "k": "newyork",
+      "n": "New York City",
+      "s": "New York",
+      "u": [
+        "Columbia University",
+        "New York University",
+        "Fordham University",
+        "City University of New York"
+      ],
+      "v": "Dense, transit-first city – many students use the subway instead of a car.",
+      "i": [
+        "Finance",
+        "Media",
+        "Tech",
+        "Healthcare"
+      ],
+      "f0": 2593,
+      "f2": 2971,
+      "lvl": "13% above the US average",
+      "img": "/study-abroad/usa/img/city-newyork.webp",
+      "cr": "Fred Hsu, CC BY-SA 4.0"
+    },
+    {
+      "k": "boston",
+      "n": "Boston area",
+      "s": "Massachusetts",
+      "u": [
+        "MIT (Cambridge)",
+        "Harvard (Cambridge)",
+        "Boston University",
+        "Northeastern University"
+      ],
+      "v": "Compact, walkable student hub with dozens of colleges in one metro area.",
+      "i": [
+        "Biotech",
+        "Education",
+        "Robotics",
+        "Finance"
+      ],
+      "f0": 2440,
+      "f2": 3008,
+      "lvl": "8% above the US average",
+      "img": "/study-abroad/usa/img/city-boston.webp",
+      "cr": "EgorovaSvetlana, CC BY-SA 4.0"
+    },
+    {
+      "k": "sf",
+      "n": "San Francisco Bay Area",
+      "s": "California",
+      "u": [
+        "Stanford University",
+        "UC Berkeley",
+        "UC San Francisco",
+        "San Francisco State University"
+      ],
+      "v": "Tech-centred region; BART and Caltrain link campuses with companies.",
+      "i": [
+        "Technology",
+        "Startups",
+        "Venture capital",
+        "Biotech"
+      ],
+      "f0": 2574,
+      "f2": 3697,
+      "lvl": "16% above the US average",
+      "img": "/study-abroad/usa/img/city-sf.webp",
+      "cr": "Robert Campbell, CC BY-SA 3.0"
+    },
+    {
+      "k": "la",
+      "n": "Los Angeles",
+      "s": "California",
+      "u": [
+        "UCLA",
+        "University of Southern California",
+        "Caltech (Pasadena)"
+      ],
+      "v": "Spread-out, car-heavy city with a large creative economy.",
+      "i": [
+        "Entertainment",
+        "Aerospace",
+        "Logistics",
+        "Healthcare"
+      ],
+      "f0": 2151,
+      "f2": 2964,
+      "lvl": "14% above the US average",
+      "img": "/study-abroad/usa/img/city-la.webp",
+      "cr": "Thaddeus Dimaculangan, CC BY 3.0"
+    },
+    {
+      "k": "chicago",
+      "n": "Chicago",
+      "s": "Illinois",
+      "u": [
+        "University of Chicago",
+        "Northwestern (Evanston)",
+        "University of Illinois Chicago",
+        "Illinois Institute of Technology"
+      ],
+      "v": "Big-city life with an extensive ‘L’ train network and four distinct seasons.",
+      "i": [
+        "Finance & trading",
+        "Logistics",
+        "Consulting",
+        "Healthcare"
+      ],
+      "f0": 1678,
+      "f2": 2011,
+      "lvl": "4% above the US average",
+      "img": "/study-abroad/usa/img/city-chicago.webp",
+      "cr": "rawpixel, CC0"
+    },
+    {
+      "k": "dallas",
+      "n": "Dallas",
+      "s": "Texas",
+      "u": [
+        "UT Dallas (Richardson)",
+        "Southern Methodist University",
+        "UT Arlington (Arlington)"
+      ],
+      "v": "Fast-growing metro; many students drive, some use DART rail.",
+      "i": [
+        "Corporate HQs",
+        "Telecom",
+        "Semiconductors",
+        "Finance"
+      ],
+      "f0": 1491,
+      "f2": 1807,
+      "lvl": "3% above the US average",
+      "img": "/study-abroad/usa/img/city-dallas.webp",
+      "cr": "Gattacal, CC BY-SA 4.0"
+    },
+    {
+      "k": "houston",
+      "n": "Houston",
+      "s": "Texas",
+      "u": [
+        "Rice University",
+        "University of Houston",
+        "Texas Southern University"
+      ],
+      "v": "Large, diverse metro and home of the Texas Medical Center.",
+      "i": [
+        "Energy",
+        "Healthcare",
+        "Aerospace",
+        "Port & trade"
+      ],
+      "f0": 1233,
+      "f2": 1497,
+      "lvl": "1% below the US average",
+      "img": "/study-abroad/usa/img/city-houston.webp",
+      "cr": "Henry Han, CC BY-SA 3.0"
+    },
+    {
+      "k": "atlanta",
+      "n": "Atlanta",
+      "s": "Georgia",
+      "u": [
+        "Georgia Tech",
+        "Emory University",
+        "Georgia State University"
+      ],
+      "v": "Major transport hub with a growing tech and film scene.",
+      "i": [
+        "Logistics",
+        "Fintech",
+        "Film & media",
+        "Public health"
+      ],
+      "f0": 1554,
+      "f2": 1762,
+      "lvl": "about the US average",
+      "img": "/study-abroad/usa/img/city-atlanta.webp",
+      "cr": "tableatny, CC BY 2.0"
+    },
+    {
+      "k": "seattle",
+      "n": "Seattle",
+      "s": "Washington",
+      "u": [
+        "University of Washington",
+        "Seattle University"
+      ],
+      "v": "Outdoorsy city with mild, rainy winters and lots of green space.",
+      "i": [
+        "Cloud & software",
+        "Aerospace",
+        "Global health",
+        "Retail tech"
+      ],
+      "f0": 2091,
+      "f2": 2549,
+      "lvl": "11% above the US average",
+      "img": "/study-abroad/usa/img/city-seattle.webp",
+      "cr": "rawpixel, CC0"
+    },
+    {
+      "k": "austin",
+      "n": "Austin",
+      "s": "Texas",
+      "u": [
+        "UT Austin",
+        "St. Edward’s University"
+      ],
+      "v": "Texas state capital with a strong live-music and startup culture.",
+      "i": [
+        "Technology",
+        "Semiconductors",
+        "Government",
+        "Startups"
+      ],
+      "f0": 1447,
+      "f2": 1817,
+      "lvl": "2% below the US average",
+      "img": "/study-abroad/usa/img/city-austin.webp",
+      "cr": "Oleg Yunakov, CC BY-SA 4.0"
+    }
+  ],
+  "uniNotes": {
+    "top": "Universities ranked in the QS World University Rankings 2027 top 30.",
+    "research": "All 12 are R1 research universities (Carnegie Classification: very high research activity).",
+    "value": "Public universities. On average their published tuition is lower than private universities ($32,730 vs $46,350 in 2026–27, College Board) – always compare your programme’s actual cost.",
+    "all": "A mix of global leaders and strong public universities that Indian students often shortlist. Ranks are world ranks.",
+    "eng": "",
+    "cs": "",
+    "business": ""
+  },
+  "jsonLd": [
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why should I study in the USA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The US offers a very wide choice – nearly 4,000 accredited institutions – along with strong research, industry links and practical training through CPT and OPT. Whether it is right for you depends on your course, budget and career plans, and we help you weigh these honestly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does it cost to study in the USA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the university, programme and city. For 2026–27, average published undergraduate tuition and fees are $32,730 at public universities (non-resident rate) and $46,350 at private nonprofit universities (College Board). Average on-campus living budgets add about $19,700–$21,300 for the academic year before health insurance, and more in expensive cities. Use our calculator for an estimate and your university’s cost of attendance for the exact figure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which intake is best for US universities?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fall (August–September) usually offers the widest choice of programmes and funding. Spring (January) is offered by many universities, and Summer intakes are limited. The best intake is the one where your scores, documents and finances are ready. For Fall 2027, many application deadlines fall between December 2026 and February 2027."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Indian students get scholarships?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Many US universities offer merit scholarships and graduate assistantships to international students, and some offer need-based aid. Funding is competitive, varies by university and is never guaranteed. Indian professionals can also look at external awards such as the Fulbright-Nehru Master’s Fellowships (USIEF)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is IELTS mandatory for US universities?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No single English test is mandatory everywhere. Most universities accept IELTS Academic or TOEFL iBT, and many also accept PTE Academic or the Duolingo English Test. Some waive the requirement for certain applicants. Always check your programme’s own page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is GRE required for MS programmes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the programme. Some MS programmes require the GRE, some make it optional and some do not consider it at all. Check each department’s requirements before you book the test."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is an F-1 Student Visa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The F-1 is the US visa for full-time academic study at an SEVP-certified school. You need a Form I-20, the SEVIS I-901 fee receipt, a completed DS-160 and, in most cases, an in-person interview. For Indian citizens, F-1 visas can be issued for up to 60 months with multiple entries and no issuance fee."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Form I-20?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Form I-20, the Certificate of Eligibility for Nonimmigrant Student Status, is issued by your university’s Designated School Official after you are admitted and show proof of funds. It lists your programme, dates and estimated costs. You need it to pay the SEVIS fee, attend your visa interview and enter the US."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much bank balance is required for an F-1 visa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no single fixed amount. You must show funds that cover at least the first year’s estimated cost shown on your I-20 – tuition, fees and living expenses – and the consular officer may ask how you will pay for later years. Funds can come from savings, sponsors, scholarships or an education loan sanction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can international students work while studying?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, within limits. F-1 students can work on campus up to 20 hours a week while classes are in session and full-time during official breaks. Off-campus work needs authorisation, such as CPT for required internships or OPT."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is OPT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Optional Practical Training is temporary work authorisation directly related to your field of study – up to 12 months per degree level, usually taken after graduation. You need your DSO’s recommendation and USCIS approval (an EAD card). A fee proposed in October 2026 is not in effect."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is ‘duration of status’ and has it changed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "F-1 students are admitted for ‘duration of status’ (D/S): you may stay while you study full-time and keep your status, plus a 60-day grace period afterwards. A DHS rule published in July 2026 would have replaced D/S with fixed admission periods of up to four years, but a federal court vacated it on 16 November 2026, so D/S continues. The government could still appeal, so check with your university’s international office."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is CPT still allowed for internships?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. SEVP messages of August 2026 tried to limit Curricular Practical Training to training that every student in a programme must do. On 17 November 2026 a federal court paused those messages nationwide, so universities can authorise CPT under the earlier guidance while the case continues. Your university’s DSO decides each CPT request."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is STEM OPT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "STEM OPT is a 24-month extension of post-completion OPT for graduates whose degree is on the DHS STEM Designated Degree Program List. Your employer must use E-Verify and complete a Form I-983 training plan with you. Together with OPT, this can mean up to 36 months of practical training."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I get an education loan without collateral?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Often, yes. Several NBFCs and some banks offer unsecured loans for the US, based on factors such as your university, course, academic record and co-applicant’s income. Each lender sets its own limits, rates and terms – we help you compare them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Students Choice help after loan rejection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Our Beyond Rejection service reviews why a bank, NBFC or another consultant declined your application, strengthens your documents and co-applicant profile where possible, and explores other lenders. We cannot promise approval – the lender decides."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What documents are required for university applications?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Typically your passport, academic transcripts and certificates, English test scores, GRE/GMAT/SAT/ACT scores where required, a statement of purpose or essays, letters of recommendation, a CV for postgraduate programmes, and financial documents for the I-20. Requirements vary by university."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does the admission process take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start 12–18 months before your intended intake if you can – EducationUSA advises taking admission tests at least 12 months ahead. Decision times vary by university, from a few weeks to a few months after the deadline, and you then need time for the I-20, funding and visa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I apply to multiple universities?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Most students apply to several universities – a mix of ambitious, target and safer choices. Each university charges its own application fee (often $75–$90 for undergraduate applications), so a focused shortlist saves money."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can Students Choice help me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We guide you from course and university shortlisting to applications, scholarships, education loans and visa preparation, starting with a free consultation. Universities, lenders and the US government make the final decisions – we help you prepare well for each one."
+          }
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.studentschoice.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Study in the USA",
+          "item": "https://www.studentschoice.in/study-abroad/usa"
+        }
+      ]
+    }
+  ]
+}

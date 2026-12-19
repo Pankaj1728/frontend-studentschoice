@@ -8,6 +8,7 @@ import {
   WA_NUMBER, matches,
 } from './config';
 import { useIsPhone, useVisitor, visitorStore } from './hooks';
+import { CALLBACK_OPEN_EVENT } from './open';
 import { sendCallback, type CallbackForm } from './send';
 import { autoOpenCount, captureLanding, countAutoOpen, isSnoozed, snoozeAutoOpen, type Need } from './storage';
 
@@ -92,6 +93,17 @@ export function CallbackPopup() {
   }, []);
 
   useEffect(() => { captureLanding(); }, []);
+
+  /* opened by a page button (e.g. the Study in the USA page): openCallbackPopup() */
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const need = (e as CustomEvent<{ need?: Need }>).detail?.need;
+      open(false);
+      if (need) setF((x) => ({ ...x, need }));
+    };
+    window.addEventListener(CALLBACK_OPEN_EVENT, onOpen);
+    return () => window.removeEventListener(CALLBACK_OPEN_EVENT, onOpen);
+  }, [open]);
 
   /* ---- auto-open: AUTO_OPEN_DELAY_MS after the site loads; each time the visitor
      closes it, again REOPEN_DELAY_MS later – up to MAX_AUTO_OPENS times per visit.

@@ -312,21 +312,23 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
           <div className={styles.bg} onClick={close} />
           <div ref={boxRef} className={styles.box} role="dialog" aria-modal="true" aria-labelledby="lpTitle">
             <aside className={styles.side}>
-              <span className={styles.brand}>STUDENTS CHOICE</span>
+              <Image className={styles.brand} src="/assets/images/logo-white.png" alt="Students Choice" width={480} height={103} sizes="160px" />
               <h3 className={styles.sideH}>{copy.sideH}</h3>
               <ul className={styles.sideList}>
                 {copy.points.map((p) => (
                   <li key={p}>{p}</li>
                 ))}
               </ul>
-              <Image
-                className={styles.sideImg}
-                src="/assets/images/student-cutout.webp"
-                alt=""
-                width={760}
-                height={871}
-                sizes="310px"
-              />
+              <div className={styles.sideArt} aria-hidden="true">
+                <Image
+                  className={styles.sideImg}
+                  src="/refer/refer-girl-cutout.webp"
+                  alt=""
+                  width={720}
+                  height={839}
+                  sizes="340px"
+                />
+              </div>
             </aside>
 
             <div className={styles.main}>
@@ -393,7 +395,7 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
                         </label>
                         <label className={`${styles.f} ${styles.full}`}>
                           <span>Your City <i className={styles.req}>*</i></span>
-                          <input name="city" type="text" autoComplete="address-level2" placeholder="e.g. Patna" value={details.city} onChange={setDetail('city')} aria-invalid={invalid.has('city') || undefined} />
+                          <input name="city" type="text" autoComplete="address-level2" placeholder="Enter your city" value={details.city} onChange={setDetail('city')} aria-invalid={invalid.has('city') || undefined} />
                         </label>
                       </div>
                       {error1 && <p className={styles.err} role="alert">{error1}</p>}
@@ -446,11 +448,10 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
                     </>
                   )}
 
-                  <div className={styles.trust}>
-                    <span>🔒 Data kept private</span>
-                    <span>✓ 100% free consultation</span>
-                    <span>⚡ Quick call back</span>
-                  </div>
+                  <p className={styles.trust}>
+                    By submitting, you accept our <Link href="/terms" onClick={close}>Terms</Link> &amp;{' '}
+                    <Link href="/privacy" onClick={close}>Privacy Policy</Link>, &amp; consent to Students Choice contacting you via calls, email, &amp; WhatsApp.
+                  </p>
                 </form>
               )}
             </div>

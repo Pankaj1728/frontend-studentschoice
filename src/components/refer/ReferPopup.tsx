@@ -137,7 +137,7 @@ const Highlight = ({ children, className }: { children: ReactNode; className: st
 function Panel() {
   return (
     <div className="relative hidden w-[340px] flex-none overflow-hidden bg-[#C29FFA] lg:block">
-      <img src={IMG + 'refer-student.jpg'} alt="" className="absolute bottom-0 left-0 block h-auto w-[340px]" />
+      <img src={IMG + 'refer-girl-cutout.webp'} alt="" className="absolute bottom-0 left-0 block h-auto w-[340px] drop-shadow-[0_16px_24px_rgba(42,12,94,.25)]" />
       <div className="relative z-[1] px-7 pt-[34px]">
         <p className="m-0 text-[38px] font-extrabold leading-[1.05] tracking-[-0.025em] text-[#2A0C5E]">Refer &amp; Earn</p>
         <p className="mt-2 flex items-baseline gap-2 font-extrabold tracking-[-0.02em] text-[#6E00E0]">
@@ -154,17 +154,17 @@ function Panel() {
 function Banner() {
   return (
     <div className={`relative mb-3 h-[120px] overflow-hidden rounded-[20px] bg-[#C29FFA] sm:mb-[22px] sm:h-[204px] lg:hidden`}>
-      <img src={IMG + 'refer-student.jpg'} alt=""
-        className="absolute -right-6 -top-[153px] block h-auto w-[198px] sm:-right-[60px] sm:-top-[221px] sm:w-[300px]"
-        style={{ WebkitMaskImage: 'linear-gradient(to right, transparent 0, #000 44px)', maskImage: 'linear-gradient(to right, transparent 0, #000 44px)' }} />
+      {/* cut-out photo, head to waist, on the right */}
+      <img src={IMG + 'refer-girl-cutout.webp'} alt=""
+        className="absolute -right-1 top-1.5 block h-auto w-[160px] sm:right-3 sm:top-3 sm:w-[280px]"
+        style={{ WebkitMaskImage: 'linear-gradient(to right, transparent 0, #000 22%)', maskImage: 'linear-gradient(to right, transparent 0, #000 22%)' }} />
       <div className="relative z-[1] px-4 py-[22px] sm:px-7 sm:py-[30px]">
         <p className="m-0 text-[24px] font-extrabold leading-[1.05] tracking-[-0.025em] text-[#2A0C5E] sm:text-[34px]">Refer &amp; Earn</p>
         <p className="mt-1.5 flex items-baseline gap-1.5 font-extrabold tracking-[-0.02em] text-[#6E00E0]">
           <span className="text-[15px] sm:text-[20px]">up to</span><Highlight className="text-[36px] sm:text-[52px]">₹5,000</Highlight>
         </p>
-        <p className="mt-2.5 hidden max-w-[300px] text-[15px] font-medium leading-[1.45] text-[#3B2370] sm:block">for every friend whose education loan is disbursed.</p>
+        <p className="mt-2.5 hidden max-w-[250px] text-[15px] font-medium leading-[1.45] text-[#3B2370] sm:block">for every friend whose education loan is disbursed.</p>
       </div>
-      <img src={IMG + 'reward-airpods.png'} alt="" className="sc-rf-flo absolute right-[18px] top-[26px] z-[1] h-[42px] w-[42px] drop-shadow-[0_10px_12px_rgba(42,12,94,.28)] sm:right-6 sm:top-9 sm:h-[60px] sm:w-[60px]" />
     </div>
   );
 }

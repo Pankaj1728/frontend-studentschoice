@@ -4,6 +4,7 @@ import { BAND_LABEL } from '@/lib/eligibility/report';
 import { durable, saveLead, storeName } from '@/lib/leads/store';
 import { notifyLead, type LeadNotice } from '@/lib/leads/notify';
 import { handleCallback } from '@/lib/leads/callback';
+import { handleReferral } from '@/lib/leads/referral';
 
 /**
  * POST /api/lead – eligibility-check lead, or (kind: 'callback') a free
@@ -35,6 +36,8 @@ export async function POST(request: Request) {
 
   // "Free call back" popup – same API, its own fields and dedupe (by mobile).
   if (body.kind === 'callback') return handleCallback(body, request);
+  // Refer & Earn popup – dedupe by the friend's mobile.
+  if (body.kind === 'referral') return handleReferral(body, request);
 
   const id = str(body.reportId, 20);
   const contact = (body.contact ?? {}) as Record<string, unknown>;

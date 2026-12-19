@@ -198,3 +198,9 @@ a:focus-visible {
 .sc-cb-dialog { animation: sc-cb-sheet .4s cubic-bezier(.2,.8,.2,1) both }
 @media (min-width: 640px) { .sc-cb-dialog { animation-name: sc-cb-pop } }
 @media (prefers-reduced-motion: reduce) { .sc-cb-overlay, .sc-cb-dialog { animation: none } }
+
+/* Refer & Earn popup – floating reward pictures */
+@keyframes sc-rf-flo { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
+.sc-rf-flo { animation: sc-rf-flo 4.6s ease-in-out infinite }
+.sc-rf-flo2 { animation: sc-rf-flo 5.4s ease-in-out .9s infinite }
+@media (prefers-reduced-motion: reduce) { .sc-rf-flo, .sc-rf-flo2 { animation: none } }

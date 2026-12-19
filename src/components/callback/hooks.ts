@@ -38,3 +38,4 @@ function useMedia(query: string, server: boolean) {
   );
 }
 export const useIsPhone = () => !useMedia('(min-width: 640px)', true);
+export const useIsDesktop = () => useMedia('(min-width: 1024px)', true);

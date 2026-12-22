@@ -1,0 +1,540 @@
+{
+ "_about": "Study in Germany page – content from the hand-off package (facts checked 22 Dec 2026). Markup in src/components/study-abroad/country/markup/germany.ts.",
+ "meta": {
+  "title": "Study in Germany from India – Costs, Universities, Visa & Loans | Students Choice",
+  "description": "Study in Germany from India: costs in rupees, top universities, intakes, student visa steps, work rights, scholarships and education loans from 15+ lenders.",
+  "canonical": "https://www.studentschoice.in/study-abroad/germany"
+ },
+ "pageData": {
+  "slug": "germany",
+  "model": "std",
+  "calc": {
+   "cur": "EUR",
+   "sym": "€",
+   "loc": "en-GB",
+   "curName": "euro",
+   "fx": 99.2,
+   "fxNote": "RBI reference rate, 18 Dec 2026",
+   "fxMin": 60,
+   "fxMax": 150,
+   "types": [
+    {
+     "k": "public",
+     "l": "Most public"
+    },
+    {
+     "k": "bw",
+     "l": "Baden-Württemberg"
+    },
+    {
+     "k": "tum",
+     "l": "TUM"
+    }
+   ],
+   "typeLabel": "Where you study",
+   "degs": [
+    {
+     "k": "ug",
+     "l": "Bachelor’s",
+     "yrs": "3",
+     "t": {
+      "public": 0,
+      "bw": 3000,
+      "tum": 4600
+     },
+     "note": "Most public universities charge no tuition. Baden-Württemberg charges €1,500 a semester; TUM €2,300 or €3,400 a semester for bachelor’s from 2027/28 (we use the lower band). Most Indian students need JEE Advanced, a year of university in India or a Studienkolleg first."
+    },
+    {
+     "k": "ms",
+     "l": "Master’s",
+     "yrs": "2",
+     "t": {
+      "public": 0,
+      "bw": 3000,
+      "tum": 9200
+     },
+     "note": "Most public universities charge no tuition. Baden-Württemberg charges €1,500 a semester; TUM €4,600 or €6,800 a semester for master’s from 2027/28 (we use the lower band)."
+    }
+   ],
+   "defDeg": "ms",
+   "defDur": "2",
+   "durs": [
+    "1",
+    "1.5",
+    "2",
+    "3",
+    "4"
+   ],
+   "areas": [
+    {
+     "k": "munich",
+     "n": "Munich",
+     "m": 1462,
+     "note": "Living costs start from the €992 blocked-account figure, which assumes €380 for rent, and use Munich’s median WG room of €850 a month instead (MMI, WS 2026/27)."
+    },
+    {
+     "k": "berlin",
+     "n": "Berlin",
+     "m": 1262,
+     "note": "Living costs start from the €992 blocked-account figure, which assumes €380 for rent, and use Berlin’s median WG room of €650 a month instead (MMI, WS 2026/27)."
+    },
+    {
+     "k": "hamburg",
+     "n": "Hamburg",
+     "m": 1262,
+     "note": "Living costs start from the €992 blocked-account figure, which assumes €380 for rent, and use Hamburg’s median WG room of €650 a month instead (MMI, WS 2026/27)."
+    },
+    {
+     "k": "cologne",
+     "n": "Cologne",
+     "m": 1252,
+     "note": "Living costs start from the €992 blocked-account figure, which assumes €380 for rent, and use Cologne’s median WG room of €640 a month instead (MMI, WS 2026/27)."
+    },
+    {
+     "k": "frankfurt",
+     "n": "Frankfurt",
+     "m": 1251,
+     "note": "Living costs start from the €992 blocked-account figure, which assumes €380 for rent, and use Frankfurt’s median WG room of €639 a month instead (MMI, WS 2026/27)."
+    },
+    {
+     "k": "aachen",
+     "n": "Aachen",
+     "m": 1032,
+     "note": "Living costs start from the €992 blocked-account figure and use immowelt’s typical 40 m² student flat in Aachen (€420 cold, WS 2026/27) for rent – a room in a shared flat is usually cheaper."
+    },
+    {
+     "k": "dresden",
+     "n": "Dresden",
+     "m": 994,
+     "note": "Living costs start from the €992 blocked-account figure and use immowelt’s typical 40 m² student flat in Dresden (€382 cold, WS 2026/27) for rent – almost the same as the €380 the figure assumes."
+    },
+    {
+     "k": "other",
+     "n": "Not sure yet – national average rent",
+     "m": 1122,
+     "note": "Living costs start from the €992 blocked-account figure and use the national average WG room of €510 a month (MMI, WS 2026/27)."
+    }
+   ],
+   "defArea": "other",
+   "months": 12,
+   "yearly": [
+    {
+     "l": "Semester contributions",
+     "v": 500
+    }
+   ],
+   "after": "Semester contributions use €250 a semester (the range is about €100–430). Health insurance (about €141–146 a month at TK in 2026) is paid from your living budget.",
+   "once": [
+    {
+     "l": "Visa fee",
+     "v": 75
+    }
+   ],
+   "onceLabel": "Visa fee, paid once",
+   "ownMin": 500,
+   "ownMax": 40000,
+   "ownEg": "12000",
+   "tuitionLabel": "Tuition fees",
+   "livingLabel": "Living costs"
+  },
+  "unotes": {
+   "all": "Public research universities that Indian students often shortlist. Ranks are world ranks.",
+   "top": "German universities in the QS World University Rankings 2027 top 100.",
+   "free": "Universities that charge non-EU students no tuition today – you still pay the semester contribution. Saxony (TU Dresden) is debating fees.",
+   "eng": "",
+   "cs": "",
+   "business": ""
+  },
+  "cities": [
+   {
+    "k": "munich",
+    "n": "Munich",
+    "s": "Bavaria",
+    "u": [
+     "TUM",
+     "LMU Munich",
+     "Hochschule München"
+    ],
+    "v": "Bavaria’s capital near the Alps, with a strong job market for engineers – and the highest rents.",
+    "i": [
+     "Automotive",
+     "Tech",
+     "Insurance",
+     "Engineering"
+    ],
+    "tiles": [
+     [
+      "€850",
+      "a month – median WG room, WS 2026/27 (MMI)"
+     ],
+     [
+      "€862",
+      "a month – typical 40 m² student flat, cold rent (immowelt)"
+     ]
+    ],
+    "dl": [
+     "The most expensive student city in Germany"
+    ],
+    "img": "",
+    "alt": "Munich",
+    "cr": ""
+   },
+   {
+    "k": "berlin",
+    "n": "Berlin",
+    "s": "Capital city",
+    "u": [
+     "FU Berlin",
+     "HU Berlin",
+     "TU Berlin"
+    ],
+    "v": "The capital – international, creative and home to a big start-up scene.",
+    "i": [
+     "Start-ups",
+     "Tech",
+     "Government",
+     "Media"
+    ],
+    "tiles": [
+     [
+      "€650",
+      "a month – median WG room, WS 2026/27 (MMI)"
+     ],
+     [
+      "+€140",
+      "a month above the national WG average of €510"
+     ]
+    ],
+    "dl": [
+     "Second-highest WG rents, level with Hamburg"
+    ],
+    "img": "",
+    "alt": "Berlin",
+    "cr": ""
+   },
+   {
+    "k": "hamburg",
+    "n": "Hamburg",
+    "s": "City state",
+    "u": [
+     "University of Hamburg",
+     "TU Hamburg"
+    ],
+    "v": "A port city of lakes and canals, strong in logistics, aviation and media.",
+    "i": [
+     "Logistics",
+     "Aviation",
+     "Media",
+     "Trade"
+    ],
+    "tiles": [
+     [
+      "€650",
+      "a month – median WG room, WS 2026/27 (MMI)"
+     ],
+     [
+      "+€140",
+      "a month above the national WG average of €510"
+     ]
+    ],
+    "dl": [
+     "Second-highest WG rents, level with Berlin"
+    ],
+    "img": "",
+    "alt": "Hamburg",
+    "cr": ""
+   },
+   {
+    "k": "cologne",
+    "n": "Cologne",
+    "s": "North Rhine-Westphalia",
+    "u": [
+     "University of Cologne",
+     "TH Köln"
+    ],
+    "v": "A lively city on the Rhine with a large student population and good rail links.",
+    "i": [
+     "Media",
+     "Insurance",
+     "Chemicals",
+     "Trade"
+    ],
+    "tiles": [
+     [
+      "€640",
+      "a month – median WG room, WS 2026/27 (MMI)"
+     ],
+     [
+      "+€130",
+      "a month above the national WG average of €510"
+     ]
+    ],
+    "dl": [
+     "Among the five priciest student cities"
+    ],
+    "img": "",
+    "alt": "Cologne",
+    "cr": ""
+   },
+   {
+    "k": "frankfurt",
+    "n": "Frankfurt",
+    "s": "Hesse",
+    "u": [
+     "Goethe University Frankfurt",
+     "Frankfurt UAS"
+    ],
+    "v": "Germany’s financial centre with a major airport – expensive but central.",
+    "i": [
+     "Finance",
+     "Aviation",
+     "Consulting",
+     "Logistics"
+    ],
+    "tiles": [
+     [
+      "€639",
+      "a month – median WG room, WS 2026/27 (MMI)"
+     ],
+     [
+      "€681",
+      "a month – typical 40 m² student flat, cold rent (immowelt)"
+     ]
+    ],
+    "dl": [
+     "Among the five priciest student cities"
+    ],
+    "img": "",
+    "alt": "Frankfurt",
+    "cr": ""
+   },
+   {
+    "k": "aachen",
+    "n": "Aachen",
+    "s": "North Rhine-Westphalia",
+    "u": [
+     "RWTH Aachen",
+     "FH Aachen"
+    ],
+    "v": "A compact student town on the Dutch–Belgian border, built around RWTH.",
+    "i": [
+     "Engineering",
+     "Automotive R&D",
+     "IT",
+     "Manufacturing"
+    ],
+    "tiles": [
+     [
+      "€420",
+      "a month – typical 40 m² student flat, cold rent (immowelt, WS 2026/27)"
+     ],
+     [
+      "€442",
+      "a month less than the same flat in Munich"
+     ]
+    ],
+    "dl": [
+     "Far cheaper than Munich or Frankfurt"
+    ],
+    "img": "",
+    "alt": "Aachen",
+    "cr": ""
+   },
+   {
+    "k": "dresden",
+    "n": "Dresden",
+    "s": "Saxony",
+    "u": [
+     "TU Dresden",
+     "HTW Dresden"
+    ],
+    "v": "An affordable city on the Elbe with a large semiconductor and research cluster.",
+    "i": [
+     "Semiconductors",
+     "Research",
+     "Engineering",
+     "Tourism"
+    ],
+    "tiles": [
+     [
+      "€382",
+      "a month – typical 40 m² student flat, cold rent (immowelt, WS 2026/27)"
+     ],
+     [
+      "€2",
+      "a month above the €380 BAföG housing allowance"
+     ]
+    ],
+    "dl": [
+     "Close to the BAföG housing allowance"
+    ],
+    "img": "",
+    "alt": "Dresden",
+    "cr": ""
+   }
+  ],
+  "chkKey": "sc-germany-visa-checklist"
+ },
+ "jsonLd": [
+  {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is studying in Germany really free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "At most public universities, yes – there is no tuition, only a semester contribution of about €100–430. Exceptions: Baden-Württemberg charges non-EU students €1,500 a semester, and some Bavarian universities such as TUM charge their own fees. Private universities charge everyone."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does it cost to live in Germany?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The blocked-account figure is €992 a month. Real costs depend on rent: a WG room averages €510 a month nationally but €850 in Munich (winter 2026/27). Use our calculator for an estimate."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much money do I need in a blocked account?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "€11,904 for 12 months (€992 a month) is the standard amount in 2026. It follows the BAföG rate, so check the current figure before you open your account."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the APS certificate?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Academic Evaluation Centre checks Indian certificates before university admission and the visa. Most Indian applicants need it; it costs ₹18,000 and usually takes 3–6 weeks."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I study a bachelor’s in Germany after Class 12?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually not directly. DAAD India says a Class 12 certificate alone does not give direct admission, except with a valid JEE Advanced result. Other routes are one year of a related bachelor’s in India or a Studienkolleg."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which intakes do German universities offer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The winter semester (October) is the main intake and the summer semester (April) the second. Typical deadlines are 15 July and 15 January, though many programmes set earlier dates."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need to know German?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not for many English-taught master’s, which ask for IELTS or TOEFL. German-taught degrees need TestDaF or DSH, and German skills make part-time and full-time jobs much easier to find."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I work while studying in Germany?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes – 140 full days or 280 half days a year, or up to 20 hours a week during lectures as a working student. The minimum wage is €13.90 an hour in 2026."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long can I stay after graduating?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You can get a residence permit of up to 18 months to look for a job, and you may take any work during that time."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What salary do I need for an EU Blue Card?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "€50,700 a year in 2026, or €45,934.20 for shortage occupations and graduates within three years of their degree."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I apply for a German student visa from India?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Apply online on the Consular Services Portal, then attend your appointment to give biometrics and pay the €75 fee. Processing often takes 4–12 weeks."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is health insurance compulsory?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Public student insurance costs about €141–146 a month in 2026; you need valid cover for your visa and enrolment."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are tuition fees coming to more universities?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "TUM raises its fees from winter 2027/28, FAU Erlangen-Nürnberg charges non-EU students from summer 2027, and Saxony and Saxony-Anhalt are debating fees. We track these changes for you."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get permanent residence later?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Many graduates move from the job-search permit to a work permit or EU Blue Card and later qualify for permanent residence. Rules depend on your permit, job and German level, so it is never automatic."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get an education loan without collateral?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Often, yes. Several NBFCs and some banks offer unsecured loans for Germany, including for the blocked account, based on your university, course and co-applicant’s income. Each lender sets its own limits, rates and terms – we help you compare them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Students Choice help after a loan rejection?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Our Beyond Rejection service reviews why a bank, NBFC or another consultant declined your application, strengthens your documents and co-applicant profile where possible, and explores other lenders. We cannot promise approval – the lender decides."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How can Students Choice help me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We guide you from programme shortlisting and APS to applications, blocked-account and loan planning, and visa preparation, starting with a free consultation. Universities, lenders and the German mission make the final decisions – we help you prepare well for each one."
+     }
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.studentschoice.in/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Study in Germany",
+     "item": "https://www.studentschoice.in/study-abroad/germany"
+    }
+   ]
+  }
+ ]
+}

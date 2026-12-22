@@ -1,0 +1,434 @@
+{
+ "_about": "Study in Singapore page – content from the hand-off package (facts checked 22 Dec 2026). Markup in src/components/study-abroad/country/markup/singapore.ts.",
+ "meta": {
+  "title": "Study in Singapore from India – Costs, Universities, Visa & Loans | Students Choice",
+  "description": "Study in Singapore from India: costs in rupees, top universities, intakes, student visa steps, work rights, scholarships and education loans from 15+ lenders.",
+  "canonical": "https://www.studentschoice.in/study-abroad/singapore"
+ },
+ "pageData": {
+  "slug": "singapore",
+  "model": "std",
+  "calc": {
+   "cur": "SGD",
+   "sym": "S$",
+   "loc": "en-GB",
+   "curName": "Singapore dollar",
+   "fx": 71.2,
+   "fxNote": "Cross rate (RBI and ECB), 18 Dec 2026",
+   "fxMin": 40,
+   "fxMax": 110,
+   "degs": [
+    {
+     "k": "ug",
+     "l": "Bachelor’s",
+     "yrs": "4",
+     "t": 21400,
+     "note": ""
+    },
+    {
+     "k": "ms",
+     "l": "Master’s",
+     "yrs": "1",
+     "t": 58860,
+     "note": ""
+    }
+   ],
+   "defDeg": "ug",
+   "defDur": "4",
+   "durs": [
+    "1",
+    "1.5",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "types": [
+    {
+     "k": "tg",
+     "l": "With Tuition Grant"
+    },
+    {
+     "k": "full",
+     "l": "Without the grant"
+    }
+   ],
+   "typeLabel": "Bachelor’s fee",
+   "typesFor": [
+    "ug"
+   ],
+   "areaLabel": "University",
+   "areas": [
+    {
+     "k": "nus",
+     "n": "National University of Singapore",
+     "t": {
+      "ug": {
+       "tg": 21400,
+       "full": 39700
+      },
+      "ms": 58860
+     },
+     "m": {
+      "ug": 11750,
+      "pg": 19500
+     },
+     "note": "Tuition: NUS AY2026/27 fees for international students in engineering or computing – S$21,400 a year with the Tuition Grant, S$39,700 without; master’s: the MSc in Data Science and Machine Learning, S$58,860 for the one-year programme. Living: NUS estimates S$11,750 a year for an undergraduate living on campus; NUS Business School tells master’s students to budget at least S$19,500 a year."
+    },
+    {
+     "k": "ntu",
+     "n": "Nanyang Technological University",
+     "t": {
+      "ug": {
+       "tg": 21400,
+       "full": 40600
+      },
+      "ms": 56157
+     },
+     "m": {
+      "ug": 11750,
+      "pg": 19500
+     },
+     "note": "Tuition: NTU fees for 2026 offers, most programmes – S$21,400 a year with the Tuition Grant, S$40,600 without (laboratory-based programmes); master’s: an MSc in Electrical and Electronic Engineering, at least S$56,157 for 30 academic units. Living: NUS estimates S$11,750 a year for an undergraduate living on campus; NUS Business School tells master’s students to budget at least S$19,500 a year."
+    },
+    {
+     "k": "smu",
+     "n": "Singapore Management University",
+     "t": {
+      "ug": {
+       "tg": 26200,
+       "full": 47700
+      },
+      "ms": 54500
+     },
+     "m": {
+      "ug": 11750,
+      "pg": 19500
+     },
+     "note": "Tuition: SMU AY2026/27 fees for most degrees – S$26,200 a year with the Tuition Grant, S$47,700 without; master’s: the Master of IT in Business, S$54,500 for the programme. Living: NUS estimates S$11,750 a year for an undergraduate living on campus; NUS Business School tells master’s students to budget at least S$19,500 a year."
+    },
+    {
+     "k": "sutd",
+     "n": "Singapore University of Technology and Design",
+     "t": {
+      "ug": {
+       "tg": 31600,
+       "full": 62076
+      },
+      "ms": 54500
+     },
+     "m": {
+      "ug": 11750,
+      "pg": 19500
+     },
+     "note": "Tuition: SUTD AY2026 fees – S$31,600 a year with the Tuition Grant, S$62,076 without; master’s: the MSc in Technology and Design (Data Science), S$54,500 for the 12-month programme (AY2027/28). Living: NUS estimates S$11,750 a year for an undergraduate living on campus; NUS Business School tells master’s students to budget at least S$19,500 a year."
+    }
+   ],
+   "defArea": "nus",
+   "months": 1,
+   "yearly": [],
+   "after": "Student’s Pass: S$45 to apply, S$60 when it is issued and S$30 for a multiple-journey visa, which Indian passport holders need. University miscellaneous fees are extra.",
+   "once": [
+    {
+     "l": "Student’s Pass",
+     "v": 135
+    }
+   ],
+   "onceLabel": "Student’s Pass and visa fees, paid once",
+   "ownMin": 1000,
+   "ownMax": 200000,
+   "ownEg": "21400",
+   "tuitionLabel": "Tuition fees",
+   "livingLabel": "Living costs"
+  },
+  "unotes": {
+   "all": "Four QS-ranked universities, SIT and one EduTrust-certified private university. Ranks are world ranks.",
+   "qs": "Singapore universities in the QS World University Rankings 2027.",
+   "tg": "Universities whose bachelor’s students can take the MOE Tuition Grant.",
+   "private": "Private institutions must hold EduTrust certification to enrol students on a Student’s Pass.",
+   "eng": "",
+   "biz": ""
+  },
+  "cities": [
+   {
+    "k": "kentridge",
+    "n": "Kent Ridge",
+    "s": "West – National University of Singapore",
+    "u": [
+     "National University of Singapore"
+    ],
+    "v": "A large campus in the west of the island.",
+    "i": [
+     "Tech",
+     "Research",
+     "Healthcare",
+     "Finance"
+    ],
+    "tiles": [
+     [
+      "S$500–900",
+      "a month – on-campus housing (NUS estimate)"
+     ],
+     [
+      "S$11,750",
+      "a year – NUS’s estimate for an undergraduate living on campus"
+     ]
+    ],
+    "dl": [
+     "Off-campus rooms cost S$650–1,800 a month (NUS estimate)"
+    ],
+    "img": "",
+    "alt": "Kent Ridge",
+    "cr": ""
+   },
+   {
+    "k": "jurong",
+    "n": "Jurong West",
+    "s": "West – Nanyang Technological University",
+    "u": [
+     "Nanyang Technological University"
+    ],
+    "v": "A green, residential campus in the far west.",
+    "i": [
+     "Engineering",
+     "Manufacturing",
+     "Clean energy",
+     "Tech"
+    ],
+    "tiles": [
+     [
+      "S$400–600",
+      "a month – on-campus graduate housing (NTU estimate)"
+     ],
+     [
+      "12th",
+      "NTU in QS 2027"
+     ]
+    ],
+    "dl": [
+     "NTU offers student halls and graduate housing on campus"
+    ],
+    "img": "",
+    "alt": "Jurong West",
+    "cr": ""
+   },
+   {
+    "k": "city",
+    "n": "City centre",
+    "s": "Central – Singapore Management University",
+    "u": [
+     "Singapore Management University"
+    ],
+    "v": "Downtown, close to the financial district.",
+    "i": [
+     "Finance",
+     "Consulting",
+     "Law",
+     "Tech"
+    ],
+    "tiles": [
+     [
+      "S$700–1,000",
+      "a month – a room in a public housing flat"
+     ],
+     [
+      "S$1,000–2,000",
+      "a month – a room in a private apartment"
+     ]
+    ],
+    "dl": [
+     "SMU is a city campus in the heart of downtown Singapore"
+    ],
+    "img": "",
+    "alt": "City centre",
+    "cr": ""
+   },
+   {
+    "k": "changi",
+    "n": "Upper Changi",
+    "s": "East – Singapore University of Technology and Design",
+    "u": [
+     "Singapore University of Technology and Design"
+    ],
+    "v": "An eastern campus near Changi Airport.",
+    "i": [
+     "Aviation",
+     "Design",
+     "Engineering",
+     "Tech"
+    ],
+    "tiles": [
+     [
+      "S$5,517",
+      "a year – a double room in SUTD’s first-year hostel (AY2026)"
+     ],
+     [
+      "266th",
+      "SUTD in QS 2027"
+     ]
+    ],
+    "dl": [
+     "From AY2026, first-year undergraduates must live in the hostel for three terms"
+    ],
+    "img": "",
+    "alt": "Upper Changi",
+    "cr": ""
+   }
+  ],
+  "chkKey": "sc-singapore-visa-checklist"
+ },
+ "jsonLd": [
+  {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Why should I study in Singapore?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is home to NUS (10th) and NTU (12th) in the QS World University Rankings 2027, a short direct flight from India’s major cities, with subsidised tuition through the Tuition Grant and up to 16 hours a week of term-time work at approved universities. Rents are high and the grant comes with a work bond, so plan carefully. We help you weigh it honestly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does it cost to study in Singapore?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "With the Tuition Grant, NUS and NTU charge international students S$21,400 a year for engineering or computing (AY2026/27); without it, S$39,700–40,600. NUS estimates S$11,750 a year to live on campus. A one-year master’s such as NUS’s MSc in Data Science and Machine Learning costs S$58,860. Use our calculator for an estimate."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the Tuition Grant?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A Ministry of Education subsidy for bachelor’s students at Singapore’s autonomous universities. International students who take it sign an agreement to work full-time for a Singapore entity for three years after graduating. SMU notes that grants for international students are limited and awarded on merit."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I study without the bond?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes – you pay the non-subsidised fee instead, for example S$39,700 a year for NUS engineering. At NUS, international students who reject the grant are not eligible for its financial aid schemes, including the MOE Tuition Fee Loan and scholarships."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need SAT or JEE for NUS and NTU?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "NUS does not need SAT scores from CBSE and ISC students, but asks state-board students for SAT, ACT or AP results; JEE is not required. NTU does not require JEE Main, though it values a good JEE (Advanced) rank."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I get a Student’s Pass?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Your university registers you with ICA, and you apply online 2–3 months before your course, paying S$45. After approval you get an in-principle approval letter, which also serves as your entry visa, complete a medical exam with an HIV test and chest X-ray, pay S$60 (plus S$30 for a multiple-journey visa) and finish formalities after you arrive."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I work while studying in Singapore?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, if your institution is on MOM’s lists: up to 16 hours a week during term and without an hour limit in vacations, with no work pass needed. Students at institutions not on the lists – including some private ones – may not work on a Student’s Pass."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I stay in Singapore after graduating?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Graduates of approved institutes can apply for a one-year, non-renewable Long-Term Visit Pass to look for work, before their Student’s Pass is cancelled. You cannot work on it – once you find a job, your employer applies for an Employment Pass or S Pass."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What salary do I need for an Employment Pass?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "From 1 January 2027, new Employment Pass applications need at least S$6,000 a month (S$6,600 in financial services), rising with age, and must also pass MOM’s COMPASS points framework. The S Pass minimum rises to S$3,600 a month."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which intakes do Singapore universities offer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Bachelor’s programmes start once a year, in August. NUS takes applications with Indian Class 12 results from 16 December 2026 to 17 February 2027 for August 2027. Many master’s programmes also start in January."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does accommodation cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "NUS estimates on-campus housing at S$500–900 a month and off-campus rooms at S$650–1,800. NTU puts on-campus graduate housing at S$400–600 a month, and SUTD’s compulsory first-year hostel costs S$5,517 a year for a double room."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need a medical exam?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. International students need a medical check-up for the Student’s Pass, including an HIV test and a chest X-ray, done within three months before the course starts."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are private universities a good option?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They can be, but only EduTrust-certified private institutions can enrol you on a Student’s Pass, and students at institutions not on MOM’s lists may not work while studying. Check the certification, the degree-awarding university and the fees before you pay."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get an education loan without collateral?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Often, yes. Several NBFCs and some banks offer unsecured loans for Singapore, based on factors such as your university, course, academic record and co-applicant’s income. Each lender sets its own limits, rates and terms – we help you compare them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Students Choice help after a loan rejection?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Our Beyond Rejection service reviews why a bank, NBFC or another consultant declined your application, strengthens your documents and co-applicant profile where possible, and explores other lenders. We cannot promise approval – the lender decides."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How can Students Choice help me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We guide you from programme shortlisting to applications, scholarships, education loans and Student’s Pass preparation, starting with a free consultation. Universities, lenders and the immigration authorities make the final decisions – we help you prepare well for each one."
+     }
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.studentschoice.in/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Study in Singapore",
+     "item": "https://www.studentschoice.in/study-abroad/singapore"
+    }
+   ]
+  }
+ ]
+}

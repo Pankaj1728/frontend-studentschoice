@@ -1,0 +1,567 @@
+{
+ "_about": "Study in UK page – content from the hand-off package (facts checked 22 Dec 2026). Markup in src/components/study-abroad/country/markup/uk.ts.",
+ "meta": {
+  "title": "Study in the UK from India – Costs, Universities, Visa & Loans | Students Choice",
+  "description": "Study in the UK from India: costs in rupees, top universities, intakes, student visa steps, work rights, scholarships and education loans from 15+ lenders.",
+  "canonical": "https://www.studentschoice.in/study-abroad/uk"
+ },
+ "pageData": {
+  "slug": "uk",
+  "model": "std",
+  "calc": {
+   "cur": "GBP",
+   "sym": "£",
+   "loc": "en-GB",
+   "curName": "pound",
+   "fx": 118.35,
+   "fxNote": "RBI reference rate, 18 Dec 2026",
+   "fxMin": 80,
+   "fxMax": 200,
+   "degs": [
+    {
+     "k": "ug",
+     "l": "Bachelor’s",
+     "yrs": "3",
+     "t": 24700,
+     "note": "Tuition uses the mid-point of the British Council’s £11,400–£38,000 range – enter your course fee for a sharper estimate."
+    },
+    {
+     "k": "ms",
+     "l": "Master’s",
+     "yrs": "1",
+     "t": 19500,
+     "note": "Tuition uses the mid-point of the British Council’s £9,000–£30,000 range – enter your course fee for a sharper estimate."
+    },
+    {
+     "k": "mba",
+     "l": "MBA",
+     "yrs": "1",
+     "t": 50000,
+     "note": "MBA fees often start around £50,000 (British Council) – enter your programme’s fee."
+    }
+   ],
+   "defDeg": "ms",
+   "defDur": "1",
+   "durs": [
+    "1",
+    "1.5",
+    "2",
+    "3",
+    "4"
+   ],
+   "areas": [
+    {
+     "k": "london",
+     "n": "London",
+     "m": 1778,
+     "note": "Living costs use Imperial College London’s 2026 average budget (£1,719–£1,837 a month) for 12 months a year."
+    },
+    {
+     "k": "manchester",
+     "n": "Manchester",
+     "m": {
+      "ug": 1573,
+      "pg": 1516
+     },
+     "note": "Living costs use the University of Manchester’s 2026/27 estimate for 12 months a year."
+    },
+    {
+     "k": "birmingham",
+     "n": "Birmingham",
+     "m": 1114,
+     "note": "Living costs use the University of Birmingham’s weekly budget (£241–£273) for 12 months a year."
+    },
+    {
+     "k": "leeds",
+     "n": "Leeds",
+     "m": 1170,
+     "note": "Living costs use the University of Leeds estimate (£180–£360 a week) for 12 months a year."
+    },
+    {
+     "k": "bristol",
+     "n": "Bristol",
+     "m": {
+      "ug": 1401,
+      "pg": 1862
+     },
+     "note": "Living costs use the University of Bristol’s 2025/26 average student spend for 12 months a year."
+    },
+    {
+     "k": "edinburgh",
+     "n": "Edinburgh",
+     "m": {
+      "ug": 1546,
+      "pg": 1542
+     },
+     "note": "Living costs use the University of Edinburgh’s 2026–27 estimate for 12 months a year."
+    },
+    {
+     "k": "oxford",
+     "n": "Oxford",
+     "m": 1755,
+     "note": "Living costs use the mid-point of the University of Oxford’s 2026–27 range (£1,405–£2,105 a month) for 12 months a year."
+    },
+    {
+     "k": "cambridge",
+     "n": "Cambridge",
+     "m": 1305,
+     "note": "Living costs use the University of Cambridge’s 2026–27 estimate for 12 months a year."
+    },
+    {
+     "k": "other",
+     "n": "Not sure yet – Home Office amount outside London",
+     "m": 1203,
+     "note": "Living costs use the Home Office amount for outside London (£1,203 a month) for 12 months a year."
+    }
+   ],
+   "defArea": "other",
+   "months": 12,
+   "after": "For the visa you must still show £1,570 a month in London or £1,203 elsewhere, for up to 9 months.",
+   "once": [
+    {
+     "l": "Student visa fee",
+     "v": 558
+    }
+   ],
+   "ihs": {
+    "year": 776,
+    "half": 388,
+    "extra": 5
+   },
+   "onceLabel": "Visa fee + health surcharge, paid upfront",
+   "ownMin": 1000,
+   "ownMax": 150000,
+   "ownEg": "24500",
+   "tuitionLabel": "Tuition fees",
+   "livingLabel": "Living costs"
+  },
+  "unotes": {
+   "all": "A mix of world leaders and strong Russell Group universities that Indian students often shortlist. Ranks are world ranks.",
+   "top": "Universities in the QS World University Rankings 2027 top 50.",
+   "london": "London universities – budget for London living costs and the higher London proof of funds.",
+   "eng": "",
+   "cs": "",
+   "business": ""
+  },
+  "cities": [
+   {
+    "k": "london",
+    "n": "London",
+    "s": "England – capital city",
+    "u": [
+     "Imperial College London",
+     "UCL",
+     "King’s College London",
+     "LSE",
+     "Queen Mary University of London"
+    ],
+    "v": "Huge, diverse and fast-paced – most students get around by Tube and bus, with discounted student travel cards.",
+    "i": [
+     "Finance",
+     "Tech",
+     "Law",
+     "Media"
+    ],
+    "tiles": [
+     [
+      "£1,719–£1,837",
+      "a month – Imperial College London’s average budget (2026)"
+     ],
+     [
+      "£1,570",
+      "a month – Home Office amount for London"
+     ]
+    ],
+    "dl": [],
+    "img": "",
+    "alt": "London skyline",
+    "cr": ""
+   },
+   {
+    "k": "manchester",
+    "n": "Manchester",
+    "s": "North West England",
+    "u": [
+     "University of Manchester",
+     "Manchester Metropolitan University",
+     "University of Salford"
+    ],
+    "v": "A big, lively student city with lower costs than London and fast rail links across the north.",
+    "i": [
+     "Digital & tech",
+     "Media",
+     "Finance",
+     "Engineering"
+    ],
+    "tiles": [
+     [
+      "£1,516",
+      "a month – University of Manchester estimate for postgraduates (2026/27)"
+     ],
+     [
+      "£1,203",
+      "a month – Home Office amount outside London"
+     ]
+    ],
+    "dl": [],
+    "img": "",
+    "alt": "Manchester city centre",
+    "cr": ""
+   },
+   {
+    "k": "birmingham",
+    "n": "Birmingham",
+    "s": "West Midlands, England",
+    "u": [
+     "University of Birmingham",
+     "Aston University",
+     "Birmingham City University"
+    ],
+    "v": "The UK’s second-largest city – diverse, central and well connected by rail.",
+    "i": [
+     "Business services",
+     "Manufacturing",
+     "Automotive",
+     "Healthcare"
+    ],
+    "tiles": [
+     [
+      "£241–£273",
+      "a week – University of Birmingham budget, rent included"
+     ],
+     [
+      "£1,203",
+      "a month – Home Office amount outside London"
+     ]
+    ],
+    "dl": [],
+    "img": "",
+    "alt": "Birmingham city centre",
+    "cr": ""
+   },
+   {
+    "k": "leeds",
+    "n": "Leeds",
+    "s": "Yorkshire, England",
+    "u": [
+     "University of Leeds",
+     "Leeds Beckett University",
+     "Leeds Trinity University"
+    ],
+    "v": "A compact, student-friendly city with lower rents than most big UK cities.",
+    "i": [
+     "Finance",
+     "Legal services",
+     "Digital",
+     "Healthcare"
+    ],
+    "tiles": [
+     [
+      "£180–£360",
+      "a week – University of Leeds estimate, rent included"
+     ],
+     [
+      "£1,203",
+      "a month – Home Office amount outside London"
+     ]
+    ],
+    "dl": [],
+    "img": "",
+    "alt": "Leeds city centre",
+    "cr": ""
+   },
+   {
+    "k": "bristol",
+    "n": "Bristol",
+    "s": "South West England",
+    "u": [
+     "University of Bristol",
+     "University of the West of England (UWE)"
+    ],
+    "v": "A creative harbour city with a strong engineering and aerospace base.",
+    "i": [
+     "Aerospace",
+     "Engineering",
+     "Creative industries",
+     "Tech"
+    ],
+    "tiles": [
+     [
+      "£1,862",
+      "a month – average postgraduate spend, University of Bristol (2025/26)"
+     ],
+     [
+      "£1,203",
+      "a month – Home Office amount outside London"
+     ]
+    ],
+    "dl": [],
+    "img": "",
+    "alt": "Bristol harbourside",
+    "cr": ""
+   },
+   {
+    "k": "edinburgh",
+    "n": "Edinburgh",
+    "s": "Scotland – capital city",
+    "u": [
+     "University of Edinburgh",
+     "Heriot-Watt University",
+     "Edinburgh Napier University"
+    ],
+    "v": "A historic, walkable capital. Scottish bachelor’s degrees usually take four years.",
+    "i": [
+     "Finance",
+     "Tech & AI",
+     "Tourism",
+     "Research"
+    ],
+    "tiles": [
+     [
+      "£1,542",
+      "a month – University of Edinburgh estimate for postgraduates (2026–27)"
+     ],
+     [
+      "£1,203",
+      "a month – Home Office amount outside London"
+     ]
+    ],
+    "dl": [],
+    "img": "",
+    "alt": "Edinburgh old town and castle",
+    "cr": ""
+   },
+   {
+    "k": "oxford",
+    "n": "Oxford",
+    "s": "Oxfordshire, England",
+    "u": [
+     "University of Oxford",
+     "Oxford Brookes University"
+    ],
+    "v": "A small, bike-friendly city built around its colleges, close to London.",
+    "i": [
+     "Research",
+     "Publishing",
+     "Life sciences",
+     "Education"
+    ],
+    "tiles": [
+     [
+      "£1,405–£2,105",
+      "a month – University of Oxford range (2026–27)"
+     ],
+     [
+      "£1,203",
+      "a month – Home Office amount outside London"
+     ]
+    ],
+    "dl": [],
+    "img": "",
+    "alt": "Oxford skyline with college spires",
+    "cr": ""
+   },
+   {
+    "k": "cambridge",
+    "n": "Cambridge",
+    "s": "Cambridgeshire, England",
+    "u": [
+     "University of Cambridge",
+     "Anglia Ruskin University"
+    ],
+    "v": "A compact college city at the heart of a large tech and life-sciences cluster.",
+    "i": [
+     "Life sciences",
+     "Tech",
+     "Research",
+     "Engineering"
+    ],
+    "tiles": [
+     [
+      "£1,305",
+      "a month – University of Cambridge estimate (2026–27)"
+     ],
+     [
+      "£1,203",
+      "a month – Home Office amount outside London"
+     ]
+    ],
+    "dl": [],
+    "img": "",
+    "alt": "King’s College Chapel, Cambridge",
+    "cr": ""
+   }
+  ],
+  "chkKey": "sc-uk-visa-checklist"
+ },
+ "jsonLd": [
+  {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Why should I study in the UK?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The UK has four of the world’s top 10 universities in the QS 2027 rankings, one-year master’s degrees and the Graduate Route for work after you graduate. Whether it is right for you depends on your course, budget and career plans – we help you weigh these honestly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does it cost to study in the UK?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on the university, course and city. The British Council puts typical international fees at £11,400–£38,000 a year for a bachelor’s and £9,000–£30,000 for a master’s, with MBAs and medicine costing more. Living costs range from about £1,100 to over £1,800 a month depending on the city. Use our calculator for an estimate and your CAS for the exact tuition."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much money do I need to show for a UK Student visa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Your unpaid first-year tuition plus living costs of £1,570 a month in London or £1,203 a month elsewhere, for up to 9 months (applications from 30 November 2026). The money must be held for 28 days in a row, and an education-loan letter can count."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which intakes do UK universities offer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "September is the main intake. Many universities also offer January starts for master’s courses, and a few have spring intakes. Each course sets its own deadlines."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I study in the UK without IELTS?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Often, yes. For degree-level courses your university can assess your English itself, and some accept CBSE or ISC Class 12 English marks, PTE, TOEFL or an English-medium degree. You still need to reach the B2 level the visa requires, so check your university’s rules."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are 3-year Indian degrees accepted for a UK master’s?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most UK universities accept 3-year Indian bachelor’s degrees for master’s entry, usually with a minimum percentage or CGPA set for each course."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a CAS?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A Confirmation of Acceptance for Studies is a reference number your university gives you once you accept an unconditional offer. It shows your course and fee details and you need it to apply for the Student visa."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long does a UK Student visa take?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most applicants from outside the UK get a decision within about 3 weeks. You can apply up to 6 months before your course starts."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I work while studying in the UK?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, if you study full-time at degree level: up to 20 hours a week in term time and full-time in official vacations. You cannot be self-employed or take a permanent full-time job."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the Graduate Route and is it changing?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It lets you stay and work in the UK after your degree without a sponsor. Bachelor’s and master’s graduates get 2 years if they apply by 31 December 2026 and 18 months if they apply on or after 1 January 2027. PhD graduates get 3 years."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I bring my spouse or children?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only if you are on a PhD or other research-based postgraduate course. Students on taught master’s courses cannot bring dependants on a Student visa."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the Immigration Health Surcharge?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A charge paid with your visa application that gives you access to the NHS. It is £776 for each year of your visa – about £1,164 for a typical one-year master’s."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need a TB test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Applicants from India coming to the UK for more than 6 months need a tuberculosis test certificate from a UK-approved clinic."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is ATAS?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Academic Technology Approval Scheme. Some master’s and PhD courses in sensitive science and engineering subjects need an ATAS certificate before you apply for the visa. Your university will tell you if your course needs one."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which scholarships can Indian students apply for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "University scholarships, GREAT Scholarships (at least £10,000 towards a one-year master’s), Chevening (fully funded, for people with work experience) and Indian trusts such as Inlaks and the J.N. Tata Endowment. All are competitive."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get an education loan without collateral?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Often, yes. Several NBFCs and some banks offer unsecured loans for the UK, based on factors such as your university, course, academic record and co-applicant’s income. Each lender sets its own limits, rates and terms – we help you compare them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Students Choice help after a loan rejection?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Our Beyond Rejection service reviews why a bank, NBFC or another consultant declined your application, strengthens your documents and co-applicant profile where possible, and explores other lenders. We cannot promise approval – the lender decides."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How can Students Choice help me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We guide you from course and university shortlisting to applications, scholarships, education loans and visa preparation, starting with a free consultation. Universities, lenders and UK Visas and Immigration make the final decisions – we help you prepare well for each one."
+     }
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.studentschoice.in/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Study in the UK",
+     "item": "https://www.studentschoice.in/study-abroad/uk"
+    }
+   ]
+  }
+ ]
+}

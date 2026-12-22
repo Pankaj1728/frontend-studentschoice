@@ -1,0 +1,490 @@
+{
+ "_about": "Study in Spain page – content from the hand-off package (facts checked 22 Dec 2026). Markup in src/components/study-abroad/country/markup/spain.ts.",
+ "meta": {
+  "title": "Study in Spain from India – Costs, Universities, Visa & Loans | Students Choice",
+  "description": "Study in Spain from India: costs in rupees, top universities, intakes, student visa steps, work rights, scholarships and education loans from 15+ lenders.",
+  "canonical": "https://www.studentschoice.in/study-abroad/spain"
+ },
+ "pageData": {
+  "slug": "spain",
+  "model": "std",
+  "calc": {
+   "cur": "EUR",
+   "sym": "€",
+   "loc": "en-IE",
+   "curName": "euro",
+   "fx": 99.2,
+   "fxNote": "RBI reference rate, 18 Dec 2026",
+   "fxMin": 60,
+   "fxMax": 150,
+   "types": [
+    {
+     "k": "public",
+     "l": "Public university"
+    },
+    {
+     "k": "private",
+     "l": "Private university or business school"
+    }
+   ],
+   "typeLabel": "University type",
+   "degs": [
+    {
+     "k": "ug",
+     "l": "Grado / Bachelor’s",
+     "yrs": "4",
+     "t": {
+      "public": 8186,
+      "private": 27300
+     },
+     "note": "Tuition uses the 2026–27 Madrid public price for an engineering bachelor’s charged to non-EU students without residence (€136.44 a credit, €8,186 for 60 credits) or, for private universities, IE University’s 2027–28 bachelor’s fee (€27,300). Enter your programme’s fee for a sharper estimate."
+    },
+    {
+     "k": "ms",
+     "l": "Máster / Master’s",
+     "yrs": "1",
+     "t": {
+      "public": 5044,
+      "private": 39000
+     },
+     "note": "Tuition uses the 2026–27 Complutense price for non-EU students without residence (€84.07 a credit, €5,044 for 60 credits) or, for business schools, Esade’s 2027–28 one-year MSc fee (€39,000). Enter your programme’s fee for a sharper estimate."
+    }
+   ],
+   "defDeg": "ms",
+   "defDur": "1",
+   "durs": [
+    "1",
+    "1.5",
+    "2",
+    "3",
+    "4"
+   ],
+   "areas": [
+    {
+     "k": "madrid",
+     "n": "Madrid",
+     "m": 937,
+     "note": "Living costs start from €800 a month – the low end of the €800–1,100 the Complutense University of Madrid gives for a student in Spain – and add the gap between Madrid’s average room rent (€631) and the national average (€494) (idealista, Q3 2026)."
+    },
+    {
+     "k": "barcelona",
+     "n": "Barcelona",
+     "m": 968,
+     "note": "Living costs start from €800 a month – the low end of the €800–1,100 the Complutense University of Madrid gives for a student in Spain – and add the gap between Barcelona’s average room rent (€662) and the national average (€494) (idealista, Q3 2026)."
+    },
+    {
+     "k": "bilbao",
+     "n": "Bilbao",
+     "m": 800,
+     "note": "Bilbao’s average room rent (€471, idealista Q3 2026) is below the national average, so living costs use €800 a month – the low end of the €800–1,100 the Complutense University of Madrid gives for a student in Spain."
+    },
+    {
+     "k": "malaga",
+     "n": "Málaga",
+     "m": 800,
+     "note": "Málaga’s average room rent (€467, idealista Q3 2026) is below the national average, so living costs use €800 a month – the low end of the €800–1,100 the Complutense University of Madrid gives for a student in Spain."
+    },
+    {
+     "k": "valencia",
+     "n": "Valencia",
+     "m": 800,
+     "note": "Valencia’s average room rent (€426, idealista Q3 2026) is below the national average, so living costs use €800 a month – the low end of the €800–1,100 the Complutense University of Madrid gives for a student in Spain."
+    },
+    {
+     "k": "seville",
+     "n": "Seville",
+     "m": 800,
+     "note": "Seville’s average room rent (€364, idealista Q3 2026) is below the national average, so living costs use €800 a month – the low end of the €800–1,100 the Complutense University of Madrid gives for a student in Spain."
+    },
+    {
+     "k": "other",
+     "n": "Other cities",
+     "m": 800,
+     "note": "Living costs use €800 a month – the low end of the €800–1,100 the Complutense University of Madrid gives for a student in Spain."
+    }
+   ],
+   "defArea": "madrid",
+   "months": 12,
+   "yearly": [],
+   "after": "Health insurance from an insurer authorised in Spain is required and not included – prices vary by policy. The visa fee is ₹9,599 in India, shown here in euros.",
+   "once": [
+    {
+     "l": "Student visa fee (₹9,599)",
+     "v": 96.76
+    },
+    {
+     "l": "TIE card",
+     "v": 16.08
+    }
+   ],
+   "onceLabel": "Visa and TIE card, paid once",
+   "ownMin": 100,
+   "ownMax": 80000,
+   "ownEg": "6000",
+   "tuitionLabel": "Tuition fees",
+   "livingLabel": "Living costs"
+  },
+  "unotes": {
+   "all": "Twelve Spanish universities in the QS World University Rankings 2027. Ranks are world ranks.",
+   "top": "Spanish universities in the QS 2027 top 250.",
+   "madrid": "Madrid has five of Spain’s twelve top-ranked universities – and rooms averaging €631 a month.",
+   "eng": "",
+   "cs": "",
+   "business": ""
+  },
+  "cities": [
+   {
+    "k": "madrid",
+    "n": "Madrid",
+    "s": "Community of Madrid",
+    "u": [
+     "Complutense University of Madrid",
+     "Autonomous University of Madrid",
+     "Carlos III University of Madrid",
+     "Technical University of Madrid (UPM)",
+     "IE University"
+    ],
+    "v": "Spain’s capital and biggest job market, home to five of its top-ranked universities.",
+    "i": [
+     "Finance",
+     "Consulting",
+     "Tech",
+     "Government"
+    ],
+    "tiles": [
+     [
+      "€631",
+      "a month – average room rent, Madrid (idealista, Q3 2026)"
+     ],
+     [
+      "+56%",
+      "change in room rents since 2018 (idealista, 2026)"
+     ]
+    ],
+    "dl": [
+     "Madrid, Barcelona, Valencia and Seville hold over half of Spain’s advertised rooms (idealista, Q3 2026)"
+    ],
+    "img": "",
+    "alt": "Madrid",
+    "cr": ""
+   },
+   {
+    "k": "barcelona",
+    "n": "Barcelona",
+    "s": "Catalonia",
+    "u": [
+     "University of Barcelona",
+     "Autonomous University of Barcelona",
+     "Pompeu Fabra University",
+     "UPC BarcelonaTech",
+     "Esade (Ramon Llull University)"
+    ],
+    "v": "A Mediterranean city with a strong startup scene and three of Spain’s top-ranked universities.",
+    "i": [
+     "Tech & startups",
+     "Design",
+     "Tourism",
+     "Life sciences"
+    ],
+    "tiles": [
+     [
+      "€662",
+      "a month – average room rent, Barcelona (idealista, Q3 2026)"
+     ],
+     [
+      "+53%",
+      "change in room rents since 2018 (idealista, 2026)"
+     ]
+    ],
+    "dl": [
+     "Spain’s most expensive city for a room (idealista, Q3 2026)"
+    ],
+    "img": "",
+    "alt": "Barcelona",
+    "cr": ""
+   },
+   {
+    "k": "valencia",
+    "n": "Valencia",
+    "s": "Valencian Community",
+    "u": [
+     "University of Valencia",
+     "Universitat Politècnica de València"
+    ],
+    "v": "Spain’s third-largest city, on the coast, with lower rents than Madrid or Barcelona.",
+    "i": [
+     "Port & logistics",
+     "Automotive",
+     "Tech",
+     "Agrifood"
+    ],
+    "tiles": [
+     [
+      "€426",
+      "a month – average room rent, Valencia (idealista, Q3 2026)"
+     ],
+     [
+      "+63%",
+      "change in room rents since 2018 (idealista, 2026)"
+     ]
+    ],
+    "dl": [
+     "Rooms cost about a third less than in Barcelona (idealista, Q3 2026)"
+    ],
+    "img": "",
+    "alt": "Valencia",
+    "cr": ""
+   },
+   {
+    "k": "seville",
+    "n": "Seville",
+    "s": "Andalusia",
+    "u": [
+     "University of Seville",
+     "Pablo de Olavide University"
+    ],
+    "v": "Andalusia’s capital – a historic, affordable student city.",
+    "i": [
+     "Aerospace",
+     "Tourism",
+     "Agrifood",
+     "Renewable energy"
+    ],
+    "tiles": [
+     [
+      "€364",
+      "a month – average room rent, Seville (idealista, Q3 2026)"
+     ],
+     [
+      "485th",
+      "University of Seville in the QS World University Rankings 2027"
+     ]
+    ],
+    "dl": [
+     "The lowest room rent of Spain’s four biggest rental markets (idealista, Q3 2026)"
+    ],
+    "img": "",
+    "alt": "Seville",
+    "cr": ""
+   },
+   {
+    "k": "malaga",
+    "n": "Málaga",
+    "s": "Andalusia",
+    "u": [
+     "University of Málaga"
+    ],
+    "v": "A sunny coastal city with a growing tech sector.",
+    "i": [
+     "Tech",
+     "Tourism",
+     "Logistics",
+     "Health"
+    ],
+    "tiles": [
+     [
+      "€467",
+      "a month – average room rent, Málaga (idealista, Q3 2026)"
+     ],
+     [
+      "+60%",
+      "change in room rents since 2018 (idealista, 2026)"
+     ]
+    ],
+    "dl": [
+     "Still well below Madrid and Barcelona (idealista, Q3 2026)"
+    ],
+    "img": "",
+    "alt": "Málaga",
+    "cr": ""
+   },
+   {
+    "k": "bilbao",
+    "n": "Bilbao",
+    "s": "Basque Country",
+    "u": [
+     "University of the Basque Country (UPV/EHU)",
+     "University of Deusto"
+    ],
+    "v": "An industrial and financial centre in Spain’s green north.",
+    "i": [
+     "Industry & engineering",
+     "Energy",
+     "Finance",
+     "Ports & logistics"
+    ],
+    "tiles": [
+     [
+      "€471",
+      "a month – average room rent, Bilbao (idealista, Q3 2026)"
+     ],
+     [
+      "+35%",
+      "change in room rents since 2018 (idealista, 2026)"
+     ]
+    ],
+    "dl": [
+     "One of the smallest rent rises since 2018 (idealista, 2026)"
+    ],
+    "img": "",
+    "alt": "Bilbao",
+    "cr": ""
+   }
+  ],
+  "chkKey": "sc-spain-visa-checklist"
+ },
+ "jsonLd": [
+  {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Why should I study in Spain?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A public master’s costs non-EU students €5,044 at the Complutense (2026–27), you can work up to 30 hours a week, and graduates can stay up to 24 months to find work. Four Spanish universities are in the QS 2027 top 250. We help you weigh it honestly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does it cost to study in Spain?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Public universities charge per credit: a 60-credit master’s at the Complutense costs non-EU students without residence €5,044 in 2026–27. Private schools cost more – Esade’s one-year MSc is €39,000 (2027–28). A room averages €494 a month in Spain and €631 in Madrid (idealista, Q3 2026). Use our calculator for an estimate."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much money do I need to show for a student visa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "At least €600 a month (100% of IPREM in 2026) for your stay, besides tuition – plus €450 for the first family member and €300 for each other. Prepaid accommodation can be deducted."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much is the Spain student visa fee in India?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "₹9,599 on the Embassy of Spain’s 2026 fee list, plus the BLS service charge. Apply at least 2 months before your course starts."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I work while studying in Spain?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Since May 2025, students in higher education can work up to 30 hours a week, as long as the work is compatible with their studies. The minimum wage is €1,221 a month (14 payments) in 2026 and €1,286 from January 2027."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long can I stay after graduating?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Graduates of a Spanish bachelor’s, master’s or PhD can apply for a job-search permit of up to 24 months. You cannot work on it, but once you find a job you can switch to a work permit."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are programmes taught in English?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Many master’s and business-school programmes are taught in English. Most public bachelor’s are taught in Spanish, and some in Catalan in Catalonia."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which intakes do Spanish universities offer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "September–October is the main intake; some master’s, mostly at business schools, also start in January."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do non-EU students pay more at public universities?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Often, yes. In Madrid, non-EU students without residence pay the highest credit price – €84.07 a master’s credit in 2026–27 – and a study stay does not count as residence. The University of Barcelona charges most non-EU master’s students €82 a credit."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need health insurance?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Your policy must come from an insurer authorised in Spain and cover what the public health system covers."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the TIE?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Your foreigner identity card. If you stay more than six months, apply in person at a police station within a month of arrival; the fee is €16.08."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How hard is it to find accommodation?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A room in a shared flat averages €494 a month in Spain, €662 in Barcelona and €631 in Madrid, but €426 in Valencia and €364 in Seville (idealista, Q3 2026). Start early."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are Spanish degrees recognised in India?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Spanish universities are well known internationally, but recognition for specific jobs or further study in India depends on the employer or body – check before you choose a programme."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get an education loan without collateral?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Often, yes. Several NBFCs and some banks offer unsecured loans for Spain, based on factors such as your university, course, academic record and co-applicant’s income. Each lender sets its own limits, rates and terms – we help you compare them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Students Choice help after a loan rejection?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Our Beyond Rejection service reviews why a bank, NBFC or another consultant declined your application, strengthens your documents and co-applicant profile where possible, and explores other lenders. We cannot promise approval – the lender decides."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How can Students Choice help me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We guide you from programme shortlisting to applications, scholarships, education loans and visa preparation, starting with a free consultation. Universities, lenders and the consulate make the final decisions – we help you prepare well for each one."
+     }
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.studentschoice.in/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Study in Spain",
+     "item": "https://www.studentschoice.in/study-abroad/spain"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,510 @@
+{
+ "_about": "Study in Switzerland page – content from the hand-off package (facts checked 22 Dec 2026). Markup in src/components/study-abroad/country/markup/switzerland.ts.",
+ "meta": {
+  "title": "Study in Switzerland from India – Costs, Universities, Visa & Loans | Students Choice",
+  "description": "Study in Switzerland from India: costs in rupees, top universities, intakes, student visa steps, work rights, scholarships and education loans from 15+ lenders.",
+  "canonical": "https://www.studentschoice.in/study-abroad/switzerland"
+ },
+ "pageData": {
+  "slug": "switzerland",
+  "model": "std",
+  "calc": {
+   "cur": "CHF",
+   "sym": "CHF ",
+   "loc": "en-GB",
+   "curName": "Swiss franc",
+   "fx": 106.75,
+   "fxNote": "Cross rate (RBI and ECB), 18 Dec 2026",
+   "fxMin": 60,
+   "fxMax": 160,
+   "degs": [
+    {
+     "k": "ug",
+     "l": "Bachelor’s",
+     "yrs": "3",
+     "t": 4380,
+     "note": ""
+    },
+    {
+     "k": "ms",
+     "l": "Master’s",
+     "yrs": "2",
+     "t": 4380,
+     "note": ""
+    }
+   ],
+   "defDeg": "ms",
+   "defDur": "2",
+   "durs": [
+    "1",
+    "1.5",
+    "2",
+    "3",
+    "4"
+   ],
+   "areaLabel": "University",
+   "areas": [
+    {
+     "k": "eth",
+     "n": "ETH Zurich",
+     "t": {
+      "ug": 4380,
+      "ms": 4380
+     },
+     "m": 1950,
+     "note": "Tuition: CHF 2,190 a semester for international students who come to Switzerland to study (ETH Zurich). Living: CHF 1,950 a month – the University of Zurich’s minimum budget (CHF 2,200) without its CHF 250 for study costs."
+    },
+    {
+     "k": "epfl",
+     "n": "EPFL, Lausanne",
+     "t": {
+      "ug": 4380,
+      "ms": 4380
+     },
+     "m": 2107,
+     "note": "Tuition: CHF 2,190 a semester for international students who come to Switzerland to study (EPFL). Living: CHF 2,107 a month before tuition – EPFL’s budget for international students in Lausanne."
+    },
+    {
+     "k": "uzh",
+     "n": "University of Zurich",
+     "t": {
+      "ug": 2440,
+      "ms": 1640
+     },
+     "m": 1950,
+     "note": "Tuition: CHF 720 a semester plus a surcharge for students from abroad – CHF 100 for a master’s, CHF 500 for a bachelor’s (University of Zurich). Living: CHF 1,950 a month – the University of Zurich’s minimum budget (CHF 2,200) without its CHF 250 for study costs."
+    },
+    {
+     "k": "unige",
+     "n": "University of Geneva",
+     "t": {
+      "ug": 1000,
+      "ms": 1000
+     },
+     "m": 1747,
+     "note": "Tuition: CHF 500 a semester (University of Geneva). Living: CHF 1,747 a month – the University of Geneva’s 2026 budget for a student on a B permit: a room in a shared residence (CHF 550), health insurance (CHF 119), transport (CHF 45), personal and fixed costs (CHF 1,000) and medical costs (CHF 33)."
+    },
+    {
+     "k": "unibas",
+     "n": "University of Basel",
+     "t": {
+      "ug": 1700,
+      "ms": 1700
+     },
+     "m": 1910,
+     "note": "Tuition: CHF 850 a semester, the same for all students (University of Basel). Living: CHF 1,910 a month – the University of Basel’s 2026 sample budget (CHF 2,050) without its CHF 140 for tuition."
+    },
+    {
+     "k": "unibe",
+     "n": "University of Bern",
+     "t": {
+      "ug": 5100,
+      "ms": 5100
+     },
+     "m": 1500,
+     "note": "Tuition: CHF 850 a semester plus a CHF 1,700 surcharge for foreign students who came to Switzerland to study, since autumn 2026 (University of Bern). Living: CHF 1,500 a month – the low end of the University of Bern’s CHF 1,500–2,200 estimate."
+    },
+    {
+     "k": "unil",
+     "n": "University of Lausanne",
+     "t": {
+      "ug": 1160,
+      "ms": 1160
+     },
+     "m": 2107,
+     "note": "Tuition: CHF 580 a semester, the same for all students (University of Lausanne). Living: CHF 2,107 a month before tuition – EPFL’s budget for international students in Lausanne."
+    },
+    {
+     "k": "usi",
+     "n": "USI, Lugano",
+     "t": {
+      "ug": 10000,
+      "ms": 10000
+     },
+     "m": 1300,
+     "note": "Tuition: CHF 5,000 a semester for students who enrol from 2027–28 (USI). Living: CHF 1,300 a month – the low end of USI’s CHF 1,300–1,900 estimate for Lugano."
+    }
+   ],
+   "defArea": "eth",
+   "months": 12,
+   "yearly": [],
+   "after": "Health insurance is compulsory; most of these university budgets include it. Permit fees use the City of Zurich’s rates – other cantons set their own.",
+   "once": [
+    {
+     "l": "Entry permit fee (Zurich)",
+     "v": 95
+    },
+    {
+     "l": "Registration and residence permit (City of Zurich)",
+     "v": 182
+    }
+   ],
+   "onceLabel": "Permit fees (Zurich), paid once",
+   "ownMin": 100,
+   "ownMax": 100000,
+   "ownEg": "4380",
+   "tuitionLabel": "Tuition fees",
+   "livingLabel": "Living costs"
+  },
+  "unotes": {
+   "all": "The eleven Swiss institutions in the QS World University Rankings 2027, plus the University of St. Gallen, which QS does not rank overall. Ranks are world ranks.",
+   "top": "Swiss universities in the QS 2027 top 250.",
+   "zurich": "Zurich has ETH, the University of Zurich and ZHAW – and asks students for CHF 21,000 a year in funds.",
+   "eng": "",
+   "cs": "",
+   "business": ""
+  },
+  "cities": [
+   {
+    "k": "zurich",
+    "n": "Zurich",
+    "s": "Canton of Zurich",
+    "u": [
+     "ETH Zurich",
+     "University of Zurich",
+     "ZHAW (Winterthur and Zurich)"
+    ],
+    "v": "Switzerland’s largest city and financial centre, home to ETH Zurich and the University of Zurich.",
+    "i": [
+     "Banking & finance",
+     "Tech",
+     "Insurance",
+     "Research"
+    ],
+    "tiles": [
+     [
+      "CHF 1,950",
+      "a month to live on, before tuition (UZH minimum budget)"
+     ],
+     [
+      "CHF 910",
+      "a month of that for housing"
+     ]
+    ],
+    "dl": [
+     "Zurich’s migration office is strict about proof of funds – CHF 21,000 a year"
+    ],
+    "img": "",
+    "alt": "Zurich",
+    "cr": ""
+   },
+   {
+    "k": "geneva",
+    "n": "Geneva",
+    "s": "Canton of Geneva",
+    "u": [
+     "University of Geneva",
+     "Graduate Institute Geneva",
+     "HES-SO Geneva"
+    ],
+    "v": "A global city of diplomacy and international organisations.",
+    "i": [
+     "International organisations",
+     "Banking & trading",
+     "NGOs",
+     "Watchmaking"
+    ],
+    "tiles": [
+     [
+      "CHF 1,747",
+      "a month to live on, before tuition (UNIGE budget, 2026)"
+     ],
+     [
+      "CHF 550",
+      "a month for a room in a shared student residence"
+     ]
+    ],
+    "dl": [
+     "The University of Geneva charges CHF 500 a semester"
+    ],
+    "img": "",
+    "alt": "Geneva",
+    "cr": ""
+   },
+   {
+    "k": "lausanne",
+    "n": "Lausanne",
+    "s": "Canton of Vaud",
+    "u": [
+     "EPFL",
+     "University of Lausanne",
+     "EHL Hospitality Business School"
+    ],
+    "v": "A lakeside student city on Lake Geneva.",
+    "i": [
+     "Tech & startups",
+     "Life sciences",
+     "Hospitality",
+     "Sport federations"
+    ],
+    "tiles": [
+     [
+      "CHF 2,107",
+      "a month to live on, before tuition (EPFL budget)"
+     ],
+     [
+      "CHF 580",
+      "a semester at UNIL – the same for all students"
+     ]
+    ],
+    "dl": [
+     "EPFL, UNIL and EHL are all based here"
+    ],
+    "img": "",
+    "alt": "Lausanne",
+    "cr": ""
+   },
+   {
+    "k": "basel",
+    "n": "Basel",
+    "s": "Canton of Basel-Stadt",
+    "u": [
+     "University of Basel",
+     "FHNW University of Applied Sciences and Arts Northwestern Switzerland"
+    ],
+    "v": "A life-sciences city on the Rhine, where Switzerland meets France and Germany.",
+    "i": [
+     "Pharma",
+     "Biotech",
+     "Chemicals",
+     "Logistics"
+    ],
+    "tiles": [
+     [
+      "CHF 1,910",
+      "a month to live on, before tuition (Unibas budget, 2026)"
+     ],
+     [
+      "CHF 600",
+      "a month of that for accommodation"
+     ]
+    ],
+    "dl": [
+     "Tuition is CHF 850 a semester for all students"
+    ],
+    "img": "",
+    "alt": "Basel",
+    "cr": ""
+   },
+   {
+    "k": "bern",
+    "n": "Bern",
+    "s": "Canton of Bern",
+    "u": [
+     "University of Bern",
+     "Bern University of Applied Sciences (BFH)"
+    ],
+    "v": "The federal capital, with lower living-cost estimates than Zurich or Geneva.",
+    "i": [
+     "Government",
+     "Medtech",
+     "Telecoms",
+     "Research"
+    ],
+    "tiles": [
+     [
+      "CHF 1,500",
+      "a month – the low end of the University of Bern’s CHF 1,500–2,200 estimate"
+     ],
+     [
+      "CHF 2,550",
+      "a semester in fees for students from abroad"
+     ]
+    ],
+    "dl": [
+     "The University of Bern added a surcharge for students from abroad in autumn 2026"
+    ],
+    "img": "",
+    "alt": "Bern",
+    "cr": ""
+   },
+   {
+    "k": "lugano",
+    "n": "Lugano",
+    "s": "Canton of Ticino",
+    "u": [
+     "Università della Svizzera italiana (USI)",
+     "SUPSI"
+    ],
+    "v": "Italian-speaking Switzerland, close to Milan.",
+    "i": [
+     "Banking & finance",
+     "Tourism",
+     "Trade",
+     "Tech"
+    ],
+    "tiles": [
+     [
+      "CHF 1,300",
+      "a month – the low end of USI’s CHF 1,300–1,900 estimate"
+     ],
+     [
+      "CHF 450–800",
+      "a month for a shared room or a one-bedroom flat"
+     ]
+    ],
+    "dl": [
+     "USI’s fee rises to CHF 5,000 a semester from 2027–28"
+    ],
+    "img": "",
+    "alt": "Lugano",
+    "cr": ""
+   }
+  ],
+  "chkKey": "sc-switzerland-visa-checklist"
+ },
+ "jsonLd": [
+  {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Why should I study in Switzerland?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ETH Zurich is 8th and EPFL 22nd in the QS 2027 rankings, public tuition is low by international standards, you can work up to 15 hours a week after 6 months, and graduates get 6 months to find a job. Living costs are high, so plan your budget carefully. We help you weigh it honestly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does it cost to study in Switzerland?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Tuition is low but living costs are high. International students pay CHF 2,190 a semester at ETH and EPFL, CHF 500 at Geneva and CHF 820 for a master’s at the University of Zurich. University budgets put living costs at about CHF 1,300–2,100 a month, depending on the city. Use our calculator for an estimate."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much money do I need to show for a student permit?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Each canton sets its own amount. Zurich asks for CHF 21,000 a year; Bern for at least CHF 1,500 a month. You show funds again every time you renew your permit."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much is the Swiss student visa fee?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The national D visa for study is free of charge for students. Cantons charge permit fees – in Zurich, CHF 95 for the entry permit and CHF 182 for registration and the residence permit."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I work while studying in Switzerland?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, after your first 6 months: up to 15 hours a week during the semester and full-time in the holidays, with authorisation. Some assistant jobs at your own university can start earlier."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long can I stay after graduating?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Graduates of Swiss universities can get a 6-month permit to look for a job that matches their degree. It cannot be extended, and you may work up to 15 hours a week while you search. After that you need a work permit, and non-EU permits are subject to quotas."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are programmes taught in English?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most master’s at ETH Zurich are taught in English, and many at other universities. Bachelor’s are mostly taught in German, French or Italian, depending on the region."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which intakes do Swiss universities offer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Mid-September is the main intake. Some master’s at cantonal universities also start in February, but ETH Zurich admits master’s students only in autumn."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do international students pay more?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "At some universities, yes. ETH and EPFL charge international students who come to study CHF 2,190 a semester – three times the standard fee – and Bern, St. Gallen, Zurich and USI also charge more. Geneva, Basel and Lausanne charge everyone the same."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need health insurance?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Health insurance is compulsory for anyone staying in Switzerland longer than three months. Some universities work with insurers that offer plans for international students – ask yours."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I do a bachelor’s in Switzerland after Class 12?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is possible but harder: universities may ask Indian applicants to pass an entrance exam or show university study first, and most bachelor’s are taught in German, French or Italian."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What about hotel management schools?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Switzerland’s private hotel schools are known for hospitality careers but cost far more than public universities – EHL’s fee sheet for its MSc in Hospitality Management lists CHF 39,500. Check accreditation and what the fee includes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are Swiss degrees recognised in India?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Swiss universities are well known internationally, but recognition for specific jobs or further study in India depends on the employer or body – check before you choose a programme."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get an education loan without collateral?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Often, yes. Several NBFCs and some banks offer unsecured loans for Switzerland, based on factors such as your university, course, academic record and co-applicant’s income. Each lender sets its own limits, rates and terms – we help you compare them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Students Choice help after a loan rejection?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Our Beyond Rejection service reviews why a bank, NBFC or another consultant declined your application, strengthens your documents and co-applicant profile where possible, and explores other lenders. We cannot promise approval – the lender decides."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How can Students Choice help me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We guide you from programme shortlisting to applications, scholarships, education loans and visa preparation, starting with a free consultation. Universities, lenders and the canton make the final decisions – we help you prepare well for each one."
+     }
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.studentschoice.in/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Study in Switzerland",
+     "item": "https://www.studentschoice.in/study-abroad/switzerland"
+    }
+   ]
+  }
+ ]
+}

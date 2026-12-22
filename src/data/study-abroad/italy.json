@@ -1,0 +1,506 @@
+{
+ "_about": "Study in Italy page – content from the hand-off package (facts checked 22 Dec 2026). Markup in src/components/study-abroad/country/markup/italy.ts.",
+ "meta": {
+  "title": "Study in Italy from India – Costs, Universities, Visa & Loans | Students Choice",
+  "description": "Study in Italy from India: costs in rupees, top universities, intakes, student visa steps, work rights, scholarships and education loans from 15+ lenders.",
+  "canonical": "https://www.studentschoice.in/study-abroad/italy"
+ },
+ "pageData": {
+  "slug": "italy",
+  "model": "std",
+  "calc": {
+   "cur": "EUR",
+   "sym": "€",
+   "loc": "en-IE",
+   "curName": "euro",
+   "fx": 99.2,
+   "fxNote": "RBI reference rate, 18 Dec 2026",
+   "fxMin": 60,
+   "fxMax": 150,
+   "types": [
+    {
+     "k": "public",
+     "l": "Public university"
+    },
+    {
+     "k": "private",
+     "l": "Private university"
+    }
+   ],
+   "typeLabel": "University type",
+   "degs": [
+    {
+     "k": "ug",
+     "l": "Laurea / Bachelor’s",
+     "yrs": "3",
+     "t": {
+      "public": 3943,
+      "private": 17000
+     },
+     "note": "Tuition uses Politecnico di Milano’s 2026–27 maximum for a standard plan (€3,943) – public universities set their own income-based fees, often lower – or, for private universities, Bocconi’s 2026–27 first-year bachelor’s fee (€17,000). Enter your programme’s fee for a sharper estimate."
+    },
+    {
+     "k": "ms",
+     "l": "Laurea magistrale / Master’s",
+     "yrs": "2",
+     "t": {
+      "public": 3943,
+      "private": 18550
+     },
+     "note": "Tuition uses Politecnico di Milano’s 2026–27 maximum (€3,943), which non-EU master’s students with a foreign degree pay unless they hold a scholarship, or, for private universities, Bocconi’s 2026–27 first-year MSc fee (€18,550). Enter your programme’s fee for a sharper estimate."
+    }
+   ],
+   "defDeg": "ms",
+   "defDur": "2",
+   "durs": [
+    "1",
+    "2",
+    "3"
+   ],
+   "areas": [
+    {
+     "k": "milan",
+     "n": "Milan",
+     "m": 977.3,
+     "note": "Living costs start from the €848.32 a month (€10,179.85 a year) Italy asks you to show and add the gap between Milan’s average single-room rent (€704) and the national average (€575) (Immobiliare.it Insights, 2026)."
+    },
+    {
+     "k": "florence",
+     "n": "Florence",
+     "m": 900.3,
+     "note": "Living costs start from the €848.32 a month (€10,179.85 a year) Italy asks you to show and add the gap between Florence’s average single-room rent (€627) and the national average (€575) (Immobiliare.it Insights, 2026)."
+    },
+    {
+     "k": "rome",
+     "n": "Rome",
+     "m": 888.3,
+     "note": "Living costs start from the €848.32 a month (€10,179.85 a year) Italy asks you to show and add the gap between Rome’s average single-room rent (€615) and the national average (€575) (Immobiliare.it Insights, 2026)."
+    },
+    {
+     "k": "bologna",
+     "n": "Bologna",
+     "m": 858.3,
+     "note": "Living costs start from the €848.32 a month (€10,179.85 a year) Italy asks you to show and add the gap between Bologna’s average single-room rent (€585) and the national average (€575) (Immobiliare.it Insights, 2026)."
+    },
+    {
+     "k": "padua",
+     "n": "Padua",
+     "m": 848.3,
+     "note": "Padua’s average single-room rent (€496, Immobiliare.it Insights 2026) is below the national average, so living costs use the €848.32 a month (€10,179.85 a year) Italy asks you to show."
+    },
+    {
+     "k": "turin",
+     "n": "Turin",
+     "m": 848.3,
+     "note": "Turin’s average single-room rent (€479, Immobiliare.it Insights 2026) is below the national average, so living costs use the €848.32 a month (€10,179.85 a year) Italy asks you to show."
+    },
+    {
+     "k": "pisa",
+     "n": "Pisa",
+     "m": 848.3,
+     "note": "Pisa’s average single-room rent (€364, Immobiliare.it Insights 2026) is below the national average, so living costs use the €848.32 a month (€10,179.85 a year) Italy asks you to show."
+    },
+    {
+     "k": "other",
+     "n": "Other cities",
+     "m": 848.3,
+     "note": "Living costs use the €10,179.85 a year (€848.32 a month) Italy asks students to show for 2026–27 and 2027–28."
+    }
+   ],
+   "defArea": "milan",
+   "months": 12,
+   "yearly": [
+    {
+     "l": "Health cover (SSN registration)",
+     "v": 700
+    }
+   ],
+   "after": "Health cover uses the €700 a year voluntary registration with Italy’s national health service (SSN) for students, paid per calendar year; a private policy valid in Italy is the other option. Politecnico di Milano’s fee already includes the regional DSU tax.",
+   "once": [
+    {
+     "l": "Student visa fee",
+     "v": 50
+    },
+    {
+     "l": "Residence permit, first application",
+     "v": 116.46
+    }
+   ],
+   "onceLabel": "Visa and residence permit, paid once",
+   "ownMin": 100,
+   "ownMax": 60000,
+   "ownEg": "4000",
+   "tuitionLabel": "Tuition fees",
+   "livingLabel": "Living costs"
+  },
+  "unotes": {
+   "all": "Twelve Italian universities in the QS World University Rankings 2027. Ranks are world ranks.",
+   "top": "Italian universities in the QS 2027 top 250.",
+   "milan": "Milan has Italy’s top-ranked university and its biggest job market – and its highest rents, with single rooms averaging €704 a month.",
+   "eng": "",
+   "cs": "",
+   "business": ""
+  },
+  "cities": [
+   {
+    "k": "milan",
+    "n": "Milan",
+    "s": "Lombardy",
+    "u": [
+     "Politecnico di Milano",
+     "University of Milan",
+     "Bocconi University",
+     "Università Cattolica",
+     "University of Milano-Bicocca"
+    ],
+    "v": "Italy’s business and finance capital and a global centre for fashion and design.",
+    "i": [
+     "Finance",
+     "Fashion & design",
+     "Engineering",
+     "Consulting"
+    ],
+    "tiles": [
+     [
+      "€704",
+      "a month – average single-room rent, Milan (Immobiliare.it Insights, 2026)"
+     ],
+     [
+      "−3.8%",
+      "change in a year (Immobiliare.it Insights, 2026)"
+     ]
+    ],
+    "dl": [
+     "Rents fell 3.8% in a year, but Milan is still Italy’s most expensive city for a room (Immobiliare.it Insights, 2026)"
+    ],
+    "img": "",
+    "alt": "Milan",
+    "cr": ""
+   },
+   {
+    "k": "rome",
+    "n": "Rome",
+    "s": "Lazio",
+    "u": [
+     "Sapienza University of Rome",
+     "University of Rome Tor Vergata",
+     "Roma Tre University",
+     "LUISS"
+    ],
+    "v": "Italy’s capital and home to Sapienza, one of Europe’s largest universities.",
+    "i": [
+     "Government & UN agencies",
+     "Tourism",
+     "Film & media",
+     "Aerospace"
+    ],
+    "tiles": [
+     [
+      "€615",
+      "a month – average single-room rent, Rome (Immobiliare.it Insights, 2026)"
+     ],
+     [
+      "+7%",
+      "change in a year (Immobiliare.it Insights, 2026)"
+     ]
+    ],
+    "dl": [
+     "Room rents rose 7% in a year (Immobiliare.it Insights, 2026)"
+    ],
+    "img": "",
+    "alt": "Rome",
+    "cr": ""
+   },
+   {
+    "k": "bologna",
+    "n": "Bologna",
+    "s": "Emilia-Romagna",
+    "u": [
+     "University of Bologna"
+    ],
+    "v": "Home to the University of Bologna, founded in 1088 – a compact, lively student city.",
+    "i": [
+     "Automotive & motorsport",
+     "Packaging machinery",
+     "Food",
+     "Data & computing"
+    ],
+    "tiles": [
+     [
+      "€585",
+      "a month – average single-room rent, Bologna (Immobiliare.it Insights, 2026)"
+     ],
+     [
+      "−7.5%",
+      "change in a year (Immobiliare.it Insights, 2026)"
+     ]
+    ],
+    "dl": [
+     "Room rents fell 7.5% in a year (Immobiliare.it Insights, 2026)"
+    ],
+    "img": "",
+    "alt": "Bologna",
+    "cr": ""
+   },
+   {
+    "k": "turin",
+    "n": "Turin",
+    "s": "Piedmont",
+    "u": [
+     "Politecnico di Torino",
+     "University of Turin"
+    ],
+    "v": "Italy’s automotive capital, with a strong engineering tradition and lower rents than Milan.",
+    "i": [
+     "Automotive",
+     "Aerospace",
+     "Engineering",
+     "Food & beverage"
+    ],
+    "tiles": [
+     [
+      "€479",
+      "a month – average single-room rent, Turin (Immobiliare.it Insights, 2026)"
+     ],
+     [
+      "+0.5%",
+      "change in a year (Immobiliare.it Insights, 2026)"
+     ]
+    ],
+    "dl": [
+     "Rents were almost unchanged in a year (Immobiliare.it Insights, 2026)"
+    ],
+    "img": "",
+    "alt": "Turin",
+    "cr": ""
+   },
+   {
+    "k": "padua",
+    "n": "Padua",
+    "s": "Veneto",
+    "u": [
+     "University of Padua"
+    ],
+    "v": "A historic university city near Venice, where Galileo once taught.",
+    "i": [
+     "Engineering",
+     "Life sciences",
+     "Manufacturing",
+     "Agrifood"
+    ],
+    "tiles": [
+     [
+      "€496",
+      "a month – average single-room rent, Padua (Immobiliare.it Insights, 2026)"
+     ],
+     [
+      "−1.1%",
+      "change in a year (Immobiliare.it Insights, 2026)"
+     ]
+    ],
+    "dl": [
+     "Rents edged down 1.1% in a year (Immobiliare.it Insights, 2026)"
+    ],
+    "img": "",
+    "alt": "Padua",
+    "cr": ""
+   },
+   {
+    "k": "pisa",
+    "n": "Pisa",
+    "s": "Tuscany",
+    "u": [
+     "University of Pisa",
+     "Scuola Normale Superiore",
+     "Sant’Anna School of Advanced Studies"
+    ],
+    "v": "A small, historic university town in Tuscany, close to Florence and the coast.",
+    "i": [
+     "Computing",
+     "Robotics",
+     "Engineering",
+     "Tourism"
+    ],
+    "tiles": [
+     [
+      "€364",
+      "a month – average single-room rent, Pisa (Immobiliare.it Insights, 2026)"
+     ],
+     [
+      "+10.7%",
+      "change in a year (Immobiliare.it Insights, 2026)"
+     ]
+    ],
+    "dl": [
+     "Rents rose 10.7% in a year but stay well below the €575 national average (Immobiliare.it Insights, 2026)"
+    ],
+    "img": "",
+    "alt": "Pisa",
+    "cr": ""
+   }
+  ],
+  "chkKey": "sc-italy-visa-checklist"
+ },
+ "jsonLd": [
+  {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Why should I study in Italy?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Public fees are low – even Politecnico di Milano’s 2026–27 maximum is €3,943 a year – income-based DSU scholarships are open to international students, Politecnico di Milano is in the QS 2027 top 100, and graduates can stay 9 to 12 months to find work. We help you weigh it honestly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does it cost to study in Italy?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Public universities charge by family income: Politecnico di Milano’s 2026–27 maximum is €3,943 a year. Bocconi, a private university, charges €18,550 a year for an MSc. For living costs, Italy asks you to show at least €10,179.85 a year, and a single room averages €575 a month nationally and €704 in Milan (Immobiliare.it Insights, 2026). Use our calculator for an estimate."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much money do I need to show for a student visa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "At least €10,179.85 for each year of study – the figure set for 2026–27 and 2027–28. Check it again before you apply."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is Universitaly pre-enrolment?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The online step every non-EU applicant who needs a visa completes after admission. Your university validates it – from 2026–27 only up to its places for international students plus 20% – and you can then apply for your visa at VFS."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the visa deadline?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For 2027–28 bachelor’s and master’s enrolment, the visa application must be lodged by 31 October 2027 (the 2026–27 deadline was 30 November 2026). Processing can take up to 90 days."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are programmes taught in English?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Many master’s and some bachelor’s are taught in English and usually ask for B2-level English (IELTS or TOEFL). Italian-taught degrees need B2 Italian."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which intakes do Italian universities offer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "September–October is the main intake. Some master’s admit students for the second semester – check your programme and the visa deadline."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I work while studying in Italy?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, up to 20 hours a week and 1,040 hours a year with a study permit. Italy has no national minimum wage – pay follows sector collective agreements."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long can I stay after graduating?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Graduates of an Italian bachelor’s, master’s or PhD can get a 9 to 12-month permit to look for work or start a business. With a job offer, you can switch to a work permit without waiting for the yearly quota."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What are DSU scholarships?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Regional right-to-study scholarships based on family income and assets (ISEE parificato). They pay a yearly amount and may include housing and meals; in Lombardy the 2026–27 average for out-of-town students is €7,172."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need health insurance?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. You can register with the national health service (SSN) for at least €700 per calendar year, or hold a private policy valid in Italy."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the residence permit cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Apply within 8 working days of arrival at a post office: €70.46 for the permit, €30 for the post and a €16 stamp. You renew it each year, and renewal needs exams passed."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How hard is it to find accommodation?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A single room averages €575 a month in Italy, €704 in Milan, €615 in Rome and €585 in Bologna (Immobiliare.it Insights, 2026). University and DSU residences cost less but have limited places – start early."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are Italian degrees recognised in India?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Italian universities are well known internationally, but recognition for specific jobs or further study in India depends on the employer or body – check before you choose a programme."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get an education loan without collateral?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Often, yes. Several NBFCs and some banks offer unsecured loans for Italy, based on factors such as your university, course, academic record and co-applicant’s income. Each lender sets its own limits, rates and terms – we help you compare them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Students Choice help after a loan rejection?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Our Beyond Rejection service reviews why a bank, NBFC or another consultant declined your application, strengthens your documents and co-applicant profile where possible, and explores other lenders. We cannot promise approval – the lender decides."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How can Students Choice help me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We guide you from programme shortlisting to Universitaly pre-enrolment, scholarships, education loans and visa preparation, starting with a free consultation. Universities, lenders and the consulate make the final decisions – we help you prepare well for each one."
+     }
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.studentschoice.in/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Study in Italy",
+     "item": "https://www.studentschoice.in/study-abroad/italy"
+    }
+   ]
+  }
+ ]
+}

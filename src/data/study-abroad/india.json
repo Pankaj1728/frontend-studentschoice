@@ -1,0 +1,273 @@
+{
+ "_about": "Study in India page – content from the hand-off package (facts checked 22 Dec 2026). Markup in src/components/study-abroad/country/markup/india.ts.",
+ "meta": {
+  "title": "Study in India – IIT, NIT and IIM Fees, Exams, NRI & OCI Routes | Students Choice",
+  "description": "Study in India: 2026–27 IIT, NIT and IIM fees, JEE and CAT dates, DASA and OCI routes for NRIs, fee waivers, scholarships and education loans.",
+  "canonical": "https://www.studentschoice.in/study-abroad/india"
+ },
+ "pageData": {
+  "slug": "india",
+  "model": "std",
+  "calc": {
+   "domestic": true,
+   "cur": "INR",
+   "sym": "₹",
+   "loc": "en-IN",
+   "curName": "rupee",
+   "fx": 1,
+   "fxNote": "",
+   "fxMin": 0.5,
+   "fxMax": 2,
+   "degs": [
+    {
+     "k": "ug",
+     "l": "B.Tech",
+     "yrs": "4",
+     "t": 228402,
+     "note": ""
+    },
+    {
+     "k": "mba",
+     "l": "MBA",
+     "yrs": "2",
+     "t": 1300000,
+     "note": ""
+    }
+   ],
+   "defDeg": "ug",
+   "defDur": "4",
+   "durs": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "types": [
+    {
+     "k": "gen",
+     "l": "Over ₹5 lakh"
+    },
+    {
+     "k": "mid",
+     "l": "₹1–5 lakh"
+    },
+    {
+     "k": "low",
+     "l": "Under ₹1 lakh"
+    }
+   ],
+   "typeLabel": "Family income a year",
+   "typesFor": [
+    "ug"
+   ],
+   "areaLabel": "Institute and route",
+   "areas": [
+    {
+     "k": "iit",
+     "n": "IIT Madras – Indian nationals",
+     "t": {
+      "ug": {
+       "gen": 228402,
+       "mid": 95069,
+       "low": 28402
+      }
+     },
+     "m": 44000,
+     "once": 26000,
+     "only": [
+      "ug"
+     ],
+     "note": "IIT Madras 2026–27: ₹1,00,000 tuition and ₹13,000 other fees a semester (including ₹7,500 hostel seat rent), plus ₹2,402 a year for medical insurance. Tuition is waived for family income below ₹1 lakh and for SC, ST and PwD students, and cut by two-thirds for ₹1–5 lakh. One-time: ₹21,000 plus a ₹5,000 refundable deposit. Mess: IIT Madras sets mess charges by tender, so we use IIT Palakkad’s advance dining charges of ₹22,000 a semester, settled against mess bills."
+    },
+    {
+     "k": "iitf",
+     "n": "IIT Madras – foreign nationals and OCI (F)",
+     "t": {
+      "ug": 1026000
+     },
+     "m": 44000,
+     "once": 55000,
+     "only": [
+      "ug"
+     ],
+     "note": "IIT Madras 2026–27 fees for foreign nationals and OCI cards issued from 4 March 2021: ₹5,13,000 a semester, including ₹5,00,000 tuition. One-time: ₹50,000 plus a ₹5,000 refundable deposit. You also need your own medical insurance. Mess: IIT Madras sets mess charges by tender, so we use IIT Palakkad’s advance dining charges of ₹22,000 a semester, settled against mess bills."
+    },
+    {
+     "k": "nit",
+     "n": "NIT Rourkela – Indian nationals",
+     "t": {
+      "ug": {
+       "gen": 163000,
+       "mid": 79666,
+       "low": 38000
+      }
+     },
+     "m": 60000,
+     "once": 28000,
+     "only": [
+      "ug"
+     ],
+     "note": "NIT Rourkela 2026–27: ₹62,500 tuition and ₹19,000 other fees a semester (including hostel seat rent and hall fees). Tuition is waived for family income below ₹1 lakh and for SC, ST and PH students; for ₹1–5 lakh you pay one-third. One-time: ₹28,000, including a ₹10,000 refundable deposit. Mess: NIT Rourkela’s approximate mess advance, ₹30,000 a semester."
+    },
+    {
+     "k": "dasa",
+     "n": "NIT Rourkela – NRIs via DASA (non-SAARC)",
+     "t": {
+      "ug": 776927
+     },
+     "m": 60000,
+     "once": 55710,
+     "only": [
+      "ug"
+     ],
+     "note": "NIT Rourkela 2026–27 DASA fees outside SAARC: US$4,000 tuition a semester plus ₹19,000 other fees; SAARC nationals pay US$2,000 and CIWG candidates ₹62,500. One-time: the US$300 DASA registration fee and ₹28,000 at the institute. Dollars converted at ₹92.37 (RBI, 18 Dec 2026). Mess: NIT Rourkela’s approximate mess advance, ₹30,000 a semester."
+    },
+    {
+     "k": "iimb",
+     "n": "IIM Bangalore – MBA (PGP)",
+     "t": {
+      "mba": 1300000
+     },
+     "m": 90000,
+     "once": 30000,
+     "only": [
+      "mba"
+     ],
+     "note": "IIM Bangalore PGP 2025–27: ₹26,00,000 for two years, excluding taxes, covering tuition, hostel room rent and insurance – later batches may pay more. Mess advance ₹30,000 a term, three terms a year; caution deposit ₹30,000."
+    }
+   ],
+   "defArea": "iit",
+   "months": 1,
+   "yearly": [],
+   "after": "Books, travel and personal spending are not included, and fees for later years may be revised.",
+   "once": [],
+   "onceLabel": "One-time fees and refundable deposits",
+   "ownMin": 10000,
+   "ownMax": 5000000,
+   "ownEg": "228402",
+   "tuitionLabel": "Institute fees",
+   "livingLabel": "Mess"
+  },
+  "unotes": {
+   "all": "QS-ranked IITs, IISc and universities, plus leading institutes for management, medicine and NRI admissions. Ranks are world ranks in QS 2027.",
+   "qs": "Indian institutes in the QS World University Rankings 2027.",
+   "iit": "IITs admit B.Tech students through JEE (Advanced) and JoSAA.",
+   "eng": "Engineering institutes admit through JEE (Main), JEE (Advanced), DASA or their own tests.",
+   "mgmt": "The IIMs admit MBA students through CAT.",
+   "med": ""
+  },
+  "cities": [],
+  "chkKey": "sc-india-visa-checklist",
+  "unoun": [
+   "institutes",
+   "institute"
+  ]
+ },
+ "jsonLd": [
+  {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Why study in India?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "India’s top institutes are now among the world’s best – IIT Delhi is 118th in the QS World University Rankings 2027 and 52 Indian universities are ranked – while IIT tuition is ₹1 lakh a semester for Indian students, with full or partial waivers for lower family incomes. Seats are fiercely competitive, so plan your exams early. We help you compare honestly with studying abroad."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does an IIT B.Tech cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "IIT Madras charges Indian students joining in 2026–27 ₹1,00,000 tuition and ₹13,000 in other fees a semester, plus ₹2,402 a year for insurance – about ₹2.28 lakh a year before mess. Tuition is waived for SC, ST and PwD students and family income below ₹1 lakh, and cut by two-thirds for ₹1–5 lakh. One-time fees are ₹21,000 plus a ₹5,000 refundable deposit."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can NRIs study at NITs and IITs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. NRIs, OCI cardholders and foreign nationals get seats at NITs, IIITs and other government-funded institutes through DASA, using a JEE (Main) rank, and pay US$4,000 tuition a semester (US$2,000 for SAARC nationals). For IITs, NRIs with Indian passports take JEE (Main) and JEE (Advanced) like other Indian nationals, while foreign nationals register for JEE (Advanced) directly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "I have an OCI card. Which rules apply to me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on when your card was issued. With a card from before 4 March 2021 you can choose to be treated as an Indian national for JEE (Advanced) and DASA, and IIT Madras charges you Indian fees. Cards issued later are treated as foreign nationals – and for medicine they qualify only for NRI or supernumerary seats. The Supreme Court ruled in 2023 that the 2021 rule applies only from that date."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is DASA?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Direct Admission of Students Abroad – the scheme through which NRIs, OCI cardholders and foreign nationals join NITs, IIITs and other government-funded institutes. DASA 2026 used JEE (Main) 2026 ranks, asked for 75% in Class 12 across five subjects and ran only on csab.nic.in. Registration costs US$300."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need NEET for an NRI-quota MBBS seat?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes – MBBS admission in India, NRI-quota seats included, is through NEET (UG). NTA conducts the exam and has not yet announced the 2027 dates; check neet.nta.nic.in."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "When are the entrance exams for 2027?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "JEE (Main) 2027 session 1 is on 20, 21, 22, 23, 24 and 28 January 2027, with session 2 in April (registration 5 January–3 February). JEE (Advanced) 2027 is on Sunday 23 May. CAT 2026 was held on 29 November 2026."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do foreign nationals need a student visa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Register on the Study in India portal first, then apply for an e-Student visa on indianvisaonline.gov.in with your SII-ID. Indian missions grant student visas for up to five years or the length of the course, whichever is less."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get an education loan to study in India?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Banks and NBFCs lend for Indian courses. Under PM-Vidyalaxmi, students admitted on merit to 1,425 listed institutions can borrow with no collateral or guarantor, with a 3% interest subvention on loans up to ₹10 lakh for family income up to ₹8 lakh; management and NRI-quota admissions are not covered. Students Choice compares lenders for you at no commission – the bank decides on approval."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How can Students Choice help?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We help you pick the right route – JoSAA, DASA or the NRI quota – plan documents and deadlines, and compare education loans from 15+ banks and NBFCs. Your first consultation is free, and we charge students no commission on loans."
+     }
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.studentschoice.in/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Study in India",
+     "item": "https://www.studentschoice.in/study-abroad/india"
+    }
+   ]
+  }
+ ]
+}

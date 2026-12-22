@@ -1,0 +1,565 @@
+{
+ "_about": "Study in Australia page – content from the hand-off package (facts checked 22 Dec 2026). Markup in src/components/study-abroad/country/markup/australia.ts.",
+ "meta": {
+  "title": "Study in Australia from India – Costs, Universities, Visa & Loans | Students Choice",
+  "description": "Study in Australia from India: costs in rupees, top universities, intakes, student visa steps, work rights, scholarships and education loans from 15+ lenders.",
+  "canonical": "https://www.studentschoice.in/study-abroad/australia"
+ },
+ "pageData": {
+  "slug": "australia",
+  "model": "std",
+  "calc": {
+   "cur": "AUD",
+   "sym": "AUD ",
+   "loc": "en-AU",
+   "curName": "Australian dollar",
+   "fx": 59.8,
+   "fxNote": "Market rate, 18 Dec 2026",
+   "fxMin": 35,
+   "fxMax": 110,
+   "degs": [
+    {
+     "k": "ug",
+     "l": "Bachelor’s",
+     "yrs": "3",
+     "t": 45000,
+     "note": "Tuition uses AUD 45,000, the mid-point of the AUD 30,000–60,000 typical for international bachelor’s degrees in 2026 – enter your course fee for a sharper estimate."
+    },
+    {
+     "k": "ms",
+     "l": "Master’s",
+     "yrs": "2",
+     "t": 47500,
+     "note": "Tuition uses AUD 47,500, the mid-point of the AUD 35,000–60,000 typical for postgraduate coursework in 2026 – enter your course fee for a sharper estimate."
+    }
+   ],
+   "defDeg": "ms",
+   "defDur": "2",
+   "durs": [
+    "1",
+    "1.5",
+    "2",
+    "3",
+    "4"
+   ],
+   "areas": [
+    {
+     "k": "sydney",
+     "n": "Sydney",
+     "m": 2670.8,
+     "note": "Living costs start from the Home Affairs figure of AUD 29,710 a year and add Sydney’s higher rent (your half of a median unit, Domain Sept 2026) compared with the capital-city median."
+    },
+    {
+     "k": "melbourne",
+     "n": "Melbourne",
+     "m": 2475.8,
+     "note": "Melbourne’s median unit rent (AUD 600 a week, Domain Sept 2026) is below the capital-city median, so living costs use the Home Affairs figure of AUD 29,710 a year."
+    },
+    {
+     "k": "brisbane",
+     "n": "Brisbane",
+     "m": 2475.8,
+     "note": "Brisbane’s median unit rent (AUD 660 a week, Domain Sept 2026) is below the capital-city median, so living costs use the Home Affairs figure of AUD 29,710 a year."
+    },
+    {
+     "k": "perth",
+     "n": "Perth",
+     "m": 2497.5,
+     "note": "Living costs start from the Home Affairs figure of AUD 29,710 a year and add Perth’s higher rent (your half of a median unit, Domain Sept 2026) compared with the capital-city median."
+    },
+    {
+     "k": "adelaide",
+     "n": "Adelaide",
+     "m": 2475.8,
+     "note": "Adelaide’s median unit rent (AUD 550 a week, Domain Sept 2026) is below the capital-city median, so living costs use the Home Affairs figure of AUD 29,710 a year."
+    },
+    {
+     "k": "canberra",
+     "n": "Canberra",
+     "m": 2475.8,
+     "note": "Canberra’s median unit rent (AUD 580 a week, Domain Sept 2026) is below the capital-city median, so living costs use the Home Affairs figure of AUD 29,710 a year."
+    },
+    {
+     "k": "hobart",
+     "n": "Hobart",
+     "m": 2475.8,
+     "note": "Hobart’s median unit rent (AUD 525 a week, Domain Sept 2026) is below the capital-city median, so living costs use the Home Affairs figure of AUD 29,710 a year."
+    },
+    {
+     "k": "darwin",
+     "n": "Darwin",
+     "m": 2475.8,
+     "note": "Darwin’s median unit rent (AUD 650 a week, Domain Sept 2026) is below the capital-city median, so living costs use the Home Affairs figure of AUD 29,710 a year."
+    },
+    {
+     "k": "other",
+     "n": "Not sure yet – Home Affairs figure",
+     "m": 2475.8,
+     "note": "Living costs use the Home Affairs figure of AUD 29,710 a year for one student."
+    }
+   ],
+   "defArea": "other",
+   "months": 12,
+   "yearly": [
+    {
+     "l": "Health cover (OSHC)",
+     "v": 670
+    }
+   ],
+   "after": "OSHC uses AUD 670 a year, the middle of RMIT’s AUD 590–750 estimate for single cover. Flights and books are not included.",
+   "once": [
+    {
+     "l": "Student visa fee",
+     "v": 2500
+    }
+   ],
+   "onceLabel": "Student visa fee, paid once",
+   "ownMin": 5000,
+   "ownMax": 150000,
+   "ownEg": "45000",
+   "tuitionLabel": "Tuition fees",
+   "livingLabel": "Living costs"
+  },
+  "unotes": {
+   "all": "Universities that Indian students often shortlist. Ranks are world ranks.",
+   "top": "Australian universities in the QS World University Rankings 2027 top 100.",
+   "regional": "Perth, Adelaide, Canberra and Geelong count as regional (Category 2) for migration: graduates who study and live there may qualify for an extra year on a second Temporary Graduate visa.",
+   "eng": "",
+   "cs": "",
+   "business": ""
+  },
+  "cities": [
+   {
+    "k": "sydney",
+    "n": "Sydney",
+    "s": "New South Wales",
+    "u": [
+     "UNSW Sydney",
+     "University of Sydney",
+     "UTS",
+     "Macquarie University"
+    ],
+    "v": "Australia’s largest city and job market, with beaches, a busy harbour and the highest rents.",
+    "i": [
+     "Finance",
+     "Tech",
+     "Tourism",
+     "Health"
+    ],
+    "tiles": [
+     [
+      "AUD 780",
+      "a week – median unit rent (Domain, Sept 2026)"
+     ],
+     [
+      "AUD 390",
+      "a week – your share if two people split a unit"
+     ]
+    ],
+    "dl": [
+     "1.2% (houses and units)",
+     "Major city – no regional bonus"
+    ],
+    "img": "",
+    "alt": "Sydney",
+    "cr": ""
+   },
+   {
+    "k": "melbourne",
+    "n": "Melbourne",
+    "s": "Victoria",
+    "u": [
+     "University of Melbourne",
+     "Monash University",
+     "RMIT University",
+     "Deakin University"
+    ],
+    "v": "A big student city with trams, cafés and a large Indian community; unit rents are well below Sydney’s.",
+    "i": [
+     "Education",
+     "Health",
+     "Tech",
+     "Manufacturing"
+    ],
+    "tiles": [
+     [
+      "AUD 600",
+      "a week – median unit rent (Domain, Sept 2026)"
+     ],
+     [
+      "AUD 300",
+      "a week – your share if two people split a unit"
+     ]
+    ],
+    "dl": [
+     "1.4% (houses and units)",
+     "Major city – no regional bonus"
+    ],
+    "img": "",
+    "alt": "Melbourne",
+    "cr": ""
+   },
+   {
+    "k": "brisbane",
+    "n": "Brisbane",
+    "s": "Queensland",
+    "u": [
+     "University of Queensland",
+     "QUT",
+     "Griffith University"
+    ],
+    "v": "A sunny river city and host of the 2032 Olympic Games, with a tight rental market.",
+    "i": [
+     "Construction",
+     "Health",
+     "Tourism",
+     "Tech"
+    ],
+    "tiles": [
+     [
+      "AUD 660",
+      "a week – median unit rent (Domain, Sept 2026)"
+     ],
+     [
+      "AUD 330",
+      "a week – your share if two people split a unit"
+     ]
+    ],
+    "dl": [
+     "0.7% – a tight market",
+     "Major city – no regional bonus"
+    ],
+    "img": "",
+    "alt": "Brisbane",
+    "cr": ""
+   },
+   {
+    "k": "perth",
+    "n": "Perth",
+    "s": "Western Australia",
+    "u": [
+     "University of Western Australia",
+     "Curtin University",
+     "Murdoch University"
+    ],
+    "v": "A relaxed west-coast city with mining and energy jobs; it counts as regional for migration.",
+    "i": [
+     "Mining",
+     "Energy",
+     "Engineering",
+     "Health"
+    ],
+    "tiles": [
+     [
+      "AUD 700",
+      "a week – median unit rent (Domain, Sept 2026)"
+     ],
+     [
+      "AUD 350",
+      "a week – your share if two people split a unit"
+     ]
+    ],
+    "dl": [
+     "0.4% – very tight",
+     "Category 2 – up to 1 extra year on a second 485"
+    ],
+    "img": "",
+    "alt": "Perth",
+    "cr": ""
+   },
+   {
+    "k": "adelaide",
+    "n": "Adelaide",
+    "s": "South Australia",
+    "u": [
+     "Adelaide University",
+     "Flinders University"
+    ],
+    "v": "A compact festival city with some of the lowest capital-city rents; regional for migration.",
+    "i": [
+     "Defence",
+     "Space",
+     "Health",
+     "Wine"
+    ],
+    "tiles": [
+     [
+      "AUD 550",
+      "a week – median unit rent (Domain, Sept 2026)"
+     ],
+     [
+      "AUD 275",
+      "a week – your share if two people split a unit"
+     ]
+    ],
+    "dl": [
+     "0.4% – very tight",
+     "Category 2 – up to 1 extra year on a second 485"
+    ],
+    "img": "",
+    "alt": "Adelaide",
+    "cr": ""
+   },
+   {
+    "k": "canberra",
+    "n": "Canberra",
+    "s": "Australian Capital Territory",
+    "u": [
+     "Australian National University",
+     "University of Canberra"
+    ],
+    "v": "The national capital – planned, green and quiet, with government and research jobs.",
+    "i": [
+     "Government",
+     "Research",
+     "Defence",
+     "Education"
+    ],
+    "tiles": [
+     [
+      "AUD 580",
+      "a week – median unit rent (Domain, Sept 2026)"
+     ],
+     [
+      "AUD 290",
+      "a week – your share if two people split a unit"
+     ]
+    ],
+    "dl": [
+     "1.5% (houses and units)",
+     "Category 2 – up to 1 extra year on a second 485"
+    ],
+    "img": "",
+    "alt": "Canberra",
+    "cr": ""
+   },
+   {
+    "k": "hobart",
+    "n": "Hobart",
+    "s": "Tasmania",
+    "u": [
+     "University of Tasmania"
+    ],
+    "v": "A small, scenic harbour city with the lowest unit rents of the capitals listed here.",
+    "i": [
+     "Tourism",
+     "Aquaculture",
+     "Health",
+     "Education"
+    ],
+    "tiles": [
+     [
+      "AUD 525",
+      "a week – median unit rent (Domain, Sept 2026)"
+     ],
+     [
+      "AUD 263",
+      "a week – your share if two people split a unit"
+     ]
+    ],
+    "dl": [
+     "0.3% – very tight",
+     "Category 2 – a second 485 may be possible"
+    ],
+    "img": "",
+    "alt": "Hobart",
+    "cr": ""
+   },
+   {
+    "k": "darwin",
+    "n": "Darwin",
+    "s": "Northern Territory",
+    "u": [
+     "Charles Darwin University"
+    ],
+    "v": "A tropical northern city with a small population and the largest regional bonus for post-study work.",
+    "i": [
+     "Defence",
+     "Energy",
+     "Health",
+     "Tourism"
+    ],
+    "tiles": [
+     [
+      "AUD 650",
+      "a week – median unit rent (Domain, Sept 2026)"
+     ],
+     [
+      "AUD 325",
+      "a week – your share if two people split a unit"
+     ]
+    ],
+    "dl": [
+     "0.3% – very tight",
+     "Category 3 – up to 2 extra years on a second 485"
+    ],
+    "img": "",
+    "alt": "Darwin",
+    "cr": ""
+   }
+  ],
+  "chkKey": "sc-australia-visa-checklist"
+ },
+ "jsonLd": [
+  {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Why should I study in Australia?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Australia has nine universities in the QS 2027 top 100, lets students work 48 hours a fortnight, and gives Indian graduates 2 to 4 years of post-study work. Costs are high and visa checks for India are strict, so a strong, genuine application matters – we help you weigh it honestly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does it cost to study in Australia?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Typical 2026 tuition is about AUD 30,000–60,000 a year for bachelor’s degrees and AUD 35,000–60,000 for postgraduate coursework. You must also show AUD 29,710 a year for living costs, pay AUD 2,500 for the visa and buy health cover. Use our calculator for an estimate."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much money do I need to show for a student visa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "12 months of living costs (AUD 29,710 for a student), your first-year tuition and AUD 2,000 for travel from India. A partner adds AUD 10,394 and each child AUD 4,449 plus school costs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does Evidence Level 3 mean for Indian students?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Since 8 January 2026, India is in the highest-scrutiny level. Expect to send financial and English evidence with your application, closer checks of bank statements and longer processing. It is not a ban – complete, genuine files still get visas."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the Genuine Student requirement?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You answer questions about your background, your study plans and why you chose this course and provider. Clear, honest answers backed by documents help your application."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which intakes do Australian universities offer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "February (Semester 1) is the main intake and July (Semester 2) the second. Some universities also offer November or trimester starts."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need IELTS for Australia?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You need an English test for most courses and often for the visa. For the student visa, IELTS 6.0, PTE Academic 47 or TOEFL iBT 67 are examples; universities often ask for 6.5 or more. At-home tests and Duolingo are not accepted for the visa."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I work while studying in Australia?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes – up to 48 hours a fortnight while your course is in session and unlimited hours in scheduled breaks. Research master’s and PhD students have no limit once their course starts."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long can I stay after graduating?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Indian nationals can get a Temporary Graduate visa of 2 years after a bachelor’s (3 with first-class honours in STEM), 3 years after a master’s and 4 years after a PhD. Most applicants must be 35 or under and need IELTS 6.5 or equivalent."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does studying in a regional area help?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Graduates who study and live in Category 2 areas such as Perth, Adelaide or Canberra may get 1 extra year on a second Temporary Graduate visa; in Category 3 areas, 2 years."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long does an Australian student visa take?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Home Affairs aims to start Priority 1 applications within 1–4 weeks, Priority 2 within 5–8 and Priority 3 within 9–12. Evidence Level 3 checks can add time, so apply early."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there a cap on international students?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The 2027 National Planning Level is 295,000 new students. It is not a cap: it sets how fast visas are processed, and providers past 80% of their allocation move to slower processing."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I apply for a student visa from inside Australia?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Visitors and Temporary Graduate visa holders can no longer do this. From 28 November 2026, most other onshore student visa applications pay an extra AUD 1,500."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get permanent residence after studying?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Some graduates later qualify for skilled visas, including state-nominated and regional visas. Selection is points-based and competitive, so PR is never guaranteed."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get an education loan without collateral?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Often, yes. Several NBFCs and some banks offer unsecured loans for Australia, based on factors such as your university, course, academic record and co-applicant’s income. Each lender sets its own limits, rates and terms – we help you compare them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Students Choice help after a loan rejection?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Our Beyond Rejection service reviews why a bank, NBFC or another consultant declined your application, strengthens your documents and co-applicant profile where possible, and explores other lenders. We cannot promise approval – the lender decides."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How can Students Choice help me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We guide you from course and university shortlisting to applications, scholarships, education loans and student visa preparation, starting with a free consultation. Universities, lenders and Home Affairs make the final decisions – we help you prepare well for each one."
+     }
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.studentschoice.in/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Study in Australia",
+     "item": "https://www.studentschoice.in/study-abroad/australia"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,424 @@
+{
+ "_about": "Study in Ireland page – content from the hand-off package (facts checked 22 Dec 2026). Markup in src/components/study-abroad/country/markup/ireland.ts.",
+ "meta": {
+  "title": "Study in Ireland from India – Costs, Universities, Visa & Loans | Students Choice",
+  "description": "Study in Ireland from India: costs in rupees, top universities, intakes, student visa steps, work rights, scholarships and education loans from 15+ lenders.",
+  "canonical": "https://www.studentschoice.in/study-abroad/ireland"
+ },
+ "pageData": {
+  "slug": "ireland",
+  "model": "std",
+  "calc": {
+   "cur": "EUR",
+   "sym": "€",
+   "loc": "en-IE",
+   "curName": "euro",
+   "fx": 99.2,
+   "fxNote": "RBI reference rate, 18 Dec 2026",
+   "fxMin": 60,
+   "fxMax": 150,
+   "types": [
+    {
+     "k": "uni",
+     "l": "University"
+    },
+    {
+     "k": "tu",
+     "l": "Technological university"
+    }
+   ],
+   "typeLabel": "Institution type",
+   "degs": [
+    {
+     "k": "ug",
+     "l": "Bachelor’s",
+     "yrs": "4",
+     "t": {
+      "uni": 20129,
+      "tu": 11741
+     },
+     "note": "Tuition uses the 2026 averages for non-EU students: €20,129 a year at universities and €11,741 at technological universities (Switcher.ie). Enter your course fee for a sharper estimate."
+    },
+    {
+     "k": "ms",
+     "l": "Master’s",
+     "yrs": "1",
+     "t": {
+      "uni": 20129,
+      "tu": 11741
+     },
+     "note": "Tuition uses the 2026 averages for non-EU students: €20,129 a year at universities and €11,741 at technological universities (Switcher.ie). Enter your course fee for a sharper estimate."
+    }
+   ],
+   "defDeg": "ms",
+   "defDur": "1",
+   "durs": [
+    "1",
+    "1.5",
+    "2",
+    "3",
+    "4"
+   ],
+   "areas": [
+    {
+     "k": "dublin",
+     "n": "Dublin",
+     "m": 1943,
+     "note": "Living costs use Switcher.ie’s 2026 Dublin student budget of €1,943 a month (including €989 rent) for 12 months, as most taught master’s run from September to August."
+    },
+    {
+     "k": "cork",
+     "n": "Cork",
+     "m": 1667,
+     "note": "Living costs use Switcher.ie’s 2026 Cork student budget of about €1,667 a month (excluding fees) for 12 months."
+    },
+    {
+     "k": "galway",
+     "n": "Galway",
+     "m": 1667,
+     "note": "Galway new-tenancy rents (€2,245, RTB Q3 2026) are close to Cork’s, so living costs use the Cork student budget of about €1,667 a month."
+    },
+    {
+     "k": "limerick",
+     "n": "Limerick",
+     "m": 1667,
+     "note": "Limerick new-tenancy rents (€2,041, RTB Q3 2026) are close to Cork’s, so living costs use the Cork student budget of about €1,667 a month."
+    },
+    {
+     "k": "town",
+     "n": "Smaller college towns",
+     "m": 1285,
+     "note": "Living costs use Switcher.ie’s 2026 figure of about €1,285 a month for Letterkenny, one of the cheaper college towns."
+    }
+   ],
+   "defArea": "dublin",
+   "months": 12,
+   "yearly": [
+    {
+     "l": "Immigration registration (IRP)",
+     "v": 300
+    },
+    {
+     "l": "Medical insurance",
+     "v": 415
+    }
+   ],
+   "after": "Medical insurance uses €415 a year, the middle of UCD’s €160–670 range.",
+   "once": [
+    {
+     "l": "Visa fee (single entry)",
+     "v": 60
+    }
+   ],
+   "onceLabel": "Visa fee, paid once",
+   "ownMin": 3000,
+   "ownMax": 60000,
+   "ownEg": "18000",
+   "tuitionLabel": "Tuition fees",
+   "livingLabel": "Living costs"
+  },
+  "unotes": {
+   "all": "Irish universities in the QS World University Rankings 2027. Ranks are world ranks.",
+   "top": "Irish universities in the QS 2027 top 100.",
+   "dublin": "Dublin has the most jobs and the highest rents – new-tenancy rents averaged €2,384 a month in Q3 2026.",
+   "eng": "",
+   "cs": "",
+   "business": ""
+  },
+  "cities": [
+   {
+    "k": "dublin",
+    "n": "Dublin",
+    "s": "Capital city",
+    "u": [
+     "Trinity College Dublin",
+     "UCD",
+     "DCU",
+     "TU Dublin"
+    ],
+    "v": "The capital and Europe’s tech hub – the most jobs, the biggest Indian community and the highest rents.",
+    "i": [
+     "Tech",
+     "Finance",
+     "Pharma",
+     "Aviation leasing"
+    ],
+    "tiles": [
+     [
+      "€2,384",
+      "a month – average rent in new tenancies, Dublin city (RTB, Q3 2026)"
+     ],
+     [
+      "€1,943",
+      "a month – typical student budget incl. €989 rent (Switcher.ie, 2026)"
+     ]
+    ],
+    "dl": [
+     "Market rents up 6.3% in a year (Daft.ie, Q3 2026)"
+    ],
+    "img": "",
+    "alt": "Dublin",
+    "cr": ""
+   },
+   {
+    "k": "cork",
+    "n": "Cork",
+    "s": "Munster",
+    "u": [
+     "University College Cork",
+     "Munster Technological University"
+    ],
+    "v": "Ireland’s second city, friendly and walkable, with a big pharma and tech cluster.",
+    "i": [
+     "Pharma",
+     "Tech",
+     "Food",
+     "Shipping"
+    ],
+    "tiles": [
+     [
+      "€2,002",
+      "a month – average rent in new tenancies, Cork city (RTB, Q3 2026)"
+     ],
+     [
+      "€1,667",
+      "a month – typical student budget, excluding fees (Switcher.ie, 2026)"
+     ]
+    ],
+    "dl": [
+     "Market rents up 11.3% in a year (Daft.ie, Q3 2026)"
+    ],
+    "img": "",
+    "alt": "Cork",
+    "cr": ""
+   },
+   {
+    "k": "galway",
+    "n": "Galway",
+    "s": "Connacht",
+    "u": [
+     "University of Galway",
+     "Atlantic Technological University"
+    ],
+    "v": "A lively west-coast student city and a global centre for medical devices.",
+    "i": [
+     "Medical devices",
+     "Tech",
+     "Tourism",
+     "Marine science"
+    ],
+    "tiles": [
+     [
+      "€2,245",
+      "a month – average rent in new tenancies, Galway city (RTB, Q3 2026)"
+     ],
+     [
+      "€806",
+      "a month – average double room in a house, nationally (Daft.ie, Q1 2026)"
+     ]
+    ],
+    "dl": [
+     "Market rents up 10.4% in a year (Daft.ie, Q3 2026)"
+    ],
+    "img": "",
+    "alt": "Galway",
+    "cr": ""
+   },
+   {
+    "k": "limerick",
+    "n": "Limerick",
+    "s": "Munster",
+    "u": [
+     "University of Limerick",
+     "TUS"
+    ],
+    "v": "A riverside city near Shannon Airport with a large campus university and co-op placements.",
+    "i": [
+     "Manufacturing",
+     "Tech",
+     "Aviation",
+     "Health"
+    ],
+    "tiles": [
+     [
+      "€2,041",
+      "a month – average rent in new tenancies, Limerick city (RTB, Q3 2026)"
+     ],
+     [
+      "€806",
+      "a month – average double room in a house, nationally (Daft.ie, Q1 2026)"
+     ]
+    ],
+    "dl": [
+     "Market rents up 6.9% in a year (Daft.ie, Q3 2026)"
+    ],
+    "img": "",
+    "alt": "Limerick",
+    "cr": ""
+   }
+  ],
+  "chkKey": "sc-ireland-visa-checklist"
+ },
+ "jsonLd": [
+  {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Why should I study in Ireland?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most taught master’s take one year, master’s graduates can stay up to 24 months on Stamp 1G, and Dublin is a European base for tech, pharma and finance companies. Rents are high and housing is tight, so plan your budget carefully – we help you weigh it honestly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does it cost to study in Ireland?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Non-EU tuition averages about €20,129 a year at universities and €11,741 at technological universities (2026). A typical student budget is about €1,943 a month in Dublin and €1,667 in Cork. Use our calculator for an estimate."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much money do I need to show for a study visa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Immediate access to €10,000 for living costs for a course of a year or more, and the same for each later year, plus at least €6,000 of tuition already paid."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I have to pay tuition before applying for the visa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. If your fees are more than €6,000 you must pay at least €6,000 before you apply; if they are less, you pay them in full. Your college may ask for more."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which intakes do Irish universities offer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "September is the main intake; some programmes, often at technological universities, also start in January."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need IELTS for Ireland?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most institutions ask for IELTS Academic, TOEFL iBT, PTE Academic or a Cambridge English test, often 6.5 overall for master’s. Check your course page."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I work while studying in Ireland?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, on Stamp 2: up to 20 hours a week in term and 40 hours a week from June to September and 15 December to 15 January. The minimum wage is €14.15 an hour in 2026."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long can I stay after graduating?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Up to 12 months after a Level 8 honours bachelor’s and up to 24 months (12 + 12) after a master’s or PhD on the Stamp 1G Third Level Graduate Programme."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What salary do I need for a work permit?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "From 1 March 2026, a Critical Skills Employment Permit needs €40,904 with a relevant degree (€36,848 for recent graduates), and a General Employment Permit €36,605 (€34,009 for recent Irish graduates)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the IRP and how much does it cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Irish Residence Permit card shows your registered permission. Registration costs €300 a year for most students."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is medical insurance compulsory?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, private medical insurance is required. UCD estimates €160–670 a year depending on the length of your course."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How hard is it to find accommodation?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Very hard in Dublin, and getting harder in Cork, Galway and Limerick: new-tenancy rents rose above €2,000 a month in all four cities in Q3 2026. Book as early as you can."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are Irish degrees recognised in India?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Irish universities are well known internationally, but recognition for specific jobs or further study in India depends on the employer or body – check before you choose a course."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get permanent residence later?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Many graduates move from Stamp 1G to a Critical Skills or General Employment Permit and can later apply for longer-term permissions. Rules depend on your permit, so it is never automatic."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get an education loan without collateral?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Often, yes. Several NBFCs and some banks offer unsecured loans for Ireland, based on factors such as your institution, course, academic record and co-applicant’s income. Each lender sets its own limits, rates and terms – we help you compare them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Students Choice help after a loan rejection?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Our Beyond Rejection service reviews why a bank, NBFC or another consultant declined your application, strengthens your documents and co-applicant profile where possible, and explores other lenders. We cannot promise approval – the lender decides."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How can Students Choice help me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We guide you from course shortlisting to applications, scholarships, education loans and study-visa preparation, starting with a free consultation. Institutions, lenders and Immigration Service Delivery make the final decisions – we help you prepare well for each one."
+     }
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.studentschoice.in/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Study in Ireland",
+     "item": "https://www.studentschoice.in/study-abroad/ireland"
+    }
+   ]
+  }
+ ]
+}

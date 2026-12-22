@@ -1,0 +1,24 @@
+/* Country pages (/study-abroad/<slug>) – the small CSS the hand-off design adds on top of the USA page CSS
+   (usa-page.css, reused unchanged). Every rule is under .usa-page.country-page, so the USA page is not affected. */
+.usa-page.country-page .mapbox{margin:0 auto}
+.usa-page.country-page .mapimg{display:block;width:100%;height:auto}
+.usa-page.country-page .crs.nopill li{grid-template-columns:minmax(0,240px) minmax(0,1fr)}
+@media (max-width:760px){.usa-page.country-page .crs.nopill li{grid-template-columns:minmax(0,1fr)}}
+.usa-page.country-page .stackbar i.thin span,.usa-page.country-page .stackbar i.thin b{display:none}
+.usa-page.country-page .cpan.nophoto .in{padding-top:24px}
+
+.usa-page.country-page .pre.wide input{padding-left:54px}
+.usa-page.country-page .obar{grid-template-columns:120px minmax(0,1fr) auto}
+.usa-page.country-page .obar .n{white-space:nowrap}
+.usa-page.country-page .out .grid2 b{white-space:nowrap}
+@media (max-width:560px){.usa-page.country-page .obar{grid-template-columns:90px minmax(0,1fr) auto}.usa-page.country-page .out .grid2 b{font-size:17px}}
+.usa-page.country-page .hfacts.sm dt{font-size:clamp(19px,1.55vw,23px)}
+.usa-page.country-page .pin.bl .lbl{top:18px;left:-6px}
+.usa-page.country-page .pin.br .lbl{top:18px;right:-6px}
+
+/* timeline bars: shorter labels on narrow screens */
+.usa-page.country-page .rw .tr i .sm{display:none}
+@media (max-width:900px){.usa-page.country-page .rw .tr i .lg{display:none}.usa-page.country-page .rw .tr i .sm{display:inline}}
+@media (max-width:640px){.usa-page.country-page .rw .tr i{padding:0 6px}}
+@media (max-width:400px){.usa-page.country-page .rw .tr i{font-size:11px;padding:0 5px}}
+@media (max-width:340px){.usa-page.country-page .rw .tr i{font-size:10px;padding:0 4px}}

@@ -1,0 +1,487 @@
+{
+ "_about": "Study in New Zealand page – content from the hand-off package (facts checked 22 Dec 2026). Markup in src/components/study-abroad/country/markup/new-zealand.ts.",
+ "meta": {
+  "title": "Study in New Zealand from India – Costs, Universities, Visa & Loans | Students Choice",
+  "description": "Study in New Zealand from India: costs in rupees, top universities, intakes, student visa steps, work rights, scholarships and education loans from 15+ lenders.",
+  "canonical": "https://www.studentschoice.in/study-abroad/new-zealand"
+ },
+ "pageData": {
+  "slug": "new-zealand",
+  "model": "std",
+  "calc": {
+   "cur": "NZD",
+   "sym": "NZ$",
+   "loc": "en-NZ",
+   "curName": "New Zealand dollar",
+   "fx": 49.5,
+   "fxNote": "mid-market rate, 18 Dec 2026",
+   "fxMin": 30,
+   "fxMax": 80,
+   "degs": [
+    {
+     "k": "ug",
+     "l": "Bachelor’s",
+     "yrs": "3",
+     "t": 45000,
+     "note": "Tuition uses NZ$45,000 a year, the middle of the NZ$35,000–55,000 range on Study with New Zealand, the government’s official guide. Enter your course fee for a sharper estimate."
+    },
+    {
+     "k": "ms",
+     "l": "Master’s",
+     "yrs": "1.5",
+     "t": 45000,
+     "note": "Tuition uses NZ$45,000 a year, the middle of the NZ$35,000–55,000 range on Study with New Zealand, the government’s official guide. Taught master’s usually take 1 to 2 years. Enter your course fee for a sharper estimate."
+    }
+   ],
+   "defDeg": "ms",
+   "defDur": "1.5",
+   "durs": [
+    "1",
+    "1.5",
+    "2",
+    "3",
+    "4"
+   ],
+   "areas": [
+    {
+     "k": "auckland",
+     "n": "Auckland",
+     "m": 1677.5,
+     "note": "Living costs start from Immigration New Zealand’s NZ$20,000 a year and add Auckland city’s slightly higher rent (your half of a median home, Trade Me, February 2026) compared with the national median. The University of Auckland’s own example for a room in a shared flat is about NZ$432 a week."
+    },
+    {
+     "k": "wellington",
+     "n": "Wellington",
+     "m": 1731.7,
+     "note": "Living costs start from Immigration New Zealand’s NZ$20,000 a year and add Wellington’s higher rent (your half of a median home, Trade Me, February 2026) compared with the national median."
+    },
+    {
+     "k": "christchurch",
+     "n": "Christchurch",
+     "m": 1666.7,
+     "note": "Christchurch city’s median rent (NZ$570 a week, Trade Me, February 2026) is below the national median, so living costs use Immigration New Zealand’s NZ$20,000 a year – the minimum you must show for your visa."
+    },
+    {
+     "k": "dunedin",
+     "n": "Dunedin",
+     "m": 1666.7,
+     "note": "Dunedin’s median rent (NZ$560 a week, Trade Me, February 2026) is below the national median, so living costs use Immigration New Zealand’s NZ$20,000 a year – the minimum you must show for your visa. Otago itself suggests NZ$22,000–26,000 for the 40-week academic year."
+    },
+    {
+     "k": "hamilton",
+     "n": "Hamilton",
+     "m": 1666.7,
+     "note": "Hamilton’s median rent (NZ$570 a week, Trade Me, February 2026) is below the national median, so living costs use Immigration New Zealand’s NZ$20,000 a year – the minimum you must show for your visa."
+    },
+    {
+     "k": "palmerston",
+     "n": "Palmerston North",
+     "m": 1666.7,
+     "note": "Palmerston North’s median rent (NZ$580 a week, Trade Me, February 2026) is below the national median, so living costs use Immigration New Zealand’s NZ$20,000 a year – the minimum you must show for your visa."
+    },
+    {
+     "k": "other",
+     "n": "Other cities and towns",
+     "m": 1666.7,
+     "note": "Living costs use Immigration New Zealand’s NZ$20,000 a year, the minimum you must show for each year of study."
+    }
+   ],
+   "defArea": "auckland",
+   "months": 12,
+   "yearly": [
+    {
+     "l": "Student services levy",
+     "v": 1133
+    },
+    {
+     "l": "Medical and travel insurance",
+     "v": 855
+    }
+   ],
+   "after": "The levy uses the University of Auckland’s 2026 student services fee (NZ$1,132.80 for a full-time year); insurance uses StudentSafe’s “from NZ$855 a year” quoted by Waikato.",
+   "once": [
+    {
+     "l": "Student visa fee",
+     "v": 850
+    }
+   ],
+   "onceLabel": "Visa fee, paid once",
+   "ownMin": 10000,
+   "ownMax": 130000,
+   "ownEg": "42000",
+   "tuitionLabel": "Tuition fees",
+   "livingLabel": "Living costs"
+  },
+  "unotes": {
+   "all": "New Zealand’s eight universities in the QS World University Rankings 2027. Ranks are world ranks; “=” means a shared rank.",
+   "top": "NZ universities in the QS 2027 top 250.",
+   "auckland": "Auckland is the largest job market; median rent in the Auckland region was NZ$660 a week in November 2026.",
+   "eng": "",
+   "cs": "",
+   "business": ""
+  },
+  "cities": [
+   {
+    "k": "auckland",
+    "n": "Auckland",
+    "s": "Largest city",
+    "u": [
+     "University of Auckland",
+     "AUT",
+     "Massey University (Auckland campus)"
+    ],
+    "v": "New Zealand’s largest city and economic centre – 26th in the QS Best Student Cities 2027, the highest in the country.",
+    "i": [
+     "Finance",
+     "Tech",
+     "Construction",
+     "Tourism"
+    ],
+    "tiles": [
+     [
+      "NZ$625",
+      "a week – median rent for a home, Auckland city, 2.3% lower than a year earlier (Trade Me, Feb 2026)"
+     ],
+     [
+      "NZ$432",
+      "a week – University of Auckland’s 2026 example for a room in a shared flat, with food and transport"
+     ]
+    ],
+    "dl": [
+     "NZ$660 a week across the Auckland region (Trade Me, Nov 2026)"
+    ],
+    "img": "",
+    "alt": "Auckland",
+    "cr": ""
+   },
+   {
+    "k": "wellington",
+    "n": "Wellington",
+    "s": "Capital city",
+    "u": [
+     "Victoria University of Wellington",
+     "Massey University (Wellington campus)"
+    ],
+    "v": "A compact, walkable harbour capital – home to government, film and tech, with a lively student scene.",
+    "i": [
+     "Government",
+     "Film & screen",
+     "Tech",
+     "Finance"
+    ],
+    "tiles": [
+     [
+      "NZ$650",
+      "a week – median rent for a home, Wellington, 5.8% lower than a year earlier (Trade Me, Feb 2026)"
+     ],
+     [
+      "NZ$518",
+      "a week – catered single room in Joan Stevens Hall, Victoria University (2027)"
+     ]
+    ],
+    "dl": [
+     "NZ$605 a week across the Wellington region (Trade Me, Nov 2026)"
+    ],
+    "img": "",
+    "alt": "Wellington",
+    "cr": ""
+   },
+   {
+    "k": "christchurch",
+    "n": "Christchurch",
+    "s": "Canterbury",
+    "u": [
+     "University of Canterbury",
+     "Lincoln University (nearby)"
+    ],
+    "v": "The South Island’s largest city – green, flat and bike-friendly, with mountains and beaches close by.",
+    "i": [
+     "Engineering",
+     "Agritech",
+     "Construction",
+     "Manufacturing"
+    ],
+    "tiles": [
+     [
+      "NZ$570",
+      "a week – median rent for a home, Christchurch city, unchanged on a year earlier (Trade Me, Feb 2026)"
+     ],
+     [
+      "NZ$20,830",
+      "for 41 weeks – single room with 14 meals a week, Kirkwood Avenue Hall, University of Canterbury (2027)"
+     ]
+    ],
+    "dl": [
+     "NZ$590 a week in Christchurch city, up 3.5% in a year (Trade Me, Nov 2026)"
+    ],
+    "img": "",
+    "alt": "Christchurch",
+    "cr": ""
+   },
+   {
+    "k": "dunedin",
+    "n": "Dunedin",
+    "s": "Otago",
+    "u": [
+     "University of Otago"
+    ],
+    "v": "A true student city – Otago’s 20,000 students make up about a sixth of Dunedin’s population.",
+    "i": [
+     "Health",
+     "Education",
+     "Research",
+     "Tourism"
+    ],
+    "tiles": [
+     [
+      "NZ$560",
+      "a week – median rent for a home, Dunedin, 1.8% lower than a year earlier (Trade Me, Feb 2026)"
+     ],
+     [
+      "NZ$22,651",
+      "a year – Otago residential college fee for 2027, plus a NZ$1,050 entry and activities fee"
+     ]
+    ],
+    "dl": [
+     "NZ$600 a week across Otago, a figure that includes Queenstown (Trade Me, Nov 2026)"
+    ],
+    "img": "",
+    "alt": "Dunedin",
+    "cr": ""
+   },
+   {
+    "k": "hamilton",
+    "n": "Hamilton",
+    "s": "Waikato",
+    "u": [
+     "University of Waikato"
+    ],
+    "v": "A riverside city south of Auckland with a strong farming and agritech base.",
+    "i": [
+     "Agritech",
+     "Dairy",
+     "Manufacturing",
+     "Health"
+    ],
+    "tiles": [
+     [
+      "NZ$570",
+      "a week – median rent for a home, Hamilton, 1.7% lower than a year earlier (Trade Me, Feb 2026)"
+     ],
+     [
+      "NZ$276",
+      "a week and up – self-catered halls at Waikato; catered halls from NZ$446"
+     ]
+    ],
+    "dl": [
+     "NZ$590 a week across the Waikato region (Trade Me, Nov 2026)"
+    ],
+    "img": "",
+    "alt": "Hamilton",
+    "cr": ""
+   },
+   {
+    "k": "palmerston",
+    "n": "Palmerston North",
+    "s": "Manawatū",
+    "u": [
+     "Massey University (Manawatū campus)"
+    ],
+    "v": "A small university city surrounded by farmland, about a two-hour drive north of Wellington.",
+    "i": [
+     "Agri-food research",
+     "Logistics",
+     "Defence",
+     "Education"
+    ],
+    "tiles": [
+     [
+      "NZ$580",
+      "a week – median rent for a home, Palmerston North, 1.8% higher than a year earlier (Trade Me, Feb 2026)"
+     ],
+     [
+      "NZ$305",
+      "a week – self-catered room in Massey’s McHardy Hall (2027)"
+     ]
+    ],
+    "dl": [
+     "NZ$550 a week across Manawatū-Whanganui (Trade Me, Nov 2026)"
+    ],
+    "img": "",
+    "alt": "Palmerston North",
+    "cr": ""
+   }
+  ],
+  "chkKey": "sc-new-zealand-visa-checklist"
+ },
+ "jsonLd": [
+  {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Why should I study in New Zealand?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "All eight universities are in the QS World University Rankings 2027, master’s graduates can get a 3-year Post Study Work Visa, and students can work up to 25 hours a week during study. Fees are high and Indian visa files are checked closely, so plan carefully – we help you weigh it honestly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does it cost to study in New Zealand?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Study with New Zealand puts international fees at about NZ$35,000–55,000 a year, more for medicine and veterinary science. Immigration New Zealand asks you to show NZ$20,000 a year for living costs; universities suggest NZ$20,000–27,000 in Auckland and Wellington. Use our calculator for an estimate."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much money do I need to show for a student visa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "NZ$20,000 for each year of study (NZ$1,667 a month for courses under a year), plus tuition for one course or one year, and an outward ticket or separate money to buy one."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I have to pay tuition before the visa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You must show you can pay tuition for one course or one year, whichever is shorter – usually with a receipt. If you apply from outside New Zealand, you can pay after INZ approves your visa in principle."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which intakes do NZ universities offer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "February (Semester 1) is the main intake and July (Semester 2) the second; some courses start at other times."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need IELTS for New Zealand?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most universities accept IELTS Academic, TOEFL iBT, PTE Academic or a Cambridge English test, often 6.5 overall for master’s. Check your course page."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I work while studying in New Zealand?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Eligible students can work up to 25 hours a week during study and full-time in scheduled holidays. The adult minimum wage is NZ$23.95 an hour from 1 April 2026."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long can I stay after graduating?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A Post Study Work Visa gives up to 3 years after a master’s or PhD (with at least 30 weeks of full-time study in NZ) and as long as you studied, up to 3 years, after a bachelor’s. Indian PhD graduates can get up to 4 years."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the Short Term Graduate Work Visa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A 6-month open work visa that opened on 16 November 2026 for graduates with at least 30 weeks of full-time study in New Zealand, excluding English-language and foundation courses."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the India–New Zealand trade agreement mean for students?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In force since 20 October 2026, it guarantees Indian students at least 20 hours of work a week during study and sets post-study work of up to 3 years for STEM bachelor’s and master’s graduates and up to 4 years for doctoral graduates."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need a medical or chest X-ray?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually, yes: a chest X-ray if you will stay more than 6 months (India does not have a low TB incidence) and a medical examination if you will stay more than 12 months."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is health insurance compulsory?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. You need travel and health insurance that your provider accepts, from the start of your course until your visa expires. Universities quote about NZ$810–855 a year for StudentSafe."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How hard is it to find accommodation?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Rents for whole homes in the main student cities were about NZ$560–650 a week in February 2026, and most students share a flat. Catered university halls cost roughly NZ$20,000–24,000 for the academic year. Book early."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are New Zealand degrees recognised in India?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "NZ universities are well known internationally, but recognition for specific jobs or further study in India depends on the employer or body – check before you choose a course."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get permanent residence later?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A Post Study Work Visa can lead to a resident visa if you later meet a residence category, but rules change and residence is never automatic."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get an education loan without collateral?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Often, yes. Several NBFCs and some banks offer unsecured loans for New Zealand, based on factors such as your institution, course, academic record and co-applicant’s income. Each lender sets its own limits, rates and terms – we help you compare them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Students Choice help after a loan rejection?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Our Beyond Rejection service reviews why a bank, NBFC or another consultant declined your application, strengthens your documents and co-applicant profile where possible, and explores other lenders. We cannot promise approval – the lender decides."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How can Students Choice help me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We guide you from course shortlisting to applications, scholarships, education loans and student-visa preparation, starting with a free consultation. Universities, lenders and Immigration New Zealand make the final decisions – we help you prepare well for each one."
+     }
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.studentschoice.in/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Study in New Zealand",
+     "item": "https://www.studentschoice.in/study-abroad/new-zealand"
+    }
+   ]
+  }
+ ]
+}

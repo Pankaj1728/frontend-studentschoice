@@ -97,9 +97,10 @@ export function CallbackPopup() {
   /* opened by a page button (e.g. the Study in the USA page): openCallbackPopup() */
   useEffect(() => {
     const onOpen = (e: Event) => {
-      const need = (e as CustomEvent<{ need?: Need }>).detail?.need;
+      const { need, country } = (e as CustomEvent<{ need?: Need; country?: string }>).detail || {};
       open(false);
       if (need) setF((x) => ({ ...x, need }));
+      if (country) setF((x) => ({ ...x, country }));
     };
     window.addEventListener(CALLBACK_OPEN_EVENT, onOpen);
     return () => window.removeEventListener(CALLBACK_OPEN_EVENT, onOpen);
@@ -195,7 +196,7 @@ export function CallbackPopup() {
 
   function quick() {
     if (!saved || sending) return;
-    const form: Form = { ...blank(), ...saved, need: f.need || saved.need, consent: true, remember: true };
+    const form: Form = { ...blank(), ...saved, need: f.need || saved.need, country: f.country, consent: true, remember: true };
     setF(form);
     finish(form, true, QUICK_CONSENT_TEXT);
   }

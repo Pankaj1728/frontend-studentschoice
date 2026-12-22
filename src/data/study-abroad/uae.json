@@ -1,0 +1,420 @@
+{
+ "_about": "Study in UAE page – content from the hand-off package (facts checked 22 Dec 2026). Markup in src/components/study-abroad/country/markup/uae.ts.",
+ "meta": {
+  "title": "Study in the UAE from India – Costs, Universities, Visa & Loans | Students Choice",
+  "description": "Study in the UAE from India: costs in rupees, top universities, intakes, student visa steps, work rights, scholarships and education loans from 15+ lenders.",
+  "canonical": "https://www.studentschoice.in/study-abroad/uae"
+ },
+ "pageData": {
+  "slug": "uae",
+  "model": "std",
+  "calc": {
+   "cur": "AED",
+   "sym": "AED ",
+   "loc": "en-GB",
+   "curName": "UAE dirham",
+   "fx": 25.15,
+   "fxNote": "RBI dollar rate at the AED peg, 18 Dec 2026",
+   "fxMin": 15,
+   "fxMax": 40,
+   "degs": [
+    {
+     "k": "ug",
+     "l": "Bachelor’s",
+     "yrs": "4",
+     "t": 55500,
+     "note": ""
+    },
+    {
+     "k": "ms",
+     "l": "Master’s",
+     "yrs": "2",
+     "t": 33600,
+     "note": ""
+    }
+   ],
+   "defDeg": "ug",
+   "defDur": "4",
+   "durs": [
+    "1",
+    "1.5",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "areaLabel": "University",
+   "areas": [
+    {
+     "k": "bits",
+     "n": "BITS Pilani Dubai",
+     "t": {
+      "ug": 55500,
+      "ms": 33600
+     },
+     "m": 6860,
+     "note": "Tuition: BITS Pilani Dubai’s 2026–27 fees – B.E. AED 27,750 a semester; M.E. and MBA AED 16,800 a semester; 5% VAT is added to both. Living: AED 6,860 a month – the University of Birmingham Dubai’s estimate for a student in Dubai, with a single room at AED 4,600. BITS hostels cost less – AED 15,500 a semester, plus AED 4,500 for meals."
+    },
+    {
+     "k": "mahe",
+     "n": "Manipal Dubai",
+     "t": {
+      "ug": 47680,
+      "ms": 43260
+     },
+     "m": 6860,
+     "note": "Tuition: Manipal Academy of Higher Education Dubai’s average annual fees in the KHDA directory – AED 47,680 for a bachelor’s, AED 43,260 for a master’s. Living: AED 6,860 a month – the University of Birmingham Dubai’s estimate for a student in Dubai, with a single room at AED 4,600."
+    },
+    {
+     "k": "hw",
+     "n": "Heriot-Watt University Dubai",
+     "t": {
+      "ug": 80781,
+      "ms": 104044
+     },
+     "m": 6860,
+     "note": "Tuition: Heriot-Watt University Dubai’s average annual fees in the KHDA directory – AED 80,781 for a bachelor’s, AED 104,044 for a master’s. Living: AED 6,860 a month – the University of Birmingham Dubai’s estimate for a student in Dubai, with a single room at AED 4,600."
+    },
+    {
+     "k": "uob",
+     "n": "University of Birmingham Dubai",
+     "t": {
+      "ug": 139945,
+      "ms": 141932
+     },
+     "m": 6860,
+     "note": "Tuition: the University of Birmingham Dubai’s average annual fees in the KHDA directory – AED 139,945 for a bachelor’s, AED 141,932 for a master’s. Living: AED 6,860 a month – the University of Birmingham Dubai’s estimate for a student in Dubai, with a single room at AED 4,600."
+    },
+    {
+     "k": "aus",
+     "n": "American University of Sharjah",
+     "t": {
+      "ug": 110876,
+      "ms": 82200
+     },
+     "m": 4760,
+     "note": "Tuition: AUS 2026–27 – AED 55,438 a semester for a bachelor’s; a master’s at AED 5,480 a credit hour (engineering and business), shown as 15 credits a year. Living: AED 4,760 a month – a private single room on campus (AED 15,000 a semester, two semesters a year) plus AED 2,260 a month for food, phone, transport and leisure (the University of Birmingham Dubai’s estimate for those items)."
+    }
+   ],
+   "defArea": "bits",
+   "months": 12,
+   "yearly": [
+    {
+     "l": "Medical insurance",
+     "v": 3250
+    }
+   ],
+   "renew": 2150,
+   "after": "Visa and insurance use BITS Pilani Dubai’s 2026–27 charges – AED 2,900 for a new student visa, AED 2,150 for each yearly renewal and AED 3,250 a year for medical insurance. Private universities may add 5% VAT to tuition, insurance and housing – BITS Pilani Dubai does. Your university sets its own charges.",
+   "once": [
+    {
+     "l": "Student visa",
+     "v": 2900
+    }
+   ],
+   "onceLabel": "Student visa and yearly renewals",
+   "ownMin": 1000,
+   "ownMax": 400000,
+   "ownEg": "55500",
+   "tuitionLabel": "Tuition fees",
+   "livingLabel": "Living costs"
+  },
+  "unotes": {
+   "all": "Six QS-ranked UAE universities and six campuses popular with Indian students. Ranks are world ranks.",
+   "qs": "UAE universities in the QS World University Rankings 2027.",
+   "indian": "Indian institutions with campuses in the UAE.",
+   "uk": "UK universities with campuses in Dubai.",
+   "dubai": "Campuses in Dubai – most sit in Dubai International Academic City or Dubai Knowledge Park.",
+   "eng": ""
+  },
+  "cities": [
+   {
+    "k": "dubai",
+    "n": "Dubai",
+    "s": "Emirate of Dubai",
+    "u": [
+     "BITS Pilani Dubai",
+     "Manipal Academy of Higher Education Dubai",
+     "Heriot-Watt University Dubai",
+     "University of Birmingham Dubai",
+     "Middlesex University Dubai"
+    ],
+    "v": "The UAE’s business and travel hub, home to most international branch campuses.",
+    "i": [
+     "Trade & logistics",
+     "Finance",
+     "Tech",
+     "Tourism"
+    ],
+    "tiles": [
+     [
+      "AED 6,860",
+      "a month – the University of Birmingham Dubai’s estimate for a student"
+     ],
+     [
+      "AED 4,600",
+      "a month of that for a single room"
+     ]
+    ],
+    "dl": [
+     "Most campuses sit in Dubai International Academic City or Dubai Knowledge Park"
+    ],
+    "img": "",
+    "alt": "Dubai",
+    "cr": ""
+   },
+   {
+    "k": "abudhabi",
+    "n": "Abu Dhabi",
+    "s": "Emirate of Abu Dhabi",
+    "u": [
+     "Khalifa University",
+     "IIT Delhi–Abu Dhabi",
+     "Abu Dhabi University"
+    ],
+    "v": "The capital, with research universities and an IIT campus.",
+    "i": [
+     "Energy",
+     "Government",
+     "Finance",
+     "Research"
+    ],
+    "tiles": [
+     [
+      "147th",
+      "Khalifa University in QS 2027"
+     ],
+     [
+      "AED 10,000",
+      "a semester – a shared double room at Khalifa University"
+     ]
+    ],
+    "dl": [
+     "IIT Delhi–Abu Dhabi supports its students’ boarding and lodging"
+    ],
+    "img": "",
+    "alt": "Abu Dhabi",
+    "cr": ""
+   },
+   {
+    "k": "sharjah",
+    "n": "Sharjah",
+    "s": "Emirate of Sharjah",
+    "u": [
+     "American University of Sharjah",
+     "University of Sharjah"
+    ],
+    "v": "A university city next to Dubai.",
+    "i": [
+     "Manufacturing",
+     "Logistics",
+     "Education",
+     "Culture"
+    ],
+    "tiles": [
+     [
+      "AED 7,000",
+      "a semester – a shared double room at AUS (2026–27)"
+     ],
+     [
+      "258th",
+      "American University of Sharjah in QS 2027"
+     ]
+    ],
+    "dl": [
+     "University City is home to AUS and the University of Sharjah"
+    ],
+    "img": "",
+    "alt": "Sharjah",
+    "cr": ""
+   },
+   {
+    "k": "alain",
+    "n": "Al Ain",
+    "s": "Emirate of Abu Dhabi",
+    "u": [
+     "United Arab Emirates University",
+     "Al Ain University"
+    ],
+    "v": "A green, quieter city in Abu Dhabi emirate.",
+    "i": [
+     "Agriculture",
+     "Education",
+     "Health",
+     "Tourism"
+    ],
+    "tiles": [
+     [
+      "217th",
+      "UAE University in QS 2027"
+     ],
+     [
+      "559th",
+      "Al Ain University in QS 2027"
+     ]
+    ],
+    "dl": [
+     "A quieter garden city near the Oman border"
+    ],
+    "img": "",
+    "alt": "Al Ain",
+    "cr": ""
+   }
+  ],
+  "chkKey": "sc-uae-visa-checklist"
+ },
+ "jsonLd": [
+  {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Why should I study in the UAE?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It has Indian campuses such as BITS Pilani Dubai and IIT Delhi–Abu Dhabi, UK campuses such as Heriot-Watt and Birmingham, and ranked UAE universities led by Khalifa University (147th in QS 2027). Living costs in Dubai are high, so plan your budget. We help you weigh it honestly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does it cost to study in the UAE?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Tuition varies widely: AED 55,500 a year plus 5% VAT for a B.E. at BITS Pilani Dubai and AED 110,876 for a bachelor’s at AUS (2026–27), while UK campuses in Dubai average AED 80,781–139,945 a year for a bachelor’s in the KHDA directory. The University of Birmingham Dubai estimates AED 6,860 a month to live in Dubai. Use our calculator for an estimate."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who sponsors my UAE student visa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually your university – the University of Birmingham Dubai, for example, sponsors visas for its full-time students. A parent or relative living in the UAE can sponsor you instead."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does the student visa process work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Your university applies for your entry permit. After you arrive you take a medical fitness test and hand in your passport, an Emirates ID application and health insurance, and your residence visa is issued – UAE University puts the whole process at about 30 working days."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I work while studying in the UAE?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only with a MoHRE student permit, valid for three months, and an approved contract. You need proof that you are a student, a valid residence visa and your Emirates ID, and some universities, such as UAE University, say their student visa does not allow work – so check first."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I stay in the UAE after graduating?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Graduates of a world top-500 university (Ministry of Education list) with at least a bachelor’s can apply for a 60, 90 or 120-day visa to look for work, without a sponsor; The National reports it is for those who graduated within the previous two years. Top graduates can apply for a 10-year Golden Visa. Otherwise you need a job offer and a work visa."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the Golden Visa for graduates?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A 10-year residence permit. Graduates of Ministry-accredited UAE universities qualify with a GPA of at least 3.5 (A-class university) or 3.8 (B-class), within two years of graduating. Bachelor’s graduates of a world top-100 university abroad with a GPA of 3.5 or more can also apply."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I join IIT Delhi–Abu Dhabi from India?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Students of any nationality, including Indian students, can apply through JEE (Advanced); those admitted this way pay IIT Delhi’s Delhi-campus fee instead of AED 77,500 a year (2027–28) and get support worth more than AED 3,000 a month. CAET is for UAE nationals, other international students and Indian students who studied Classes 8 to 12 outside India."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do Khalifa University scholarships cover international students?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Khalifa University awards full scholarships to all admitted postgraduate students, Emirati and international, and it and its partners offer undergraduate scholarships to both."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which intakes do UAE universities offer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "September is the main intake. Many campuses also admit in January or February – the University of Birmingham Dubai takes January and September entries, and BITS Pilani Dubai admits in September and February."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need health insurance?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Health insurance is part of every student residence permit, and in Dubai it must meet Dubai Health Authority rules. Most universities sell a plan – AUS charges AED 600 plus VAT a semester for Plan I, and BITS Pilani Dubai lists AED 3,250 plus VAT."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are UAE degrees recognised in India?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Recognition for jobs or further study in India depends on the employer or body, so check before you choose a programme. Within the UAE, check whether your university holds a Ministry of Higher Education licence – Ministry-attested degrees matter for government jobs, and the Golden Visa for UAE graduates needs a Ministry-accredited university."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is BITS Pilani Dubai the same as BITS in India?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is BITS Pilani’s international campus, in Dubai International Academic City, rated 5-star by KHDA. It admits on Class 12 marks (at least 60% overall) – BITSAT is optional and can earn a scholarship – and charges AED 27,750 a semester plus 5% VAT for a B.E. in 2026–27."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get an education loan without collateral?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Often, yes. Several NBFCs and some banks offer unsecured loans for the UAE, based on factors such as your university, course, academic record and co-applicant’s income. Each lender sets its own limits, rates and terms – we help you compare them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Students Choice help after a loan rejection?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Our Beyond Rejection service reviews why a bank, NBFC or another consultant declined your application, strengthens your documents and co-applicant profile where possible, and explores other lenders. We cannot promise approval – the lender decides."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How can Students Choice help me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We guide you from programme shortlisting to applications, scholarships, education loans and visa preparation, starting with a free consultation. Universities, lenders and the immigration authorities make the final decisions – we help you prepare well for each one."
+     }
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.studentschoice.in/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Study in the UAE",
+     "item": "https://www.studentschoice.in/study-abroad/uae"
+    }
+   ]
+  }
+ ]
+}

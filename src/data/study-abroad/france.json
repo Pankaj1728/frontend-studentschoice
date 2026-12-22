@@ -1,0 +1,508 @@
+{
+ "_about": "Study in France page – content from the hand-off package (facts checked 22 Dec 2026). Markup in src/components/study-abroad/country/markup/france.ts.",
+ "meta": {
+  "title": "Study in France from India – Costs, Universities, Visa & Loans | Students Choice",
+  "description": "Study in France from India: costs in rupees, top universities, intakes, student visa steps, work rights, scholarships and education loans from 15+ lenders.",
+  "canonical": "https://www.studentschoice.in/study-abroad/france"
+ },
+ "pageData": {
+  "slug": "france",
+  "model": "std",
+  "calc": {
+   "cur": "EUR",
+   "sym": "€",
+   "loc": "en-IE",
+   "curName": "euro",
+   "fx": 99.2,
+   "fxNote": "RBI reference rate, 18 Dec 2026",
+   "fxMin": 60,
+   "fxMax": 150,
+   "types": [
+    {
+     "k": "public",
+     "l": "Public university"
+    },
+    {
+     "k": "school",
+     "l": "Business or private school"
+    }
+   ],
+   "typeLabel": "Institution type",
+   "degs": [
+    {
+     "k": "ug",
+     "l": "Licence / Bachelor’s",
+     "yrs": "3",
+     "t": {
+      "public": 2902,
+      "school": 15568
+     },
+     "note": "Tuition uses the 2026–27 public-university licence fee for non-EU students (€2,902) or, for schools, the €15,568 average yearly fee of the flagship programme at 23 leading business schools (L’Étudiant, 2026). Enter your programme’s fee for a sharper estimate."
+    },
+    {
+     "k": "ms",
+     "l": "Master’s",
+     "yrs": "2",
+     "t": {
+      "public": 3950,
+      "school": 15568
+     },
+     "note": "Tuition uses the 2026–27 public-university master’s fee for non-EU students (€3,950) or, for schools, the €15,568 average yearly fee of the flagship programme at 23 leading business schools (L’Étudiant, 2026); MSc and MBA fees are often higher. Enter your programme’s fee for a sharper estimate."
+    }
+   ],
+   "defDeg": "ms",
+   "defDur": "2",
+   "durs": [
+    "1",
+    "1.5",
+    "2",
+    "3"
+   ],
+   "areas": [
+    {
+     "k": "paris",
+     "n": "Paris",
+     "m": 1231.8,
+     "note": "Living costs start from the €891.80 a month France asks you to show and add the gap between Paris’s average studio rent (€923) and the national average (€583) (LocService, 2026)."
+    },
+    {
+     "k": "nice",
+     "n": "Nice and Sophia Antipolis",
+     "m": 1044.8,
+     "note": "Living costs start from the €891.80 a month France asks you to show and add the gap between Nice’s average studio rent (€736) and the national average (€583) (LocService, 2026)."
+    },
+    {
+     "k": "lyon",
+     "n": "Lyon",
+     "m": 955.8,
+     "note": "Living costs start from the €891.80 a month France asks you to show and add the gap between Lyon’s average studio rent (€647) and the national average (€583) (LocService, 2026)."
+    },
+    {
+     "k": "bordeaux",
+     "n": "Bordeaux",
+     "m": 944.8,
+     "note": "Living costs start from the €891.80 a month France asks you to show and add the gap between Bordeaux’s average studio rent (€636) and the national average (€583) (LocService, 2026)."
+    },
+    {
+     "k": "toulouse",
+     "n": "Toulouse",
+     "m": 891.8,
+     "note": "Toulouse’s average studio rent (about €560, LocService 2026) is below the national average, so living costs use the €891.80 a month France asks you to show."
+    },
+    {
+     "k": "lille",
+     "n": "Lille",
+     "m": 891.8,
+     "note": "Lille’s average studio rent (€548, LocService 2026) is below the national average, so living costs use the €891.80 a month France asks you to show."
+    },
+    {
+     "k": "other",
+     "n": "Other cities",
+     "m": 891.8,
+     "note": "Living costs use the €891.80 a month France asks students to show – 47% of the gross minimum wage since 1 December 2026."
+    }
+   ],
+   "defArea": "paris",
+   "months": 12,
+   "yearly": [
+    {
+     "l": "CVEC student contribution",
+     "v": 105
+    }
+   ],
+   "after": "CVEC is €105 a year (2026–27). Registering with French health insurance is free; a top-up mutuelle is optional and not included. The ₹20,000 Campus France fee is extra.",
+   "once": [
+    {
+     "l": "Student visa fee",
+     "v": 50
+    },
+    {
+     "l": "VLS-TS validation",
+     "v": 100
+    }
+   ],
+   "onceLabel": "Visa and validation, paid once",
+   "ownMin": 1000,
+   "ownMax": 80000,
+   "ownEg": "12000",
+   "tuitionLabel": "Tuition fees",
+   "livingLabel": "Living costs"
+  },
+  "unotes": {
+   "all": "Twelve French universities in the QS World University Rankings 2027. Ranks are world ranks.",
+   "top": "French universities in the QS 2027 top 100.",
+   "paris": "The Paris region has most of the top-ranked institutions – and the highest rents, with studios averaging €923 a month.",
+   "eng": "",
+   "cs": "",
+   "business": ""
+  },
+  "cities": [
+   {
+    "k": "paris",
+    "n": "Paris",
+    "s": "Capital",
+    "u": [
+     "Université PSL",
+     "Sorbonne Université",
+     "Université Paris Cité",
+     "Sciences Po",
+     "HEC, ESSEC and ESCP"
+    ],
+    "v": "France’s capital and biggest job market, home to most of its top-ranked institutions and business schools.",
+    "i": [
+     "Finance",
+     "Luxury & fashion",
+     "Tech",
+     "Consulting"
+    ],
+    "tiles": [
+     [
+      "€923",
+      "a month – average studio rent, Paris (LocService, 2026)"
+     ],
+     [
+      "€962",
+      "a month – average student housing budget in Paris (LocService, 2026)"
+     ]
+    ],
+    "dl": [
+     "Paris is again France’s tightest student rental market (LocService, 2026)"
+    ],
+    "img": "",
+    "alt": "Paris",
+    "cr": ""
+   },
+   {
+    "k": "lyon",
+    "n": "Lyon",
+    "s": "Auvergne-Rhône-Alpes",
+    "u": [
+     "Université Claude Bernard Lyon 1",
+     "ENS de Lyon",
+     "Centrale Lyon",
+     "emlyon business school"
+    ],
+    "v": "One of France’s biggest student cities, with strong health, engineering and food traditions.",
+    "i": [
+     "Pharma & biotech",
+     "Manufacturing",
+     "Software",
+     "Gastronomy"
+    ],
+    "tiles": [
+     [
+      "€647",
+      "a month – average studio rent, Lyon (LocService, 2026)"
+     ],
+     [
+      "€684",
+      "a month – average student housing budget in the region (LocService, 2026)"
+     ]
+    ],
+    "dl": [
+     "Rental tension eased in Lyon for the first time in years (LocService, 2026)"
+    ],
+    "img": "",
+    "alt": "Lyon",
+    "cr": ""
+   },
+   {
+    "k": "toulouse",
+    "n": "Toulouse",
+    "s": "Occitanie",
+    "u": [
+     "Université Toulouse III – Paul Sabatier",
+     "Toulouse INP",
+     "ISAE-SUPAERO",
+     "TBS Education"
+    ],
+    "v": "The capital of Europe’s aerospace industry, with a large, young student population.",
+    "i": [
+     "Aerospace",
+     "Space",
+     "Engineering",
+     "Health"
+    ],
+    "tiles": [
+     [
+      "~€560",
+      "a month – average studio rent, Toulouse (LocService, 2026)"
+     ],
+     [
+      "€633",
+      "a month – average student housing budget in the region (LocService, 2026)"
+     ]
+    ],
+    "dl": [
+     "Studio rents up 7% in a year (LocService, 2026)"
+    ],
+    "img": "",
+    "alt": "Toulouse",
+    "cr": ""
+   },
+   {
+    "k": "lille",
+    "n": "Lille",
+    "s": "Hauts-de-France",
+    "u": [
+     "Université de Lille",
+     "Centrale Lille",
+     "EDHEC",
+     "IÉSEG"
+    ],
+    "v": "A lively northern student city close to Paris, Brussels and London by train.",
+    "i": [
+     "Retail",
+     "Logistics",
+     "Finance",
+     "Health"
+    ],
+    "tiles": [
+     [
+      "€548",
+      "a month – average studio rent, Lille (LocService, 2026)"
+     ],
+     [
+      "€620",
+      "a month – average student housing budget in the region (LocService, 2026)"
+     ]
+    ],
+    "dl": [
+     "Studio rents up 5.8% in a year (LocService, 2026)"
+    ],
+    "img": "",
+    "alt": "Lille",
+    "cr": ""
+   },
+   {
+    "k": "bordeaux",
+    "n": "Bordeaux",
+    "s": "Nouvelle-Aquitaine",
+    "u": [
+     "Université de Bordeaux",
+     "Bordeaux INP",
+     "KEDGE Business School"
+    ],
+    "v": "A handsome riverside city in wine country, near the Atlantic coast.",
+    "i": [
+     "Wine",
+     "Aerospace & defence",
+     "Tech",
+     "Tourism"
+    ],
+    "tiles": [
+     [
+      "€636",
+      "a month – average studio rent, Bordeaux (LocService, 2026)"
+     ],
+     [
+      "€644",
+      "a month – average student housing budget in the region (LocService, 2026)"
+     ]
+    ],
+    "dl": [
+     "Rental tension eased in most of the region’s cities (LocService, 2026)"
+    ],
+    "img": "",
+    "alt": "Bordeaux",
+    "cr": ""
+   },
+   {
+    "k": "nice",
+    "n": "Nice",
+    "s": "Côte d’Azur",
+    "u": [
+     "Université Côte d’Azur",
+     "EURECOM (Sophia Antipolis)",
+     "SKEMA (Sophia Antipolis)"
+    ],
+    "v": "A Mediterranean city next to the Sophia Antipolis technology park.",
+    "i": [
+     "Tech",
+     "Tourism",
+     "Health",
+     "Research"
+    ],
+    "tiles": [
+     [
+      "€736",
+      "a month – average studio rent, Nice (LocService, 2026)"
+     ],
+     [
+      "€735",
+      "a month – average student housing budget in the region (LocService, 2026)"
+     ]
+    ],
+    "dl": [
+     "Studio rents up about 9% in a year (LocService, 2026)"
+    ],
+    "img": "",
+    "alt": "Nice",
+    "cr": ""
+   }
+  ],
+  "chkKey": "sc-france-visa-checklist"
+ },
+ "jsonLd": [
+  {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Why should I study in France?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Public-university master’s cost non-EU students €3,950 a year, Indian master’s graduates can stay up to 24 months to find work, and four French institutions are in the QS 2027 top 100. Fees and the funds rule rose in 2026, so plan carefully – we help you weigh it honestly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does it cost to study in France?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Public universities charge non-EU students €2,902 (licence) or €3,950 (master’s) a year in 2026–27; the flagship programme at 23 leading business schools averaged €15,568 a year (L’Étudiant, 2026). For living costs, France asks you to show at least €891.80 a month, and studios in Paris average €923. Use our calculator for an estimate."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much money do I need to show for a student visa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "At least €891.80 a month for your stay – 47% of the gross minimum wage since 1 December 2026 – plus your tuition. The figure follows the minimum wage, so check it again before you apply."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is Études en France?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Campus France’s online procedure for most Indian applicants: you apply to programmes, pay the ₹20,000 fee once your file is validated and attend an academic interview before applying for your visa at VFS."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are programmes taught in English?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Many master’s and business-school programmes are taught in English. Most public-university bachelor’s are taught in French and usually ask for B2-level French."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which intakes do French institutions offer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "September is the main intake; some programmes, mostly at business schools, also start in January."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I work while studying in France?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, up to 964 hours a year (about 60% of full-time) without a work permit; compulsory internships do not count towards this limit. The minimum wage is €12.51 gross an hour from 1 December 2026."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long can I stay after graduating?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Graduates with a master’s-level diploma can get a job-search permit, usually for 1 year; for Indian master’s graduates it can run up to 24 months (12 + 12). With a job paying at least €39,582 a year, you can switch to a Talent permit."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the 5-year alumni visa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Indian master’s graduates who studied at least one semester in France can get a 5-year short-stay Schengen visa for visits of up to 90 days at a time."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Have tuition fees gone up?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. From 2026–27 a university can exempt at most 30% of the students who pay differentiated fees (25% in 2027–28), so most non-EU students now pay €2,902 or €3,950 a year."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is health insurance free for students?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Registering with French health insurance (Assurance Maladie) is free for students and covers part of your medical costs; a top-up mutuelle is optional."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the visa cost after I arrive?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You validate your VLS-TS online within 3 months of arrival and pay €100 (since 1 May 2026). Renewing a student permit later also costs €100."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How hard is it to find accommodation?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Studios average €583 a month in France and €923 in Paris, and a room in a flatshare averages €514 (LocService, 2026). Paris is the tightest market – start early and look at CROUS residences too."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are French degrees recognised in India?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "French institutions are well known internationally, but recognition for specific jobs or further study in India depends on the employer or body – check before you choose a programme."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get an education loan without collateral?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Often, yes. Several NBFCs and some banks offer unsecured loans for France, based on factors such as your institution, course, academic record and co-applicant’s income. Each lender sets its own limits, rates and terms – we help you compare them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Students Choice help after a loan rejection?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Our Beyond Rejection service reviews why a bank, NBFC or another consultant declined your application, strengthens your documents and co-applicant profile where possible, and explores other lenders. We cannot promise approval – the lender decides."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How can Students Choice help me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We guide you from programme shortlisting to Études en France, scholarships, education loans and visa preparation, starting with a free consultation. Institutions, lenders, Campus France and the consulate make the final decisions – we help you prepare well for each one."
+     }
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.studentschoice.in/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Study in France",
+     "item": "https://www.studentschoice.in/study-abroad/france"
+    }
+   ]
+  }
+ ]
+}

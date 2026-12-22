@@ -1,0 +1,560 @@
+{
+ "_about": "Study in Canada page – content from the hand-off package (facts checked 22 Dec 2026). Markup in src/components/study-abroad/country/markup/canada.ts.",
+ "meta": {
+  "title": "Study in Canada from India – Costs, Universities, Visa & Loans | Students Choice",
+  "description": "Study in Canada from India: costs in rupees, top universities, intakes, student visa steps, work rights, scholarships and education loans from 15+ lenders.",
+  "canonical": "https://www.studentschoice.in/study-abroad/canada"
+ },
+ "pageData": {
+  "slug": "canada",
+  "model": "std",
+  "calc": {
+   "cur": "CAD",
+   "sym": "CAD ",
+   "loc": "en-CA",
+   "curName": "Canadian dollar",
+   "fx": 63.86,
+   "fxNote": "Market rate, 19 Dec 2026",
+   "fxMin": 40,
+   "fxMax": 120,
+   "degs": [
+    {
+     "k": "ug",
+     "l": "Bachelor’s",
+     "yrs": "4",
+     "t": 42062,
+     "note": "Tuition uses the 2026/27 average for international undergraduates (CAD 42,062) – enter your programme’s fee for a sharper estimate."
+    },
+    {
+     "k": "ms",
+     "l": "Master’s",
+     "yrs": "2",
+     "t": 24693,
+     "note": "Tuition uses the 2026/27 average for international graduate students (CAD 24,693) – enter your programme’s fee for a sharper estimate."
+    },
+    {
+     "k": "dip",
+     "l": "Diploma",
+     "yrs": "2",
+     "t": 20500,
+     "note": "Tuition uses the mid-point of EduCanada’s CAD 16,000–25,000 range for college diplomas – enter your programme’s fee."
+    }
+   ],
+   "defDeg": "ms",
+   "defDur": "2",
+   "durs": [
+    "1",
+    "1.5",
+    "2",
+    "3",
+    "4"
+   ],
+   "areas": [
+    {
+     "k": "toronto",
+     "n": "Toronto",
+     "m": 2173,
+     "note": "Living costs start from IRCC’s CAD 23,448 minimum and add the gap between Toronto’s average rent (CMHC 2026) and the national average, for your half of a 2-bed."
+    },
+    {
+     "k": "vancouver",
+     "n": "Vancouver",
+     "m": 2365.5,
+     "note": "Living costs start from IRCC’s CAD 23,448 minimum and add the gap between Vancouver’s average rent (CMHC 2026) and the national average, for your half of a 2-bed."
+    },
+    {
+     "k": "montreal",
+     "n": "Montréal (Quebec)",
+     "m": 2051.4,
+     "note": "Living costs use Quebec’s CAD 24,617 minimum – Montréal rents are below the national average (CMHC 2026)."
+    },
+    {
+     "k": "ottawa",
+     "n": "Ottawa",
+     "m": 2176,
+     "note": "Living costs start from IRCC’s CAD 23,448 minimum and add the gap between Ottawa’s average rent (CMHC 2026) and the national average, for your half of a 2-bed."
+    },
+    {
+     "k": "calgary",
+     "n": "Calgary",
+     "m": 2112.5,
+     "note": "Living costs start from IRCC’s CAD 23,448 minimum and add the gap between Calgary’s average rent (CMHC 2026) and the national average, for your half of a 2-bed."
+    },
+    {
+     "k": "edmonton",
+     "n": "Edmonton",
+     "m": 1976.5,
+     "note": "Living costs start from IRCC’s CAD 23,448 minimum and add the gap between Edmonton’s average rent (CMHC 2026) and the national average, for your half of a 2-bed."
+    },
+    {
+     "k": "waterloo",
+     "n": "Waterloo region",
+     "m": 2087,
+     "note": "Living costs start from IRCC’s CAD 23,448 minimum and add the gap between Kitchener–Cambridge–Waterloo rents (CMHC 2026) and the national average, for your half of a 2-bed."
+    },
+    {
+     "k": "halifax",
+     "n": "Halifax",
+     "m": 2119,
+     "note": "Living costs start from IRCC’s CAD 23,448 minimum and add the gap between Halifax’s average rent (CMHC 2026) and the national average, for your half of a 2-bed."
+    },
+    {
+     "k": "other",
+     "n": "Not sure yet – IRCC minimum (outside Quebec)",
+     "m": 1954,
+     "note": "Living costs use IRCC’s minimum of CAD 23,448 a year for one person outside Quebec."
+    }
+   ],
+   "defArea": "other",
+   "months": 12,
+   "after": "Health insurance, books and flights are not included.",
+   "once": [
+    {
+     "l": "Study permit fee",
+     "v": 150
+    },
+    {
+     "l": "Biometrics",
+     "v": 85
+    }
+   ],
+   "onceLabel": "Study permit + biometrics, paid once",
+   "ownMin": 2000,
+   "ownMax": 150000,
+   "ownEg": "30000",
+   "tuitionLabel": "Tuition fees",
+   "livingLabel": "Living costs"
+  },
+  "unotes": {
+   "all": "Research universities that Indian students often shortlist. Ranks are world ranks.",
+   "top": "Canadian universities in the QS World University Rankings 2027 top 100.",
+   "ontario": "Ontario universities – Ontario has the highest average international tuition (CAD 50,088 for undergraduates in 2026/27).",
+   "eng": "",
+   "cs": "",
+   "business": ""
+  },
+  "cities": [
+   {
+    "k": "toronto",
+    "n": "Toronto",
+    "s": "Ontario",
+    "u": [
+     "University of Toronto",
+     "Toronto Metropolitan University",
+     "York University"
+    ],
+    "v": "Canada’s largest city and job market, with a big Indian community and good transit.",
+    "i": [
+     "Finance",
+     "Tech",
+     "Media",
+     "Healthcare"
+    ],
+    "tiles": [
+     [
+      "CAD 2,034",
+      "a month – average 2-bedroom rent, Greater Toronto (CMHC 2026)"
+     ],
+     [
+      "CAD 1,017",
+      "a month – your half of a 2-bed"
+     ]
+    ],
+    "dl": [
+     "3.5% of rental apartments vacant"
+    ],
+    "img": "",
+    "alt": "Toronto skyline",
+    "cr": ""
+   },
+   {
+    "k": "vancouver",
+    "n": "Vancouver",
+    "s": "British Columbia",
+    "u": [
+     "University of British Columbia",
+     "Simon Fraser University"
+    ],
+    "v": "Mild, rainy coastal city between mountains and sea – Canada’s most expensive rents.",
+    "i": [
+     "Tech",
+     "Film & games",
+     "Trade",
+     "Tourism"
+    ],
+    "tiles": [
+     [
+      "CAD 2,419",
+      "a month – average 2-bedroom rent (CMHC 2026)"
+     ],
+     [
+      "CAD 1,210",
+      "a month – your half of a 2-bed"
+     ]
+    ],
+    "dl": [
+     "3.6% of rental apartments vacant"
+    ],
+    "img": "",
+    "alt": "Vancouver skyline",
+    "cr": ""
+   },
+   {
+    "k": "montreal",
+    "n": "Montréal",
+    "s": "Quebec",
+    "u": [
+     "McGill University",
+     "Université de Montréal",
+     "Concordia University"
+    ],
+    "v": "Lively, bilingual student city with lower rents; French helps for jobs, and Quebec needs a CAQ.",
+    "i": [
+     "AI research",
+     "Aerospace",
+     "Gaming",
+     "Life sciences"
+    ],
+    "tiles": [
+     [
+      "CAD 1,391",
+      "a month – average 2-bedroom rent (CMHC 2026)"
+     ],
+     [
+      "CAD 696",
+      "a month – your half of a 2-bed"
+     ]
+    ],
+    "dl": [
+     "5.0% of rental apartments vacant"
+    ],
+    "img": "",
+    "alt": "Montréal skyline",
+    "cr": ""
+   },
+   {
+    "k": "ottawa",
+    "n": "Ottawa",
+    "s": "Ontario – capital city",
+    "u": [
+     "University of Ottawa",
+     "Carleton University"
+    ],
+    "v": "The national capital – calm, green and bilingual, with many government and tech jobs.",
+    "i": [
+     "Government",
+     "Tech",
+     "Research",
+     "Telecom"
+    ],
+    "tiles": [
+     [
+      "CAD 2,040",
+      "a month – average 2-bedroom rent (CMHC 2026)"
+     ],
+     [
+      "CAD 1,020",
+      "a month – your half of a 2-bed"
+     ]
+    ],
+    "dl": [
+     "3.8% of rental apartments vacant"
+    ],
+    "img": "",
+    "alt": "Parliament Hill, Ottawa",
+    "cr": ""
+   },
+   {
+    "k": "calgary",
+    "n": "Calgary",
+    "s": "Alberta",
+    "u": [
+     "University of Calgary",
+     "Mount Royal University"
+    ],
+    "v": "Sunny prairie city near the Rockies; Alberta has no provincial sales tax.",
+    "i": [
+     "Energy",
+     "Finance",
+     "Tech",
+     "Logistics"
+    ],
+    "tiles": [
+     [
+      "CAD 1,913",
+      "a month – average 2-bedroom rent (CMHC 2026)"
+     ],
+     [
+      "CAD 957",
+      "a month – your half of a 2-bed"
+     ]
+    ],
+    "dl": [
+     "6.6% of rental apartments vacant – the most choice"
+    ],
+    "img": "",
+    "alt": "Calgary skyline",
+    "cr": ""
+   },
+   {
+    "k": "edmonton",
+    "n": "Edmonton",
+    "s": "Alberta – capital city",
+    "u": [
+     "University of Alberta",
+     "MacEwan University"
+    ],
+    "v": "Affordable capital with long, cold winters and a strong AI research scene.",
+    "i": [
+     "Energy",
+     "AI research",
+     "Healthcare",
+     "Government"
+    ],
+    "tiles": [
+     [
+      "CAD 1,641",
+      "a month – average 2-bedroom rent (CMHC 2026)"
+     ],
+     [
+      "CAD 821",
+      "a month – your half of a 2-bed"
+     ]
+    ],
+    "dl": [
+     "5.1% of rental apartments vacant"
+    ],
+    "img": "",
+    "alt": "Edmonton skyline",
+    "cr": ""
+   },
+   {
+    "k": "waterloo",
+    "n": "Waterloo region",
+    "s": "Ontario",
+    "u": [
+     "University of Waterloo",
+     "Wilfrid Laurier University"
+    ],
+    "v": "A tech hub about an hour from Toronto, built around co-op education.",
+    "i": [
+     "Tech",
+     "Startups",
+     "Insurance",
+     "Manufacturing"
+    ],
+    "tiles": [
+     [
+      "CAD 1,862",
+      "a month – average 2-bedroom rent, Kitchener–Cambridge–Waterloo (CMHC 2026)"
+     ],
+     [
+      "CAD 931",
+      "a month – your half of a 2-bed"
+     ]
+    ],
+    "dl": [
+     "4.6% of rental apartments vacant"
+    ],
+    "img": "",
+    "alt": "Kitchener–Waterloo",
+    "cr": ""
+   },
+   {
+    "k": "halifax",
+    "n": "Halifax",
+    "s": "Nova Scotia",
+    "u": [
+     "Dalhousie University",
+     "Saint Mary’s University"
+    ],
+    "v": "A friendly Atlantic port city with a large student population.",
+    "i": [
+     "Ocean tech",
+     "Defence",
+     "Healthcare",
+     "Tourism"
+    ],
+    "tiles": [
+     [
+      "CAD 1,926",
+      "a month – average 2-bedroom rent (CMHC 2026)"
+     ],
+     [
+      "CAD 963",
+      "a month – your half of a 2-bed"
+     ]
+    ],
+    "dl": [
+     "2.5% of rental apartments vacant – a tight market"
+    ],
+    "img": "",
+    "alt": "Halifax waterfront",
+    "cr": ""
+   }
+  ],
+  "chkKey": "sc-canada-visa-checklist"
+ },
+ "jsonLd": [
+  {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Why should I study in Canada?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Canada offers co-op degrees, a post-graduation work permit of up to 3 years and routes to permanent residence, plus highly ranked universities such as McGill, U of T and UBC. Study permits are capped and approvals for Indian applicants have fallen, so a strong, genuine application matters – we help you weigh it honestly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does it cost to study in Canada?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For 2026/27, international undergraduates pay CAD 42,062 a year on average and graduate students CAD 24,693 (Statistics Canada). You must also show at least CAD 23,448 a year for living costs outside Quebec. Use our calculator for an estimate."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much money do I need to show for a study permit?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Your first-year tuition, travel costs and at least CAD 23,448 for living (one person, outside Quebec, for applications from 1 September 2026). Quebec requires CAD 24,617. More is needed if family members come with you."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a PAL and do I need one?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A provincial or territorial attestation letter confirms you have a place under the province’s share of the cap. Most bachelor’s, college and diploma students need one. Master’s and doctoral students at public institutions do not, from 1 January 2026."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is GIC mandatory?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Since the Student Direct Stream ended, a Guaranteed Investment Certificate is one way to show funds, not a requirement. Bank statements, education-loan letters and scholarship letters can also count."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which intakes do Canadian institutions offer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "September (Fall) is the main intake, January (Winter) is common, and May (Summer) is limited. Deadlines vary by programme."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need IELTS for Canada?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most institutions ask for an English test such as IELTS Academic, TOEFL, PTE, CAEL or Duolingo. Later, the PGWP needs a general test such as IELTS General Training, CELPIP or PTE Core."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I work while studying in Canada?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, if you meet the conditions: up to 24 hours a week off campus during term, full-time in scheduled breaks, and on campus without a weekly limit."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long is the PGWP?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Up to 3 years. Master’s graduates of programmes of at least 8 months get 3 years; other graduates usually get a permit matching their programme length, up to 3 years."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does my field of study matter for the PGWP?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not for university bachelor’s, master’s or doctoral degrees. College and other non-degree programmes must be in an eligible field of study – IRCC froze that list for 2026."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can my spouse work in Canada?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only spouses of master’s, doctoral and some professional-degree students can get an open work permit."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long does a study permit take from India?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "IRCC’s estimate was about 7 weeks in November 2026. It changes weekly, so apply as early as you can."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it harder to get a Canadian study permit now?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Canada caps study permits – 150,000 new students in 2027 – and about a quarter of new applications from India were approved in 2025. University applicants did better than college applicants."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get permanent residence after studying?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Many graduates apply through Express Entry or a provincial program after gaining skilled work experience in Canada. Selection depends on scores and draws, so it is never guaranteed."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I get an education loan without collateral?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Often, yes. Several NBFCs and some banks offer unsecured loans for Canada, based on factors such as your institution, course, academic record and co-applicant’s income. Each lender sets its own limits, rates and terms – we help you compare them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Students Choice help after a loan rejection?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Our Beyond Rejection service reviews why a bank, NBFC or another consultant declined your application, strengthens your documents and co-applicant profile where possible, and explores other lenders. We cannot promise approval – the lender decides."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How can Students Choice help me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We guide you from programme and institution shortlisting to applications, scholarships, education loans and study permit preparation, starting with a free consultation. Institutions, lenders and IRCC make the final decisions – we help you prepare well for each one."
+     }
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.studentschoice.in/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Study in Canada",
+     "item": "https://www.studentschoice.in/study-abroad/canada"
+    }
+   ]
+  }
+ ]
+}

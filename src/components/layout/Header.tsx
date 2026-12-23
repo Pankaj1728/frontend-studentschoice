@@ -1,22 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
-import dynamic from 'next/dynamic';
+import { usePathname } from 'next/navigation';
+import { useRef, useState } from 'react';
 import { Burger, Drawer, Stack } from '@mantine/core';
 import { useDisclosure, useWindowScroll } from '@mantine/hooks';
 import { IconArrowRight } from '@tabler/icons-react';
 import { useLeadForm } from '@/components/lead/LeadModal';
-
-const WorldMapDropdown = dynamic(
-  () => import('./WorldMapDropdown').then((m) => m.WorldMapDropdown),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="mx-4 mb-3 rounded-xl bg-[#1a0a4a] animate-pulse" style={{ height: '215px' }} />
-    ),
-  }
-);
+import { openCallbackPopup } from '@/components/callback/open';
+import './study-abroad-menu.css';
 
 /* ─── Icon helpers ───────────────────────────────────────────── */
 const ChevronDown = ({ open }: { open?: boolean }) => (
@@ -36,10 +28,11 @@ const ChevronDown = ({ open }: { open?: boolean }) => (
   </svg>
 );
 
-/* ─── Study Abroad mega-menu data (mobile only) ──────────────── */
+/* ─── Study Abroad menu data (desktop dropdown + phone drawer) ─── */
 const studyAbroadGroups = [
   {
-    heading: '🌎 Popular Destinations',
+    id: 'popular',
+    heading: 'Popular destinations',
     items: [
       { label: 'USA',       href: '/study-abroad/usa',         flag: 'us' },
       { label: 'UK',        href: '/study-abroad/uk',          flag: 'gb' },
@@ -48,7 +41,8 @@ const studyAbroadGroups = [
     ],
   },
   {
-    heading: '🏰 Europe',
+    id: 'europe',
+    heading: 'Europe',
     items: [
       { label: 'Germany',     href: '/study-abroad/germany',     flag: 'de' },
       { label: 'France',      href: '/study-abroad/france',      flag: 'fr' },
@@ -59,76 +53,95 @@ const studyAbroadGroups = [
     ],
   },
   {
-    heading: '🌏 Asia & Others',
+    id: 'asia',
+    heading: 'Asia & others',
     items: [
       { label: 'Singapore',   href: '/study-abroad/singapore',   flag: 'sg' },
       { label: 'UAE',         href: '/study-abroad/uae',         flag: 'ae' },
       { label: 'New Zealand', href: '/study-abroad/new-zealand', flag: 'nz' },
+      { label: 'India',       href: '/study-abroad/india',       flag: 'in' },
     ],
   },
 ];
 
-/* ─── Study Abroad Mega-menu (Desktop) ───────────────────────── */
+const ArrowIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+  </svg>
+);
+
+/** "Free counselling": opens the site's call-back popup; /contact-us is only the no-JS fallback. */
+function counselling(e: React.MouseEvent, before?: () => void) {
+  e.preventDefault();
+  before?.();
+  openCallbackPopup({ need: 'abroad' });
+}
+
+/* ─── Study Abroad dropdown (Desktop) ────────────────────────── */
 function StudyAbroadMega() {
   const [open, setOpen] = useState(false);
-  const closeTimer = useState<ReturnType<typeof setTimeout> | null>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
 
   const handleMouseEnter = () => {
-    if (closeTimer[0]) clearTimeout(closeTimer[0]);
+    if (closeTimer.current) clearTimeout(closeTimer.current);
     setOpen(true);
   };
 
   const handleMouseLeave = () => {
-    const timer = setTimeout(() => setOpen(false), 300);
-    closeTimer[1](timer);
+    closeTimer.current = setTimeout(() => setOpen(false), 300);
   };
 
   return (
     <div
-      className="relative"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false); }}
+      onKeyDown={(e) => { if (e.key === 'Escape' && open) { setOpen(false); btnRef.current?.focus(); } }}
     >
       <button
-        className="flex items-center whitespace-nowrap text-black font-sans font-medium text-[15px] transition-colors hover:text-[#6E00E0] focus:outline-none"
+        ref={btnRef}
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className="flex items-center whitespace-nowrap text-black font-sans font-medium text-[15px] transition-colors hover:text-[#6E00E0] focus:outline-none focus-visible:text-[#6E00E0]"
         aria-expanded={open}
+        aria-controls="study-abroad-menu"
       >
         Study Abroad
         <ChevronDown open={open} />
       </button>
 
-      {/* Mega panel */}
-      <div
-        className={`absolute top-[calc(100%+12px)] left-1/2 -translate-x-1/2 w-[880px] bg-white rounded-2xl shadow-[0_24px_70px_rgba(110,0,224,0.18)] border border-[#ede8f7] overflow-hidden transition-all duration-200 origin-top z-50 ${
-          open
-            ? 'opacity-100 scale-100 pointer-events-auto translate-y-0'
-            : 'opacity-0 scale-95 pointer-events-none -translate-y-2'
-        }`}
-      >
-        {/* Purple top bar */}
-        <div className="h-1 w-full bg-gradient-to-r from-[#6E00E0] to-[#b36af5]" />
-
-        {/* Header banner */}
-        <div className="px-6 py-3 bg-gradient-to-r from-[#f9f5ff] to-[#fdf8ff] border-b border-[#ede8f7]">
-          <p className="text-[13px] font-semibold text-[#6E00E0] uppercase tracking-widest">
-            🌍 Explore Study Destinations
-          </p>
+      {/* Dropdown panel – flag + country name, no animation. Centred under the header bar
+          (its positioned parent), so it stays on screen from 1024 px up. */}
+      <div className="sa-menu absolute top-[calc(100%+12px)] left-1/2 -translate-x-1/2 z-50" id="study-abroad-menu" hidden={!open}>
+        <div className="sa-body">
+          <p className="sa-title">Explore study destinations</p>
+          <div className="sa-cols">
+            {studyAbroadGroups.map((g) => (
+              <div key={g.id} className="sa-group" role="group" aria-labelledby={`sa-d-${g.id}`}>
+                <p className="sa-group-title" id={`sa-d-${g.id}`}>{g.heading}</p>
+                {g.items.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="sa-link"
+                    aria-current={pathname === item.href ? 'page' : undefined}
+                    onClick={() => setOpen(false)}
+                  >
+                    <span className="sa-flag"><img src={`/img/flags/${item.flag}.svg`} alt="" width={36} height={27} /></span>
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
-
-        {/* World map + country lists */}
-        <WorldMapDropdown />
-
-        {/* Footer CTA */}
-        <div className="px-6 py-3 bg-gradient-to-r from-[#6E00E0] to-[#a855f7] flex items-center justify-between">
-          <span className="text-white text-[13px] font-medium">
-            💡 Not sure where to study? We&apos;ll help you decide!
-          </span>
-          <Link
-            href="/contact-us?type=counseling"
-            className="text-[12px] font-bold bg-white text-[#6E00E0] px-4 py-1.5 rounded-full hover:bg-[#f4eeff] transition-colors"
-          >
-            Free Counseling →
-          </Link>
+        <div className="sa-foot">
+          <span><b>Not sure where to study?</b> We’ll help you decide.</span>
+          <a className="sa-btn" href="/contact-us" data-open="callback" onClick={(e) => counselling(e, () => setOpen(false))}>
+            Free counselling <ArrowIcon />
+          </a>
         </div>
       </div>
     </div>
@@ -153,7 +166,7 @@ function MobileAccordion({
         {label}
         <ChevronDown open={open} />
       </button>
-      {open && <div className="mt-1 ml-2">{children}</div>}
+      {open && <div className="mt-1">{children}</div>}
     </div>
   );
 }
@@ -164,11 +177,12 @@ export function Header() {
   const [scroll] = useWindowScroll();
   const scrolled = (scroll.y ?? 0) > 8;
   const { open: openLead } = useLeadForm();
+  const pathname = usePathname();
 
   return (
     <header className="sticky top-0 z-50 w-full pt-3 px-3 sm:px-4 lg:px-5">
       <div
-        className={`max-w-[1480px] mx-auto rounded-2xl border border-gray-100 border-t-[3px] border-t-[#6E00E0] px-4 sm:px-6 lg:px-8 transition-all duration-300 ${
+        className={`relative max-w-[1480px] mx-auto rounded-2xl border border-gray-100 border-t-[3px] border-t-[#6E00E0] px-4 sm:px-6 lg:px-8 transition-all duration-300 ${
           scrolled
             ? 'bg-white/90 backdrop-blur-md shadow-[0_12px_40px_rgba(110,0,224,0.14)]'
             : 'bg-white shadow-[0_6px_24px_rgba(110,0,224,0.08)]'
@@ -255,30 +269,30 @@ export function Header() {
         <Stack gap="xs" mt="md">
           {/* Study Abroad accordion */}
           <MobileAccordion label="Study Abroad">
-            {studyAbroadGroups.map((group) => (
-              <div key={group.heading} className="mb-3">
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider px-2 mb-1">
-                  {group.heading}
-                </p>
-                {group.items.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={close}
-                    className="flex items-center gap-2 px-3 py-2 rounded-xl text-[14px] font-medium text-gray-700 hover:bg-[#f4eeff] hover:text-[#6E00E0] transition-colors"
-                  >
-                    <img
-                      src={`https://flagcdn.com/20x15/${item.flag}.png`}
-                      width={20}
-                      height={15}
-                      alt={item.label}
-                      className="rounded-[2px] flex-shrink-0"
-                    />
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-            ))}
+            <div className="sa-m">
+              {studyAbroadGroups.map((g) => (
+                <div key={g.id}>
+                  <p className="sa-m-title" id={`sa-m-${g.id}`}>{g.heading}</p>
+                  <div className="sa-m-grid" role="group" aria-labelledby={`sa-m-${g.id}`}>
+                    {g.items.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={close}
+                        className="sa-m-link"
+                        aria-current={pathname === item.href ? 'page' : undefined}
+                      >
+                        <span className="sa-flag"><img src={`/img/flags/${item.flag}.svg`} alt="" width={32} height={24} /></span>
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              <a className="sa-btn sa-m-btn" href="/contact-us" data-open="callback" onClick={(e) => counselling(e, close)}>
+                Free counselling <ArrowIcon />
+              </a>
+            </div>
           </MobileAccordion>
 
           <Link

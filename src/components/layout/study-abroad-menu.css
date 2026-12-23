@@ -1,0 +1,31 @@
+/* Students Choice – Study Abroad menu (desktop dropdown + phone drawer). Font: Outfit, already used on the site.
+   From the approved hand-off "Study Abroad menu – simple version". No animation. */
+.sa-menu{width:800px;max-width:calc(100vw - 32px);box-sizing:border-box;background:#fff;border:1px solid #ece6f7;border-radius:20px;box-shadow:0 24px 60px rgba(42,12,94,.16);overflow:hidden;font-family:Outfit,"Segoe UI",system-ui,sans-serif;color:#1d1530}
+.sa-body{padding:22px 24px 18px}
+.sa-title{margin:0 0 14px 12px;font-size:18px;font-weight:700;color:#2a0c5e}
+.sa-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sa-group{display:flex;flex-direction:column;gap:2px}
+.sa-group-title{margin:0 0 6px 12px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6b6480}
+.sa-link{display:flex;align-items:center;gap:14px;height:50px;padding:0 12px;border-radius:10px;font-size:17px;font-weight:500;color:#1d1530;text-decoration:none}
+.sa-link:hover,.sa-link[aria-current="page"]{background:#f3ecff;color:#6e00e0}
+.sa-link:focus-visible,.sa-m-link:focus-visible,.sa-btn:focus-visible{outline:2px solid #6e00e0;outline-offset:2px}
+.sa-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px 14px 36px;background:#faf6ff;border-top:1px solid #ece6f7;font-size:15px;color:#3e3851}
+.sa-foot b{color:#1d1530;font-weight:600}
+.sa-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;height:42px;padding:0 18px;border-radius:999px;background:#6e00e0;color:#fff;font-size:15px;font-weight:600;text-decoration:none}
+.sa-btn:hover{background:#5200b0;color:#fff}
+
+/* flags: 4:3 vector flags with a light gloss and edge, so they look like real printed flags */
+.sa-flag{position:relative;display:inline-block;width:36px;height:27px;flex:none;border-radius:4px;overflow:hidden;box-shadow:0 1px 3px rgba(29,21,48,.22)}
+.sa-flag img{display:block;width:100%;height:100%;object-fit:cover}
+.sa-flag::after{content:"";position:absolute;inset:0;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);background:linear-gradient(135deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 45%,rgba(0,0,0,.05) 100%)}
+
+/* phone: inside the drawer's "Study Abroad" section */
+.sa-m{font-family:Outfit,"Segoe UI",system-ui,sans-serif;color:#1d1530}
+.sa-m-title{margin:16px 4px 8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6b6480}
+.sa-m-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sa-m-link{display:flex;align-items:center;gap:12px;height:54px;padding:0 12px;box-sizing:border-box;border:1px solid #ece6f7;border-radius:12px;background:#fff;font-size:16px;font-weight:500;line-height:1.2;color:#1d1530;text-decoration:none}
+.sa-m-link:hover,.sa-m-link[aria-current="page"]{background:#f3ecff;color:#6e00e0}
+.sa-m .sa-flag{width:32px;height:24px}
+.sa-m-btn{display:flex;width:100%;height:50px;margin-top:16px;font-size:16px}
+@media (max-width:400px){.sa-m-link{gap:10px;padding:0 10px}} /* keeps "New Zealand" on one line on 360 px phones */
+@media (max-width:359px){.sa-m-link{gap:8px;padding:0 8px;font-size:14px}.sa-m .sa-flag{width:28px;height:21px}} /* and on 320 px phones */

@@ -1,0 +1,62 @@
+/* Students Choice – "Student video reviews" section (home page).
+   All classes start with "vr-" so nothing clashes. Spacing follows the home page (px-6 sm:px-10 lg:px-16, compact rhythm). */
+.vr{background:#faf6ff;padding:40px 24px 44px;font-family:var(--font-outfit),Outfit,"Segoe UI",system-ui,sans-serif;color:#1d1530}
+.vr *,.vr *::before,.vr *::after{box-sizing:border-box}
+.vr-in{max-width:80rem;margin:0 auto}
+.vr-head{display:flex;flex-direction:column;align-items:center;gap:14px;margin:0 0 24px;text-align:center}
+.vr-eyebrow{margin:0 0 6px;font-size:15px;font-weight:600;color:#6e00e0}
+.vr-title{margin:0 0 10px;font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.01em;color:#6e00e0}
+.vr-intro{margin:0 auto;max-width:640px;font-size:17px;line-height:1.55;color:#4b5563;font-weight:500}
+.vr-hint-touch{display:none}
+.vr-arrows{display:none;gap:10px}
+.vr-arrow{width:44px;height:44px;border-radius:50%;border:1px solid #d6c8f3;background:#fff;color:#6e00e0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.vr-arrow:hover{background:#f3ecff}
+.vr-arrow:disabled{opacity:.4;cursor:default;background:#fff}
+
+/* the row of videos: swipe on phones, arrows on desktop */
+.vr-rail{display:grid;grid-auto-flow:column;grid-auto-columns:72%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;margin:0 -2px;scrollbar-width:none;overscroll-behavior-x:contain}
+.vr-rail::-webkit-scrollbar{display:none}
+
+/* one video card (a button, so keyboard and screen readers can use it) */
+.vr-card{position:relative;display:block;width:100%;aspect-ratio:9/16;margin:0;padding:0;border:0;border-radius:20px;overflow:hidden;background:#2a0c5e;color:#fff;font:inherit;text-align:left;cursor:pointer;scroll-snap-align:start;box-shadow:0 14px 34px rgba(42,12,94,.16);-webkit-tap-highlight-color:transparent}
+.vr-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#2a0c5e}
+.vr-shade{position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(180deg,rgba(29,21,48,0) 0%,rgba(29,21,48,.88) 100%);pointer-events:none}
+.vr-meta{position:absolute;left:16px;right:16px;bottom:18px;pointer-events:none}
+.vr-name{display:block;font-size:17px;font-weight:600;line-height:1.25}
+.vr-detail{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:14px;line-height:1.3;color:rgba(255,255,255,.88)}
+.vr-detail img{width:20px;height:15px;flex:none;border-radius:3px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+.vr-time{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:999px;background:rgba(29,21,48,.6);font-size:13px;font-weight:600;line-height:1.3;pointer-events:none}
+.vr-sound{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:rgba(29,21,48,.6);display:none;align-items:center;justify-content:center;pointer-events:none}
+.vr-sound .vr-on{display:none}
+.vr-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.95);color:#6e00e0;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(29,21,48,.3);pointer-events:none;transition:opacity .2s,transform .2s}
+.vr-bar{position:absolute;left:0;bottom:0;width:100%;height:4px;background:#ffd66b;transform-origin:left center;transform:scaleX(var(--p,0));transition:transform .25s linear;pointer-events:none}
+
+/* states, set by the script: idle | preview (muted, mouse over) | playing (with sound) | paused */
+.vr-card[data-state="preview"] .vr-play,.vr-card[data-state="playing"] .vr-play{opacity:0;transform:scale(.85)}
+.vr-card[data-state="preview"] .vr-sound,.vr-card[data-state="playing"] .vr-sound{display:flex}
+.vr-card[data-state="playing"] .vr-sound .vr-on{display:block}
+.vr-card[data-state="playing"] .vr-sound .vr-off{display:none}
+@media (hover:hover){.vr-card:hover .vr-play{transform:scale(1.06)}}
+
+.vr-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;margin-top:16px;padding:16px 20px;border:1px solid #ece6f7;border-radius:16px;background:#fff}
+.vr-foot p{margin:0;font-size:16px;line-height:1.45;color:#3e3851}
+.vr-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:0;border-radius:999px;background:#6e00e0;color:#fff;font:inherit;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer}
+.vr-cta:hover{background:#5200b0;color:#fff}
+.vr-arrow:focus-visible,.vr-card:focus-visible,.vr-cta:focus-visible{outline:3px solid #6e00e0;outline-offset:3px}
+
+@media (hover:none),(pointer:coarse){.vr-hint-mouse{display:none}.vr-hint-touch{display:inline}}
+@media (min-width:640px){
+  .vr{padding:40px 40px 44px}
+  .vr-arrows{display:flex}
+  .vr-rail{grid-auto-columns:calc((100% - 2 * 20px) / 2.6);gap:20px}
+}
+@media (min-width:768px){
+  .vr-title{font-size:40px}
+  .vr-intro{font-size:20px}
+}
+@media (min-width:1024px){
+  .vr{padding:40px 64px 48px}
+  .vr-rail{grid-auto-columns:calc((100% - 3 * 24px) / 4);gap:24px}
+}
+@media (min-width:1280px){.vr-rail{grid-auto-columns:calc((100% - 4 * 24px) / 5)}}
+@media (prefers-reduced-motion:reduce){.vr-play,.vr-bar{transition:none}.vr-card:hover .vr-play{transform:none}}

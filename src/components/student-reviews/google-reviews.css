@@ -1,4 +1,4 @@
-/* Students Choice: "What Students Say About Us!", the review wall. */
+/* Students Choice: "What Students Say About Us!", Google reviews in a purple box (two lanes, or the wall). */
 
 .gr {
   --gr-violet: #6e00e0;
@@ -36,13 +36,32 @@
 
 .gr-box {
   --gr-pad: 48px;
-  display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 28px; align-items: start;
-  padding: var(--gr-pad); border-radius: 40px;
+  border-radius: 40px;
   background: linear-gradient(135deg, #9b35f6 0%, #7a10e8 48%, #6000d4 100%);
   box-shadow: 0 40px 80px -40px rgba(110, 0, 224, 0.55);
 }
-.gr-box.is-solo { grid-template-columns: minmax(0, 1fr); max-width: 820px; margin: 0 auto; }
 .gr-box.is-solo .gr-wall { display: none; }
+
+/* the wall: rating card on the left, two columns beside it */
+.gr-box--wall { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 28px; align-items: start; padding: var(--gr-pad); }
+.gr-box--wall.is-solo { grid-template-columns: minmax(0, 1fr); max-width: 820px; margin: 0 auto; }
+
+/* two lanes: a rating bar on top, the lanes run to the box's edges */
+.gr-box--lanes { --gr-side: 40px; padding: 40px 0 30px; }
+.gr-box--lanes .gr-summary {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "main foot acts";
+  align-items: center; gap: 12px 40px; margin: 0 var(--gr-side) 30px; padding: 26px 30px;
+}
+.gr-box--lanes .gr-sum-main { grid-area: main; }
+.gr-box--lanes .gr-sum-foot { grid-area: foot; }
+.gr-box--lanes .gr-actions { grid-area: acts; min-width: 250px; }
+.gr-box--lanes .gr-count-row { margin: 12px 0 0; justify-content: flex-start; gap: 14px; }
+.gr-box--lanes .gr-notice { margin: 0; }
+.gr-box--lanes .gr-skel { width: 260px; margin: 4px 0 0; }
+.gr-box--lanes .gr-lead { max-width: 46ch; margin: 0; }
+.gr-box--lanes .gr-wall-foot { padding: 0 var(--gr-side); margin-top: 22px; }
+.gr-box--lanes.is-solo { max-width: 980px; margin: 0 auto; padding-bottom: 40px; }
+.gr-box--lanes.is-solo .gr-summary { margin-bottom: 0; }
 
 /* ---------- rating card ---------- */
 
@@ -106,6 +125,30 @@
 .gr-wall.is-reading .gr-track,
 .gr-wall.is-off .gr-track { animation-play-state: paused; }
 @keyframes gr-drift { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+
+.gr-wall[data-mode="lanes"] .gr-cols {
+  display: flex; flex-direction: column; gap: var(--gr-gap); overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 4%, #000 96%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 4%, #000 96%, transparent 100%);
+}
+.gr-lane { min-width: 0; }
+.gr-wall[data-mode="lanes"] .gr-track {
+  flex-direction: row; align-items: stretch; width: max-content; padding-right: var(--gr-gap);
+  animation: gr-lane var(--dur, 80s) linear infinite; will-change: transform;
+}
+.gr-wall[data-mode="lanes"] .gr-lane:nth-child(2) .gr-track { animation-direction: reverse; }
+.gr-wall[data-mode="lanes"] .gr-card { flex: none; width: 420px; }
+.gr-wall[data-mode="lanes"] .gr-card-foot { margin-top: auto; }
+.gr-wall[data-mode="lanes"] .gr-card--ask { justify-content: center; }
+.gr-wall[data-mode="lanes"] .gr-cols:hover .gr-track,
+.gr-wall[data-mode="lanes"] .gr-cols:focus-within .gr-track,
+.gr-wall.is-paused[data-mode="lanes"] .gr-track,
+.gr-wall.is-reading[data-mode="lanes"] .gr-track,
+.gr-wall.is-off[data-mode="lanes"] .gr-track { animation-play-state: paused; }
+@keyframes gr-lane { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* standing still in the lanes layout: a grid of cards */
+.gr-box--lanes .gr-wall[data-mode="still"] .gr-cols { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); padding: 0 var(--gr-side); }
 
 /* phones: one row you can swipe */
 .gr-wall[data-mode="rail"] .gr-cols {
@@ -236,24 +279,39 @@
 /* ---------- smaller screens ---------- */
 
 @media (max-width: 1099px) {
-  .gr-box { --gr-pad: 32px; grid-template-columns: minmax(0, 1fr); gap: 22px; border-radius: 32px; }
-  .gr-summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 280px); gap: 6px 28px; align-items: center; }
-  .gr-summary .gr-count-row { margin-bottom: 0; justify-content: flex-start; gap: 14px; }
-  .gr-sum-foot { grid-column: 1 / -1; }
-  .gr-summary .gr-skel { margin-bottom: 0; }
-  .gr-lead { margin: 0; }
+  .gr-box { --gr-pad: 32px; border-radius: 32px; }
+  .gr-box--wall { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .gr-box--wall .gr-summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 280px); gap: 6px 28px; align-items: center; }
+  .gr-box--wall .gr-summary .gr-count-row { margin-bottom: 0; justify-content: flex-start; gap: 14px; }
+  .gr-box--wall .gr-sum-foot { grid-column: 1 / -1; }
+  .gr-box--wall .gr-summary .gr-skel { margin-bottom: 0; }
+  .gr-box--wall .gr-lead { margin: 0; }
   .gr-wall[data-mode="drift"] .gr-cols { height: 600px; }
+  .gr-box--lanes { --gr-side: 28px; padding: 32px 0 26px; }
+  .gr-box--lanes .gr-summary { grid-template-columns: minmax(0, 1fr) minmax(220px, 260px); grid-template-areas: "main acts" "foot foot"; gap: 14px 28px; margin-bottom: 24px; }
+  .gr-wall[data-mode="lanes"] .gr-card { width: 360px; }
 }
 @media (max-width: 699px) {
   .gr { padding: 56px 0 60px; }
   .gr-in { padding: 0 16px; }
   .gr-intro { margin-bottom: 28px; font-size: 15.5px; }
-  .gr-box { --gr-pad: 14px; gap: 14px; border-radius: 26px; }
-  .gr-summary { display: flex; padding: 22px 20px; }
-  .gr-summary .gr-count-row { margin: 12px 0 20px; justify-content: space-between; }
+  .gr-box { --gr-pad: 14px; border-radius: 26px; }
+  .gr-box--wall { gap: 14px; }
+  .gr-summary,
+  .gr-box--wall .gr-summary,
+  .gr-box--lanes .gr-summary { display: flex; padding: 22px 20px; }
+  .gr-summary .gr-count-row,
+  .gr-box--lanes .gr-count-row { margin: 12px 0 20px; justify-content: space-between; }
+  .gr-box--lanes { --gr-side: 0px; padding: 14px; }
+  .gr-box--lanes .gr-summary { align-items: stretch; margin: 0 0 14px; }
+  .gr-box--lanes .gr-notice { margin-top: 20px; }
+  .gr-box--lanes .gr-skel { width: auto; margin: 4px 0 24px; }
+  .gr-box--lanes .gr-lead { margin: 0 0 18px; }
+  .gr-box--lanes .gr-wall-foot { margin-top: 14px; }
   .gr-lead { margin: 0 0 18px; font-size: 16px; }
   .gr-num { font-size: 54px; }
-  .gr-wall[data-mode="still"] .gr-cols { grid-template-columns: minmax(0, 1fr); }
+  .gr-wall[data-mode="still"] .gr-cols,
+  .gr-box--lanes .gr-wall[data-mode="still"] .gr-cols { grid-template-columns: minmax(0, 1fr); }
   .gr-wall[data-mode="still"] .gr-card--skel + .gr-card--skel { display: none; }
   .gr-card { padding: 22px 20px 20px; }
   .gr-text { font-size: 15px; }

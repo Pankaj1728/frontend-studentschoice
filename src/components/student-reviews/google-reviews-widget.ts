@@ -1,11 +1,13 @@
-/* Students Choice: "What Students Say About Us!", the review wall.
+/* Students Choice: "What Students Say About Us!", Google reviews in a purple box.
 
    - Asks /api/google-reviews (our own server route) for the reviews of the New Delhi office when the
      section comes near the screen, so new 4- and 5-star Google reviews appear on the website by themselves.
-   - Inside the purple box: a white card with Google's rating, review count and buttons, and next to it
-     two columns of review cards that drift slowly, one up and one down. Pointing at them, focusing a
-     card, an open review or the Pause button stops them; with "reduce motion" switched on they stand
-     still. On phones the cards sit in a row that moves on by itself and can be swiped.
+   - layout 'lanes' (default): a white bar with Google's rating, review count and buttons, and below it two
+     lanes of review cards that move slowly sideways, one left and one right.
+     layout 'wall': the rating card on the left and two columns of cards drifting up and down beside it.
+   - Pointing at the cards, focusing one, an open review or the Pause button stops them; with "reduce
+     motion" switched on they stand still. On phones the cards sit in one row that moves on by itself and
+     can be swiped.
    - Each card shows up to 8 lines of the review; "Read more" opens the rest. Lender logo, loan amount and
      days to disbursal show only where the team has added that student's real details.
 
@@ -44,13 +46,16 @@ export interface GoogleReviewsOptions {
   office?: string; // "New Delhi office"
   maxLines?: number; // lines of review text on a card before "Read more"
   intervalMs?: number; // phones: time each card stays before the row moves on
+  layout?: Layout; // 'lanes' (default) or 'wall'
 }
+
+export type Layout = 'lanes' | 'wall';
 
 type Item =
   | { kind: 'google'; r: PublicReview; extra?: LoanDetails }
   | { kind: 'story'; t: SiteTestimonial; i: number }
   | { kind: 'ask' };
-type Mode = 'drift' | 'still' | 'rail';
+type Mode = 'lanes' | 'drift' | 'still' | 'rail';
 interface Links { readAll: string | null; write: string | null }
 
 const DEFAULTS = {
@@ -59,9 +64,11 @@ const DEFAULTS = {
   office: 'New Delhi office',
   maxLines: 8,
   intervalMs: 5000,
+  layout: 'lanes' as Layout,
 };
-const STILL_MAX = 4; // cards shown when the wall stands still
-const SPEED = [14, 11]; // drift speed of the two columns, pixels a second
+const STILL_MAX = { lanes: 6, wall: 4 }; // cards shown when the cards stand still
+const SPEED = [14, 11]; // wall: speed of the two columns, pixels a second
+const LANE_SPEED = [24, 20]; // lanes: speed of the two lanes, pixels a second
 
 const ICON = {
   ext: '<svg class="gr-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8.5 8.5M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -223,8 +230,8 @@ export function renderGoogleReviewsShell(options: GoogleReviewsOptions = {}): st
   return `<div class="gr-in" style="--gr-lines:${Math.max(3, Math.round(o.maxLines))}">
 <h2 class="gr-title" id="gr-title">What <span>Students Say</span> About Us!</h2>
 <p class="gr-intro">${esc(intro)}</p>
-<div class="gr-box"><aside class="gr-summary" data-state="loading" aria-label="Our Google rating">${summaryLoading(links)}</aside>
-<div class="gr-wall" data-mode="still"><div class="gr-cols">${skeleton()}${skeleton()}</div>
+<div class="gr-box gr-box--${o.layout === 'wall' ? 'wall' : 'lanes'}"><aside class="gr-summary" data-state="loading" aria-label="Our Google rating">${summaryLoading(links)}</aside>
+<div class="gr-wall" data-mode="still"><div class="gr-cols">${skeleton()}${skeleton()}${o.layout === 'wall' ? '' : skeleton()}</div>
 <div class="gr-wall-foot"><div class="gr-railbar" aria-hidden="true" hidden><i></i></div><button type="button" class="gr-pause" aria-pressed="false" hidden>${ICON.pause}<span>Pause</span></button></div></div></div>
 </div>`;
 }
@@ -256,6 +263,8 @@ export function mountGoogleReviews(root: HTMLElement, options: GoogleReviewsOpti
   let items = new Map<string, Item>();
   let lastLinks: Links = { readAll: o.links?.readAll ?? null, write: o.links?.write ?? null };
   let mode: Mode | null = null;
+  const lanesLayout = o.layout !== 'wall';
+  let laneCover = Infinity; // lanes: widest screen the lanes can fill without a gap
   let tooFew = false; // the cards don't fill the wall, so it stands still
   let loaded = false;
   let starsIO: IntersectionObserver | null = null;
@@ -310,13 +319,57 @@ export function mountGoogleReviews(root: HTMLElement, options: GoogleReviewsOpti
   function wantedMode(): Mode {
     if (phone.matches) return 'rail';
     if (reduce.matches || tooFew || cardEls.length < 4) return 'still';
-    return 'drift';
+    return lanesLayout ? 'lanes' : 'drift';
+  }
+
+  // A card's stand-in for the endless loop: seen, but skipped by keyboards and screen readers.
+  function copyOf(card: Element): HTMLElement {
+    const copy = card.cloneNode(true) as HTMLElement;
+    copy.classList.add('is-copy');
+    copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('a, button').forEach((el) => el.setAttribute('tabindex', '-1'));
+    copy.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+    return copy;
+  }
+
+  // lanes: each lane holds its cards as often as needed to fill the screen, then all of that once more,
+  // so moving it by half its width loops without a jump
+  function buildLanes() {
+    const sets: HTMLElement[][] = [[], []];
+    cardEls.forEach((card, i) => sets[i % 2]?.push(card));
+    const tracks = sets.map((set) => {
+      const lane = document.createElement('div');
+      lane.className = 'gr-lane';
+      const track = document.createElement('div');
+      track.className = 'gr-track';
+      track.append(...set);
+      lane.appendChild(track);
+      colsEl!.appendChild(lane);
+      return track;
+    });
+    requestAnimationFrame(() => {
+      markLongText();
+      const view = colsEl!.clientWidth;
+      laneCover = Infinity;
+      tracks.forEach((track, k) => {
+        const set = sets[k] ?? [];
+        const unit = Math.max(1, track.scrollWidth);
+        const cardW = set[0]?.offsetWidth ?? 0;
+        const reps = Math.max(1, Math.ceil((view + cardW) / unit));
+        const copies: HTMLElement[] = [];
+        for (let r = 1; r < reps * 2; r++) set.forEach((card) => copies.push(copyOf(card)));
+        track.append(...copies);
+        track.style.setProperty('--dur', `${Math.round((unit * reps) / (LANE_SPEED[k] ?? 20))}s`);
+        laneCover = Math.min(laneCover, unit * reps - cardW);
+      });
+    });
   }
 
   function layout(force = false) {
     const next = wantedMode();
     if (!force && next === mode) return;
     mode = next;
+    laneCover = Infinity;
     wall!.dataset.mode = mode;
     colsEl!.replaceChildren();
     colsEl!.scrollLeft = 0;
@@ -332,8 +385,14 @@ export function mountGoogleReviews(root: HTMLElement, options: GoogleReviewsOpti
       });
       return;
     }
+    if (mode === 'lanes') return buildLanes();
+    if (mode === 'still' && lanesLayout) {
+      colsEl!.append(...cardEls.slice(0, STILL_MAX.lanes));
+      requestAnimationFrame(markLongText);
+      return;
+    }
 
-    const shown = mode === 'still' ? cardEls.slice(0, STILL_MAX) : cardEls;
+    const shown = mode === 'still' ? cardEls.slice(0, STILL_MAX.wall) : cardEls;
     const tracks = [0, 1].map(() => {
       const col = document.createElement('div');
       col.className = 'gr-col';
@@ -350,16 +409,7 @@ export function mountGoogleReviews(root: HTMLElement, options: GoogleReviewsOpti
     }
 
     // drift: each column holds its cards twice, so moving it by half its height loops without a jump
-    tracks.forEach((track) =>
-      Array.from(track.children).forEach((card) => {
-        const copy = card.cloneNode(true) as HTMLElement;
-        copy.classList.add('is-copy');
-        copy.setAttribute('aria-hidden', 'true');
-        copy.querySelectorAll('a, button').forEach((el) => el.setAttribute('tabindex', '-1'));
-        copy.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
-        track.appendChild(copy);
-      }),
-    );
+    tracks.forEach((track) => Array.from(track.children).forEach((card) => track.appendChild(copyOf(card))));
     requestAnimationFrame(() => {
       markLongText();
       const halves = tracks.map((t) => t.scrollHeight / 2);
@@ -570,6 +620,7 @@ ${stars(5)}<div class="gr-d-text">${paragraphs(t.text)}</div><footer class="gr-d
   const ro = new ResizeObserver(() => {
     cancelAnimationFrame(measure);
     measure = requestAnimationFrame(() => {
+      if (mode === 'lanes' && colsEl!.clientWidth > laneCover) return layout(true);
       markLongText();
       syncRailbar();
     });

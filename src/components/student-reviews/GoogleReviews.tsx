@@ -1,10 +1,11 @@
 'use client';
 
-/* "What Students Say About Us!": Google reviews of the New Delhi office on a slowly moving wall.
-   Usage: <GoogleReviews /> (it reads /api/google-reviews). */
+/* "What Students Say About Us!": Google reviews of the New Delhi office in two slowly moving lanes.
+   Usage: <GoogleReviews /> (it reads /api/google-reviews). <GoogleReviews layout="wall" /> shows the
+   rating card beside two columns that drift up and down instead. */
 
 import { useEffect, useMemo, useRef } from 'react';
-import { mountGoogleReviews, renderGoogleReviewsShell, type ReviewExtra, type SiteTestimonial } from './google-reviews-widget';
+import { mountGoogleReviews, renderGoogleReviewsShell, type Layout, type ReviewExtra, type SiteTestimonial } from './google-reviews-widget';
 import { siteTestimonials } from './site-testimonials.data';
 import { reviewExtras } from './review-extras.data';
 import { googleReviewLinks, lenders } from './reviews.config';
@@ -20,6 +21,8 @@ interface Props {
   maxLines?: number;
   /* Phones: how long each card stays before the row moves on, in milliseconds. */
   intervalMs?: number;
+  /* 'lanes': two lanes moving sideways (default). 'wall': two columns drifting up and down. */
+  layout?: Layout;
 }
 
 export default function GoogleReviews({
@@ -29,11 +32,12 @@ export default function GoogleReviews({
   minReviewsForRating = 1,
   maxLines = 8,
   intervalMs = 5000,
+  layout = 'lanes',
 }: Props) {
   const ref = useRef<HTMLElement>(null);
   const html = useMemo(
-    () => renderGoogleReviewsShell({ testimonials, links: googleReviewLinks, maxLines }),
-    [testimonials, maxLines],
+    () => renderGoogleReviewsShell({ testimonials, links: googleReviewLinks, maxLines, layout }),
+    [testimonials, maxLines, layout],
   );
 
   useEffect(() => {
@@ -47,8 +51,9 @@ export default function GoogleReviews({
       minReviewsForRating,
       maxLines,
       intervalMs,
+      layout,
     });
-  }, [endpoint, testimonials, extras, minReviewsForRating, maxLines, intervalMs, html]);
+  }, [endpoint, testimonials, extras, minReviewsForRating, maxLines, intervalMs, layout, html]);
 
   return <section ref={ref} className="gr" id="what-students-say" aria-labelledby="gr-title" dangerouslySetInnerHTML={{ __html: html }} />;
 }

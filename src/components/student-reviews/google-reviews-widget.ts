@@ -47,6 +47,7 @@ export interface GoogleReviewsOptions {
   maxLines?: number; // lines of review text on a card before "Read more"
   intervalMs?: number; // phones: time each card stays before the row moves on
   layout?: Layout; // 'lanes' (default) or 'wall'
+  connected?: boolean; // false: Google isn't set up, so show the short bar at once instead of grey loading cards
 }
 
 export type Layout = 'lanes' | 'wall';
@@ -227,10 +228,12 @@ export function renderGoogleReviewsShell(options: GoogleReviewsOptions = {}): st
   const intro = o.testimonials?.length
     ? `Reviews from our ${o.office} on Google, and stories our students shared with us.`
     : `Reviews from our ${o.office} on Google.`;
+  const waiting = o.connected !== false;
+  const solo = !waiting && !o.testimonials?.length;
   return `<div class="gr-in" style="--gr-lines:${Math.max(3, Math.round(o.maxLines))}">
 <h2 class="gr-title" id="gr-title">What <span>Students Say</span> About Us!</h2>
 <p class="gr-intro">${esc(intro)}</p>
-<div class="gr-box gr-box--${o.layout === 'wall' ? 'wall' : 'lanes'}"><aside class="gr-summary" data-state="loading" aria-label="Our Google rating">${summaryLoading(links)}</aside>
+<div class="gr-box gr-box--${o.layout === 'wall' ? 'wall' : 'lanes'}${solo ? ' is-solo' : ''}"><aside class="gr-summary" data-state="${waiting ? 'loading' : 'ask'}" aria-label="Our Google rating">${waiting ? summaryLoading(links) : summaryAsk(links)}</aside>
 <div class="gr-wall" data-mode="still"><div class="gr-cols">${skeleton()}${skeleton()}${o.layout === 'wall' ? '' : skeleton()}</div>
 <div class="gr-wall-foot"><div class="gr-railbar" aria-hidden="true" hidden><i></i></div><button type="button" class="gr-pause" aria-pressed="false" hidden>${ICON.pause}<span>Pause</span></button></div></div></div>
 </div>`;

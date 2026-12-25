@@ -7,6 +7,7 @@ import { LoanSupportSection } from "@/components/home/LoanSupportSection";
 import { LenderMarquee } from "@/components/home/LenderMarquee";
 import { DestinationsSection } from "@/components/home/DestinationsSection";
 import GoogleReviews from "@/components/student-reviews/GoogleReviews";
+import { reviewsMode } from "@/lib/google-reviews";
 import { StudentVideoReviews } from "@/components/home/video-reviews/StudentVideoReviews";
 import { VIDEO_REVIEWS } from "@/components/home/video-reviews/video-reviews.data";
 import { ReferFriendSection } from "@/components/home/ReferFriendSection";
@@ -27,7 +28,7 @@ export default function Home() {
       <LenderMarquee />
       <DestinationsSection />
       <StudentVideoReviews reviews={VIDEO_REVIEWS} />
-      <GoogleReviews />
+      <GoogleReviews connected={reviewsMode() !== "none"} />
       <ReferFriendSection />
       <JourneySection />
       <FaqSection />

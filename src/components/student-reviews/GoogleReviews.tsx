@@ -23,6 +23,8 @@ interface Props {
   intervalMs?: number;
   /* 'lanes': two lanes moving sideways (default). 'wall': two columns drifting up and down. */
   layout?: Layout;
+  /* false: no Google key is set, so the short bar shows at once, without grey loading cards. */
+  connected?: boolean;
 }
 
 export default function GoogleReviews({
@@ -33,11 +35,12 @@ export default function GoogleReviews({
   maxLines = 8,
   intervalMs = 5000,
   layout = 'lanes',
+  connected = true,
 }: Props) {
   const ref = useRef<HTMLElement>(null);
   const html = useMemo(
-    () => renderGoogleReviewsShell({ testimonials, links: googleReviewLinks, maxLines, layout }),
-    [testimonials, maxLines, layout],
+    () => renderGoogleReviewsShell({ testimonials, links: googleReviewLinks, maxLines, layout, connected }),
+    [testimonials, maxLines, layout, connected],
   );
 
   useEffect(() => {
